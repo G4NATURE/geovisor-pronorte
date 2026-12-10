@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Geovisualizador PRONORTE v1.0</title>
+  <!-- Pide a Google y otros buscadores que no indexen el visor (acceso «solo con el enlace»). Borrar esta línea para que aparezca en buscadores. -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Geovisualizador de Fundación PRONORTE: capas geográficas para procesos productivos sostenibles en el Norte Grande argentino.">
+  <link rel="icon" type="image/png" href="assets/logo-pronorte.png">
+
+  <!-- ============================================================
+       TIPOGRAFÍAS INSTITUCIONALES (manual de identidad, diap. 14)
+       Sora: títulos · Public Sans: textos · Syne: botones
+       ============================================================ -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Sora:wght@400;700;800&family=Syne:wght@600&display=swap" rel="stylesheet">
+
+  <!-- ============================================================
+       LIBRERÍAS (CDN, versiones fijas para que nada cambie solo)
+       ============================================================ -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet-measure@3.1.0/dist/leaflet-measure.css">
+
+  <!-- Estilos propios con la identidad de PRONORTE -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ==================== BARRA SUPERIOR ==================== -->
+  <header class="pn-header">
+    <!-- Botón para abrir/cerrar el panel de capas -->
+    <button id="btn-panel" class="pn-icon-btn" type="button" aria-controls="panel-capas" aria-expanded="true" title="Mostrar u ocultar el panel de capas">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      <span class="sr-only">Capas</span>
+    </button>
+
+    <!-- LOGOTIPOS: PRONORTE a la izquierda e Impacto Verde a la derecha (manual, diap. 5).
+         Para cambiarlos, reemplazá los archivos de la carpeta assets/ con el mismo nombre.
+         Si en el futuro tenés versiones .svg, cambiá la extensión acá:
+           assets/logo-pronorte.svg  y  assets/logo-impacto-verde.svg
+         Para una barra oscura (Azul noche) harían falta versiones en blanco:
+           assets/logo-pronorte-blanco.svg  y  assets/logo-impacto-verde-blanco.svg -->
+    <a class="pn-logos" href="https://pronorte.org.ar" target="_blank" rel="noopener" title="Ir al sitio de Fundación PRONORTE">
+      <img class="pn-logo pn-logo--pronorte" src="assets/logo-pronorte.png" alt="Fundación PRONORTE">
+      <img class="pn-logo pn-logo--iv" src="assets/logo-impacto-verde.png" alt="Impacto Verde">
+    </a>
+
+    <h1 class="pn-title">
+      <span id="titulo-proyecto">Geovisualizador PRONORTE v1.0</span>
+      <span id="subtitulo-proyecto" class="pn-subtitle"></span>
+    </h1>
+
+    <!-- BUSCADOR: busca en las capas cargadas y en localidades (API Georef del Estado argentino) -->
+    <form id="buscador" class="pn-search" role="search" autocomplete="off">
+      <label for="buscador-input" class="sr-only">Buscar</label>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="buscador-input" type="search" placeholder="Buscar localidad o elemento…" aria-autocomplete="list" aria-controls="buscador-resultados">
+      <ul id="buscador-resultados" class="pn-search__results" role="listbox" hidden></ul>
+    </form>
+  </header>
+
+  <!-- ==================== CUERPO ==================== -->
+  <main class="pn-main">
+
+    <!-- PANEL LATERAL (plegable) -->
+    <aside id="panel-capas" class="pn-sidebar" aria-label="Panel de capas">
+      <section class="pn-section">
+        <h2 class="pn-h2">Capas</h2>
+        <!-- app.js arma aquí las carpetas y capas a partir de config-capas.json -->
+        <div id="arbol-capas" class="pn-tree"></div>
+      </section>
+
+      <section class="pn-section">
+        <h2 class="pn-h2">Mapa base</h2>
+        <div id="mapas-base" class="pn-basemaps" role="radiogroup" aria-label="Mapa base"></div>
+      </section>
+
+      <p class="pn-note">Hacé clic sobre un elemento del mapa para ver su ficha. Datos en sistema WGS 84 / Pseudo-Mercator.</p>
+    </aside>
+
+    <!-- Fondo oscuro detrás del panel en celulares (tocar para cerrar) -->
+    <div id="velo" class="pn-scrim" hidden></div>
+
+    <!-- MAPA -->
+    <div id="mapa" class="pn-map" aria-label="Mapa interactivo"></div>
+  </main>
+
+  <!-- ==================== PIE: banner de colaboradores (manual, diap. 7) ==================== -->
+  <footer class="pn-footer">
+    <span class="pn-footer__label">Colaboran:</span>
+    <img class="pn-footer__banner" src="assets/banner-colaboradores.png"
+         alt="Fundación Gran Chaco, Pata Pila, Fundación Avina, PRONORTE, ACDI, Fundación ProYungas, Global Gateway, Euroclima, Unión Europea y Redes Chaco">
+  </footer>
+
+  <!-- Aviso de carga / errores -->
+  <div id="aviso" class="pn-toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- ============================================================
+       SCRIPTS (el orden importa: primero Leaflet, después los plugins)
+       ============================================================ -->
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+  <!-- Rásteres COG -->
+  <script src="https://cdn.jsdelivr.net/npm/georaster@1.6.0/dist/georaster.browser.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/georaster-layer-for-leaflet@4.1.2/dist/georaster-layer-for-leaflet.min.js"></script>
+  <!-- Vectores FlatGeobuf -->
+  <script src="https://cdn.jsdelivr.net/npm/flatgeobuf@4.7.0/dist/flatgeobuf-geojson.min.js"></script>
+  <!-- Medición de distancias y áreas, en castellano -->
+  <script src="https://cdn.jsdelivr.net/npm/leaflet-measure@3.1.0/dist/leaflet-measure.es.js"></script>
+
+  <!-- Lógica del visor -->
+  <script src="app.js"></script>
+</body>
+</html>

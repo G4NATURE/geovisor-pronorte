@@ -1,0 +1,5626 @@
+{
+ "_LEEME": "Catálogo de capas del geovisualizador PRONORTE. Este es el ÚNICO archivo que hay que tocar para agregar, quitar o cambiar capas, colores y alias. Las claves que empiezan con guion bajo (_) son comentarios: el visor las ignora. Ver README.md, sección 6.",
+ "proyecto": {
+  "titulo": "Geovisualizador PRONORTE v1.0",
+  "subtitulo": "",
+  "_vista_inicial": "Extensión que se muestra al abrir el visor y al tocar el botón de casa. [[latitud sur, longitud oeste], [latitud norte, longitud este]]. Ahora: provincia de Salta.",
+  "vista_inicial": [
+   [
+    -26.4,
+    -68.6
+   ],
+   [
+    -21.98,
+    -62.3
+   ]
+  ],
+  "zoom_minimo": 4,
+  "zoom_maximo": 18
+ },
+ "mapas_base": [
+  {
+   "id": "argenmap",
+   "nombre": "Argenmap",
+   "url": "https://wms.ign.gob.ar/geoserver/gwc/service/tms/1.0.0/capabaseargenmap@EPSG%3A3857@png/{z}/{x}/{-y}.png",
+   "atribucion": "<a href='https://www.ign.gob.ar/AreaServicios/Argenmap/IntroduccionV2' target='_blank' rel='noopener'>Instituto Geográfico Nacional</a> + <a href='https://www.osm.org/copyright' target='_blank' rel='noopener'>OpenStreetMap</a>",
+   "zoom_maximo": 19,
+   "predeterminado": true
+  },
+  {
+   "id": "argenmap_gris",
+   "nombre": "Argenmap gris",
+   "url": "https://wms.ign.gob.ar/geoserver/gwc/service/tms/1.0.0/mapabase_gris@EPSG%3A3857@png/{z}/{x}/{-y}.png",
+   "atribucion": "<a href='https://www.ign.gob.ar/AreaServicios/Argenmap/IntroduccionV2' target='_blank' rel='noopener'>Instituto Geográfico Nacional</a> + <a href='https://www.osm.org/copyright' target='_blank' rel='noopener'>OpenStreetMap</a>",
+   "zoom_maximo": 19
+  },
+  {
+   "id": "argenmap_topo",
+   "nombre": "Argenmap topográfico",
+   "url": "https://wms.ign.gob.ar/geoserver/gwc/service/tms/1.0.0/mapabase_topo@EPSG%3A3857@png/{z}/{x}/{-y}.png",
+   "atribucion": "<a href='https://www.ign.gob.ar/AreaServicios/Argenmap/IntroduccionV2' target='_blank' rel='noopener'>Instituto Geográfico Nacional</a> + <a href='https://www.osm.org/copyright' target='_blank' rel='noopener'>OpenStreetMap</a>",
+   "zoom_maximo": 19
+  },
+  {
+   "id": "esri_imagenes",
+   "nombre": "Imágenes satelitales Esri",
+   "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+   "atribucion": "Imágenes satelitales © Esri, Maxar, Earthstar Geographics",
+   "zoom_maximo": 19
+  }
+ ],
+ "_grupos": "Carpetas del panel, en este orden. Una «/» arma subcarpetas. abierto: false = carpeta plegada al abrir el visor.",
+ "grupos": [
+  {
+   "ruta": "PRONORTE",
+   "abierto": false
+  },
+  {
+   "ruta": "PRONORTE/Potenciales actores SAF",
+   "abierto": false
+  },
+  {
+   "ruta": "PRONORTE/Consorcios tabacaleros",
+   "abierto": false
+  },
+  {
+   "ruta": "PRONORTE/Plan Hídrico Ruta 40",
+   "abierto": false
+  },
+  {
+   "ruta": "Industria y energía",
+   "abierto": false
+  },
+  {
+   "ruta": "Industria y energía/Minería",
+   "abierto": false
+  },
+  {
+   "ruta": "Industria y energía/Hidrocarburos",
+   "abierto": false
+  },
+  {
+   "ruta": "Industria y energía/Biomasa",
+   "abierto": false
+  },
+  {
+   "ruta": "Industria y energía/Red eléctrica",
+   "abierto": false
+  },
+  {
+   "ruta": "Transporte",
+   "abierto": false
+  },
+  {
+   "ruta": "Ambiente y áreas protegidas",
+   "abierto": false
+  },
+  {
+   "ruta": "Límites y localidades",
+   "abierto": false
+  },
+  {
+   "ruta": "Catastro",
+   "abierto": false
+  },
+  {
+   "ruta": "Pueblos indígenas (INAI)",
+   "abierto": false
+  },
+  {
+   "ruta": "Suelos (INTA)",
+   "abierto": false
+  },
+  {
+   "ruta": "Población (Poblaciones · CONICET)",
+   "abierto": false
+  }
+ ],
+ "_capas": "Orden de dibujo: la ÚLTIMA capa de la lista queda ARRIBA en el mapa. Este archivo lo genera herramientas/construir_visor.py a partir del geopaquete y los QML; si lo editás a mano, guardá una copia antes de volver a generarlo.",
+ "capas": [
+  {
+   "id": "desocupacion_18_29",
+   "nombre_visible": "Desocupación de 18 a 29 años (%)",
+   "grupo": "Población (Poblaciones · CONICET)",
+   "tipo": "vector",
+   "geometria": "poligono",
+   "url": "datos/poblaciones_laborales.fgb",
+   "visible_inicial": false,
+   "opacidad_inicial": 1,
+   "carga": "completa",
+   "fuente": "Poblaciones (CONICET), a partir del Censo 2022 (INDEC).",
+   "estilo": {
+    "tipo": "graduado",
+    "campo": "pct_desocupacion_18_29",
+    "rangos": [
+     {
+      "min": -1000000000.0,
+      "max": 5.0,
+      "etiqueta": "Menor al 5 %",
+      "color": "#F0F9E8",
+      "color_borde": "#232323",
+      "ancho_borde": 0.5,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "min": 5.0,
+      "max": 10.0,
+      "etiqueta": "5 a 10 %",
+      "color": "#BAE4BC",
+      "color_borde": "#232323",
+      "ancho_borde": 0.5,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "min": 10.0,
+      "max": 15.0,
+      "etiqueta": "10 a 15 %",
+      "color": "#7BCCC4",
+      "color_borde": "#232323",
+      "ancho_borde": 0.5,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "min": 15.0,
+      "max": 20.0,
+      "etiqueta": "15 a 20 %",
+      "color": "#43A2CA",
+      "color_borde": "#232323",
+      "ancho_borde": 0.5,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "min": 20.0,
+      "max": 1000000000.0,
+      "etiqueta": "Mayor al 20%",
+      "color": "#0868AC",
+      "color_borde": "#232323",
+      "ancho_borde": 0.5,
+      "opacidad_relleno": 1.0
+     }
+    ],
+    "intervalos": "[min,max)",
+    "otros": {
+     "etiqueta": "Sin valores",
+     "color": "#B7B7B7",
+     "color_borde": "#232323",
+     "ancho_borde": 0.5,
+     "opacidad_relleno": 1.0
+    }
+   },
+   "campos": {
+    "REDCODE": {
+     "alias": "Radio censal",
+     "orden": 1,
+     "texto": true
+    },
+    "ACTIVOS": {
+     "alias": "Población activa",
+     "orden": 2,
+     "unidad": "personas"
+    },
+    "DESOCUPADO": {
+     "alias": "Población desocupada",
+     "orden": 3,
+     "unidad": "personas"
+    },
+    "pct_desocupacion": {
+     "alias": "Desocupación total",
+     "orden": 4,
+     "unidad": "%",
+     "decimales": 1
+    },
+    "ACTIVOS_18": {
+     "alias": "Población activa de 18 a 29 años",
+     "orden": 5,
+     "unidad": "personas"
+    },
+    "DESOCUPA_2": {
+     "alias": "Desocupados de 18 a 29 años",
+     "orden": 6,
+     "unidad": "personas"
+    },
+    "pct_desocupacion_18_29": {
+     "alias": "Desocupación de 18 a 29 años",
+     "orden": 7,
+     "unidad": "%",
+     "decimales": 1
+    }
+   },
+   "popup": {
+    "titulo": "Radio censal {REDCODE}"
+   }
+  },
+  {
+   "id": "desocupacion_total",
+   "nombre_visible": "Desocupación total (%)",
+   "grupo": "Población (Poblaciones · CONICET)",
+   "tipo": "vector",
+   "geometria": "poligono",
+   "url": "datos/poblaciones_laborales.fgb",
+   "visible_inicial": false,
+   "opacidad_inicial": 1,
+   "carga": "completa",
+   "fuente": "Poblaciones (CONICET), a partir del Censo 2022 (INDEC).",
+   "estilo": {
+    "tipo": "graduado",
+    "campo": "pct_desocupacion",
+    "rangos": [
+     {
+      "min": -1000000000.0,
+      "max": 5.0,
+      "etiqueta": "Menor al 5%",
+      "color": "#EDF8FB",
+      "color_borde": "#232323",
+      "ancho_borde": 0.5,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "min": 5.0,
+      "max": 10.0,
+      "etiqueta": "5 a 10%",
+      "color": "#B2E2E2",
+      "color_borde": "#232323",
+      "ancho_borde": 0.5,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "min": 10.0,
+      "max": 15.0,
+      "etiqueta": "10 a 15%",
+      "color": "#66C2A4",
+      "color_borde": "#232323",
+      "ancho_borde": 0.5,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "min": 15.0,
+      "max": 20.0,
+      "etiqueta": "15 a 20%",
+      "color": "#2CA25F",
+      "color_borde": "#232323",
+      "ancho_borde": 0.5,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "min": 20.0,
+      "max": 1000000000.0,
+      "etiqueta": "Mayor al 20%",
+      "color": "#006D2C",
+      "color_borde": "#232323",
+      "ancho_borde": 0.5,
+      "opacidad_relleno": 1.0
+     }
+    ],
+    "intervalos": "[min,max)",
+    "otros": {
+     "etiqueta": "Sin valores",
+     "color": "#B7B7B7",
+     "color_borde": "#232323",
+     "ancho_borde": 0.5,
+     "opacidad_relleno": 1.0
+    }
+   },
+   "campos": {
+    "REDCODE": {
+     "alias": "Radio censal",
+     "orden": 1,
+     "texto": true
+    },
+    "ACTIVOS": {
+     "alias": "Población activa",
+     "orden": 2,
+     "unidad": "personas"
+    },
+    "DESOCUPADO": {
+     "alias": "Población desocupada",
+     "orden": 3,
+     "unidad": "personas"
+    },
+    "pct_desocupacion": {
+     "alias": "Desocupación total",
+     "orden": 4,
+     "unidad": "%",
+     "decimales": 1
+    },
+    "ACTIVOS_18": {
+     "alias": "Población activa de 18 a 29 años",
+     "orden": 5,
+     "unidad": "personas"
+    },
+    "DESOCUPA_2": {
+     "alias": "Desocupados de 18 a 29 años",
+     "orden": 6,
+     "unidad": "personas"
+    },
+    "pct_desocupacion_18_29": {
+     "alias": "Desocupación de 18 a 29 años",
+     "orden": 7,
+     "unidad": "%",
+     "decimales": 1
+    }
+   },
+   "popup": {
+    "titulo": "Radio censal {REDCODE}"
+   }
+  },
+  {
+   "id": "hogares_jefe_secundario",
+   "nombre_visible": "Jefatura con secundario completo (%)",
+   "grupo": "Población (Poblaciones · CONICET)",
+   "tipo": "vector",
+   "geometria": "poligono",
+   "url": "datos/poblaciones_hogares.fgb",
+   "visible_inicial": false,
+   "opacidad_inicial": 1,
+   "carga": "completa",
+   "fuente": "Poblaciones (CONICET), a partir del Censo 2022 (INDEC).",
+   "estilo": {
+    "tipo": "graduado",
+    "campo": "pct_jefe_secundario",
+    "rangos": [
+     {
+      "min": -1000000000.0,
+      "max": 20.0,
+      "etiqueta": "Menor al 20%",
+      "color": "#FF2000",
+      "color_borde": "#232323",
+      "ancho_borde": 0.5,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "min": 20.0,
+      "max": 30.0,
+      "etiqueta": "20 a 30%",
+      "color": "#FFBE00",
+      "color_borde": "#232323",
+      "ancho_borde": 0.5,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "min": 30.0,
+      "max": 40.0,
+      "etiqueta": "30 a 40%",
+      "color": "#A5C700",
+      "color_borde": "#232323",
+      "ancho_borde": 0.5,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "min": 40.0,
+      "max": 1000000000.0,
+      "etiqueta": "Mayor al 40%",
+      "color": "#006100",
+      "color_borde": "#232323",
+      "ancho_borde": 0.5,
+      "opacidad_relleno": 1.0
+     }
+    ],
+    "intervalos": "[min,max)",
+    "otros": {
+     "etiqueta": "Sin valores",
+     "color": "#B7B7B7",
+     "color_borde": "#232323",
+     "ancho_borde": 0.5,
+     "opacidad_relleno": 1.0
+    }
+   },
+   "campos": {
+    "DPTO": {
+     "alias": "Departamento",
+     "orden": 1
+    },
+    "REDCODE": {
+     "alias": "Radio censal",
+     "orden": 2,
+     "texto": true
+    },
+    "H_TOTAL": {
+     "alias": "Hogares",
+     "orden": 3,
+     "unidad": "hogares"
+    },
+    "pct_nbi": {
+     "alias": "Hogares con NBI",
+     "orden": 4,
+     "unidad": "%",
+     "decimales": 1
+    },
+    "pct_jefa_mujer": {
+     "alias": "Hogares con jefatura femenina",
+     "orden": 5,
+     "unidad": "%",
+     "decimales": 1
+    },
+    "pct_jefe_secundario": {
+     "alias": "Jefatura con secundario completo",
+     "orden": 6,
+     "unidad": "%",
+     "decimales": 1
+    }
+   },
+   "popup": {
+    "titulo": "Radio censal {REDCODE}"
+   }
+  },
+  {
+   "id": "hogares_jefa_mujer",
+   "nombre_visible": "Hogares con jefatura femenina (%)",
+   "grupo": "Población (Poblaciones · CONICET)",
+   "tipo": "vector",
+   "geometria": "poligono",
+   "url": "datos/poblaciones_hogares.fgb",
+   "visible_inicial": false,
+   "opacidad_inicial": 1,
+   "carga": "completa",
+   "fuente": "Poblaciones (CONICET), a partir del Censo 2022 (INDEC).",
+   "estilo": {
+    "tipo": "graduado",
+    "campo": "pct_jefa_mujer",
+    "rangos": [
+     {
+      "min": -1000000000.0,
+      "max": 20.0,
+      "etiqueta": "Menor al 20%",
+      "color": "#FFEBD6",
+      "color_borde": "#232323",
+      "ancho_borde": 0.5,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "min": 20.0,
+      "max": 30.0,
+      "etiqueta": "20 a 30%",
+      "color": "#EFAA8C",
+      "color_borde": "#232323",
+      "ancho_borde": 0.5,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "min": 30.0,
+      "max": 40.0,
+      "etiqueta": "30 a 40%",
+      "color": "#D65D42",
+      "color_borde": "#232323",
+      "ancho_borde": 0.5,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "min": 40.0,
+      "max": 1000000000.0,
+      "etiqueta": "Mayor al 40%",
+      "color": "#C60808",
+      "color_borde": "#232323",
+      "ancho_borde": 0.5,
+      "opacidad_relleno": 1.0
+     }
+    ],
+    "intervalos": "[min,max)",
+    "otros": {
+     "etiqueta": "Sin valores",
+     "color": "#B7B7B7",
+     "color_borde": "#232323",
+     "ancho_borde": 0.5,
+     "opacidad_relleno": 1.0
+    }
+   },
+   "campos": {
+    "DPTO": {
+     "alias": "Departamento",
+     "orden": 1
+    },
+    "REDCODE": {
+     "alias": "Radio censal",
+     "orden": 2,
+     "texto": true
+    },
+    "H_TOTAL": {
+     "alias": "Hogares",
+     "orden": 3,
+     "unidad": "hogares"
+    },
+    "pct_nbi": {
+     "alias": "Hogares con NBI",
+     "orden": 4,
+     "unidad": "%",
+     "decimales": 1
+    },
+    "pct_jefa_mujer": {
+     "alias": "Hogares con jefatura femenina",
+     "orden": 5,
+     "unidad": "%",
+     "decimales": 1
+    },
+    "pct_jefe_secundario": {
+     "alias": "Jefatura con secundario completo",
+     "orden": 6,
+     "unidad": "%",
+     "decimales": 1
+    }
+   },
+   "popup": {
+    "titulo": "Radio censal {REDCODE}"
+   }
+  },
+  {
+   "id": "hogares_nbi",
+   "nombre_visible": "Hogares con NBI (%)",
+   "grupo": "Población (Poblaciones · CONICET)",
+   "tipo": "vector",
+   "geometria": "poligono",
+   "url": "datos/poblaciones_hogares.fgb",
+   "visible_inicial": false,
+   "opacidad_inicial": 1,
+   "carga": "completa",
+   "fuente": "Poblaciones (CONICET), a partir del Censo 2022 (INDEC).",
+   "estilo": {
+    "tipo": "graduado",
+    "campo": "pct_nbi",
+    "rangos": [
+     {
+      "min": -1000000000.0,
+      "max": 20.0,
+      "etiqueta": "Menor al 20%",
+      "color": "#39AA00",
+      "color_borde": "#232323",
+      "ancho_borde": 0.5,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "min": 20.0,
+      "max": 30.0,
+      "etiqueta": "20 a 30%",
+      "color": "#8CD300",
+      "color_borde": "#232323",
+      "ancho_borde": 0.5,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "min": 30.0,
+      "max": 40.0,
+      "etiqueta": "30 a 40%",
+      "color": "#FFFF00",
+      "color_borde": "#232323",
+      "ancho_borde": 0.5,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "min": 40.0,
+      "max": 50.0,
+      "etiqueta": "40 a 50%",
+      "color": "#FF8200",
+      "color_borde": "#232323",
+      "ancho_borde": 0.5,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "min": 50.0,
+      "max": 1000000000.0,
+      "etiqueta": "Mayor al 50%",
+      "color": "#FF0000",
+      "color_borde": "#232323",
+      "ancho_borde": 0.5,
+      "opacidad_relleno": 1.0
+     }
+    ],
+    "intervalos": "[min,max)",
+    "otros": {
+     "etiqueta": "Sin valores",
+     "color": "#B7B7B7",
+     "color_borde": "#232323",
+     "ancho_borde": 0.5,
+     "opacidad_relleno": 1.0
+    }
+   },
+   "campos": {
+    "DPTO": {
+     "alias": "Departamento",
+     "orden": 1
+    },
+    "REDCODE": {
+     "alias": "Radio censal",
+     "orden": 2,
+     "texto": true
+    },
+    "H_TOTAL": {
+     "alias": "Hogares",
+     "orden": 3,
+     "unidad": "hogares"
+    },
+    "pct_nbi": {
+     "alias": "Hogares con NBI",
+     "orden": 4,
+     "unidad": "%",
+     "decimales": 1
+    },
+    "pct_jefa_mujer": {
+     "alias": "Hogares con jefatura femenina",
+     "orden": 5,
+     "unidad": "%",
+     "decimales": 1
+    },
+    "pct_jefe_secundario": {
+     "alias": "Jefatura con secundario completo",
+     "orden": 6,
+     "unidad": "%",
+     "decimales": 1
+    }
+   },
+   "popup": {
+    "titulo": "Radio censal {REDCODE}"
+   }
+  },
+  {
+   "id": "suelos_erosion",
+   "nombre_visible": "Riesgo de erosión hídrica",
+   "grupo": "Suelos (INTA)",
+   "tipo": "vector",
+   "geometria": "poligono",
+   "url": "datos/suelos_inta.fgb",
+   "visible_inicial": false,
+   "opacidad_inicial": 1,
+   "carga": "completa",
+   "fuente": "INTA, Mapa de suelos de la República Argentina 1:500.000.",
+   "estilo": {
+    "tipo": "categorizado",
+    "campo": "erhidr_s1",
+    "categorias": [
+     {
+      "valor": "-",
+      "etiqueta": "Sin erosión o no evaluada",
+      "color": "#FAEBDD",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "valor": "Ligera",
+      "etiqueta": "Ligera",
+      "color": "#F58860",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "valor": "Moderada",
+      "etiqueta": "Moderada",
+      "color": "#CB1B4F",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "valor": "Severa",
+      "etiqueta": "Severa",
+      "color": "#611F53",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0
+     }
+    ],
+    "ocultar_sin_clase": true
+   },
+   "campos": {
+    "simbc": {
+     "alias": "Unidad cartográfica",
+     "orden": 1
+    },
+    "tipo_uc": {
+     "alias": "Tipo de unidad",
+     "orden": 2
+    },
+    "orden_sue1": {
+     "alias": "Orden del suelo dominante",
+     "orden": 3
+    },
+    "sgrup_sue1": {
+     "alias": "Subgrupo del suelo dominante",
+     "orden": 4
+    },
+    "porc_sue1": {
+     "alias": "Proporción del suelo dominante",
+     "orden": 5,
+     "unidad": "%"
+    },
+    "posi_sue1": {
+     "alias": "Posición en el paisaje",
+     "orden": 6
+    },
+    "ind_prod": {
+     "alias": "Índice de productividad",
+     "orden": 7
+    },
+    "limit_ppal": {
+     "alias": "Limitante principal",
+     "orden": 8
+    },
+    "limit_secu": {
+     "alias": "Limitante secundaria",
+     "orden": 9
+    },
+    "drenaje_s1": {
+     "alias": "Drenaje",
+     "orden": 10
+    },
+    "profund_s1": {
+     "alias": "Profundidad efectiva",
+     "orden": 11,
+     "unidad": "cm"
+    },
+    "text_sups1": {
+     "alias": "Textura superficial",
+     "orden": 12
+    },
+    "erhidr_s1": {
+     "alias": "Erosión hídrica",
+     "orden": 13
+    },
+    "ereoli_s1": {
+     "alias": "Erosión eólica",
+     "orden": 14
+    },
+    "alcalin_s1": {
+     "alias": "Alcalinidad",
+     "orden": 15
+    },
+    "orden_sue2": {
+     "alias": "Orden del suelo secundario",
+     "orden": 16
+    },
+    "porc_sue2": {
+     "alias": "Proporción del suelo secundario",
+     "orden": 17,
+     "unidad": "%"
+    }
+   },
+   "popup": {
+    "titulo": "Unidad {simbc}"
+   },
+   "busqueda": {
+    "campos": [
+     "simbc"
+    ],
+    "etiqueta": "Unidad {simbc}"
+   }
+  },
+  {
+   "id": "suelos_drenaje",
+   "nombre_visible": "Drenaje",
+   "grupo": "Suelos (INTA)",
+   "tipo": "vector",
+   "geometria": "poligono",
+   "url": "datos/suelos_inta.fgb",
+   "visible_inicial": false,
+   "opacidad_inicial": 1,
+   "carga": "completa",
+   "fuente": "INTA, Mapa de suelos de la República Argentina 1:500.000.",
+   "estilo": {
+    "tipo": "categorizado",
+    "campo": "drenaje_s1",
+    "categorias": [
+     {
+      "valor": "Algo Excesivo",
+      "etiqueta": "Algo excesivo",
+      "color": "#CA0020",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "valor": "Bien drenado",
+      "etiqueta": "Bien drenado",
+      "color": "#E25E58",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "valor": "Moderadamente bien d",
+      "etiqueta": "Moderadamente bien drenado",
+      "color": "#F6B294",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "valor": "Moderado",
+      "etiqueta": "Moderado",
+      "color": "#FCE5DB",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "valor": "Imperfecto",
+      "etiqueta": "Imperfecto",
+      "color": "#C4C4C4",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "valor": "Pobre",
+      "etiqueta": "Pobremente drenado",
+      "color": "#868686",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "valor": "Muy pobre",
+      "etiqueta": "Muy pobremente drenado",
+      "color": "#404040",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "valor": "-",
+      "etiqueta": "Sin datos",
+      "color": "#0149FF",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0
+     }
+    ],
+    "otros": {
+     "etiqueta": "Otros valores",
+     "color": "#9E9E9E"
+    }
+   },
+   "campos": {
+    "simbc": {
+     "alias": "Unidad cartográfica",
+     "orden": 1
+    },
+    "tipo_uc": {
+     "alias": "Tipo de unidad",
+     "orden": 2
+    },
+    "orden_sue1": {
+     "alias": "Orden del suelo dominante",
+     "orden": 3
+    },
+    "sgrup_sue1": {
+     "alias": "Subgrupo del suelo dominante",
+     "orden": 4
+    },
+    "porc_sue1": {
+     "alias": "Proporción del suelo dominante",
+     "orden": 5,
+     "unidad": "%"
+    },
+    "posi_sue1": {
+     "alias": "Posición en el paisaje",
+     "orden": 6
+    },
+    "ind_prod": {
+     "alias": "Índice de productividad",
+     "orden": 7
+    },
+    "limit_ppal": {
+     "alias": "Limitante principal",
+     "orden": 8
+    },
+    "limit_secu": {
+     "alias": "Limitante secundaria",
+     "orden": 9
+    },
+    "drenaje_s1": {
+     "alias": "Drenaje",
+     "orden": 10
+    },
+    "profund_s1": {
+     "alias": "Profundidad efectiva",
+     "orden": 11,
+     "unidad": "cm"
+    },
+    "text_sups1": {
+     "alias": "Textura superficial",
+     "orden": 12
+    },
+    "erhidr_s1": {
+     "alias": "Erosión hídrica",
+     "orden": 13
+    },
+    "ereoli_s1": {
+     "alias": "Erosión eólica",
+     "orden": 14
+    },
+    "alcalin_s1": {
+     "alias": "Alcalinidad",
+     "orden": 15
+    },
+    "orden_sue2": {
+     "alias": "Orden del suelo secundario",
+     "orden": 16
+    },
+    "porc_sue2": {
+     "alias": "Proporción del suelo secundario",
+     "orden": 17,
+     "unidad": "%"
+    }
+   },
+   "popup": {
+    "titulo": "Unidad {simbc}"
+   },
+   "busqueda": {
+    "campos": [
+     "simbc"
+    ],
+    "etiqueta": "Unidad {simbc}"
+   }
+  },
+  {
+   "id": "suelos_profundidad",
+   "nombre_visible": "Profundidad efectiva",
+   "grupo": "Suelos (INTA)",
+   "tipo": "vector",
+   "geometria": "poligono",
+   "url": "datos/suelos_inta.fgb",
+   "visible_inicial": false,
+   "opacidad_inicial": 1,
+   "carga": "completa",
+   "fuente": "INTA, Mapa de suelos de la República Argentina 1:500.000.",
+   "estilo": {
+    "tipo": "graduado",
+    "campo": "profund_s1",
+    "rangos": [
+     {
+      "min": 0.0,
+      "max": 20.0,
+      "etiqueta": "0 - 20",
+      "color": "#D7191C",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "min": 20.0,
+      "max": 40.0,
+      "etiqueta": "20 - 40",
+      "color": "#F07C4A",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "min": 40.0,
+      "max": 60.0,
+      "etiqueta": "40 - 60",
+      "color": "#FEC980",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "min": 60.0,
+      "max": 80.0,
+      "etiqueta": "60 - 80",
+      "color": "#FFFFBF",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "min": 80.0,
+      "max": 100.0,
+      "etiqueta": "80 - 100",
+      "color": "#C7E8AD",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "min": 100.0,
+      "max": 120.0,
+      "etiqueta": "100 - 120",
+      "color": "#80BFAB",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "min": 120.0,
+      "max": 200.0,
+      "etiqueta": "Mayor a 120",
+      "color": "#2B83BA",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0
+     }
+    ],
+    "otros": {
+     "etiqueta": "Sin dato",
+     "color": "#BDBDBD"
+    }
+   },
+   "campos": {
+    "simbc": {
+     "alias": "Unidad cartográfica",
+     "orden": 1
+    },
+    "tipo_uc": {
+     "alias": "Tipo de unidad",
+     "orden": 2
+    },
+    "orden_sue1": {
+     "alias": "Orden del suelo dominante",
+     "orden": 3
+    },
+    "sgrup_sue1": {
+     "alias": "Subgrupo del suelo dominante",
+     "orden": 4
+    },
+    "porc_sue1": {
+     "alias": "Proporción del suelo dominante",
+     "orden": 5,
+     "unidad": "%"
+    },
+    "posi_sue1": {
+     "alias": "Posición en el paisaje",
+     "orden": 6
+    },
+    "ind_prod": {
+     "alias": "Índice de productividad",
+     "orden": 7
+    },
+    "limit_ppal": {
+     "alias": "Limitante principal",
+     "orden": 8
+    },
+    "limit_secu": {
+     "alias": "Limitante secundaria",
+     "orden": 9
+    },
+    "drenaje_s1": {
+     "alias": "Drenaje",
+     "orden": 10
+    },
+    "profund_s1": {
+     "alias": "Profundidad efectiva",
+     "orden": 11,
+     "unidad": "cm"
+    },
+    "text_sups1": {
+     "alias": "Textura superficial",
+     "orden": 12
+    },
+    "erhidr_s1": {
+     "alias": "Erosión hídrica",
+     "orden": 13
+    },
+    "ereoli_s1": {
+     "alias": "Erosión eólica",
+     "orden": 14
+    },
+    "alcalin_s1": {
+     "alias": "Alcalinidad",
+     "orden": 15
+    },
+    "orden_sue2": {
+     "alias": "Orden del suelo secundario",
+     "orden": 16
+    },
+    "porc_sue2": {
+     "alias": "Proporción del suelo secundario",
+     "orden": 17,
+     "unidad": "%"
+    }
+   },
+   "popup": {
+    "titulo": "Unidad {simbc}"
+   },
+   "busqueda": {
+    "campos": [
+     "simbc"
+    ],
+    "etiqueta": "Unidad {simbc}"
+   }
+  },
+  {
+   "id": "suelos_productividad",
+   "nombre_visible": "Índice de productividad",
+   "grupo": "Suelos (INTA)",
+   "tipo": "vector",
+   "geometria": "poligono",
+   "url": "datos/suelos_inta.fgb",
+   "visible_inicial": false,
+   "opacidad_inicial": 1,
+   "carga": "completa",
+   "fuente": "INTA, Mapa de suelos de la República Argentina 1:500.000.",
+   "estilo": {
+    "tipo": "graduado",
+    "campo": "ind_prod",
+    "rangos": [
+     {
+      "min": 0.0,
+      "max": 10.0,
+      "etiqueta": "0 - 10",
+      "color": "#D7191C",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "min": 10.0,
+      "max": 20.0,
+      "etiqueta": "11 - 20",
+      "color": "#E85B3B",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "min": 20.0,
+      "max": 30.0,
+      "etiqueta": "21 - 30",
+      "color": "#F99D59",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "min": 30.0,
+      "max": 40.0,
+      "etiqueta": "31 - 40",
+      "color": "#FEC981",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "min": 40.0,
+      "max": 50.0,
+      "etiqueta": "41 - 50",
+      "color": "#FFEDAB",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "min": 50.0,
+      "max": 60.0,
+      "etiqueta": "51 - 60",
+      "color": "#EBF7AD",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "min": 60.0,
+      "max": 70.0,
+      "etiqueta": "61 - 70",
+      "color": "#C4E687",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "min": 70.0,
+      "max": 80.0,
+      "etiqueta": "71 - 80",
+      "color": "#96D265",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "min": 80.0,
+      "max": 83.0,
+      "etiqueta": "81 - 90",
+      "color": "#58B453",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "min": 90.0,
+      "max": 99.9999999,
+      "etiqueta": "91 - 100",
+      "color": "#1A9641",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0
+     }
+    ],
+    "otros": {
+     "etiqueta": "Sin dato",
+     "color": "#BDBDBD"
+    }
+   },
+   "campos": {
+    "simbc": {
+     "alias": "Unidad cartográfica",
+     "orden": 1
+    },
+    "tipo_uc": {
+     "alias": "Tipo de unidad",
+     "orden": 2
+    },
+    "orden_sue1": {
+     "alias": "Orden del suelo dominante",
+     "orden": 3
+    },
+    "sgrup_sue1": {
+     "alias": "Subgrupo del suelo dominante",
+     "orden": 4
+    },
+    "porc_sue1": {
+     "alias": "Proporción del suelo dominante",
+     "orden": 5,
+     "unidad": "%"
+    },
+    "posi_sue1": {
+     "alias": "Posición en el paisaje",
+     "orden": 6
+    },
+    "ind_prod": {
+     "alias": "Índice de productividad",
+     "orden": 7
+    },
+    "limit_ppal": {
+     "alias": "Limitante principal",
+     "orden": 8
+    },
+    "limit_secu": {
+     "alias": "Limitante secundaria",
+     "orden": 9
+    },
+    "drenaje_s1": {
+     "alias": "Drenaje",
+     "orden": 10
+    },
+    "profund_s1": {
+     "alias": "Profundidad efectiva",
+     "orden": 11,
+     "unidad": "cm"
+    },
+    "text_sups1": {
+     "alias": "Textura superficial",
+     "orden": 12
+    },
+    "erhidr_s1": {
+     "alias": "Erosión hídrica",
+     "orden": 13
+    },
+    "ereoli_s1": {
+     "alias": "Erosión eólica",
+     "orden": 14
+    },
+    "alcalin_s1": {
+     "alias": "Alcalinidad",
+     "orden": 15
+    },
+    "orden_sue2": {
+     "alias": "Orden del suelo secundario",
+     "orden": 16
+    },
+    "porc_sue2": {
+     "alias": "Proporción del suelo secundario",
+     "orden": 17,
+     "unidad": "%"
+    }
+   },
+   "popup": {
+    "titulo": "Unidad {simbc}"
+   },
+   "busqueda": {
+    "campos": [
+     "simbc"
+    ],
+    "etiqueta": "Unidad {simbc}"
+   }
+  },
+  {
+   "id": "suelos_orden",
+   "nombre_visible": "Orden de suelo",
+   "grupo": "Suelos (INTA)",
+   "tipo": "vector",
+   "geometria": "poligono",
+   "url": "datos/suelos_inta.fgb",
+   "visible_inicial": false,
+   "opacidad_inicial": 1,
+   "carga": "completa",
+   "fuente": "INTA, Mapa de suelos de la República Argentina 1:500.000.",
+   "estilo": {
+    "tipo": "categorizado",
+    "campo": "orden_sue1",
+    "categorias": [
+     {
+      "valor": "Alfisoles",
+      "etiqueta": "Alfisoles",
+      "color": "#A6CEE3",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "valor": "Entisoles",
+      "etiqueta": "Entisoles",
+      "color": "#F3A6B2",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "valor": "Inceptisoles",
+      "etiqueta": "Inceptisoles",
+      "color": "#A6A6A6",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "valor": "Molisoles",
+      "etiqueta": "Molisoles",
+      "color": "#8D5A99",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "valor": "Rio",
+      "etiqueta": "Curso de agua",
+      "color": "#1F78B4",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "valor": "Lagunas",
+      "etiqueta": "Cuerpo de agua",
+      "color": "#65B4E1",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "valor": "Complejo indiferenci",
+      "etiqueta": "Complejo indiferenciado",
+      "color": "#BEB297",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0
+     }
+    ],
+    "otros": {
+     "etiqueta": "Otros valores",
+     "color": "#9E9E9E"
+    }
+   },
+   "campos": {
+    "simbc": {
+     "alias": "Unidad cartográfica",
+     "orden": 1
+    },
+    "tipo_uc": {
+     "alias": "Tipo de unidad",
+     "orden": 2
+    },
+    "orden_sue1": {
+     "alias": "Orden del suelo dominante",
+     "orden": 3
+    },
+    "sgrup_sue1": {
+     "alias": "Subgrupo del suelo dominante",
+     "orden": 4
+    },
+    "porc_sue1": {
+     "alias": "Proporción del suelo dominante",
+     "orden": 5,
+     "unidad": "%"
+    },
+    "posi_sue1": {
+     "alias": "Posición en el paisaje",
+     "orden": 6
+    },
+    "ind_prod": {
+     "alias": "Índice de productividad",
+     "orden": 7
+    },
+    "limit_ppal": {
+     "alias": "Limitante principal",
+     "orden": 8
+    },
+    "limit_secu": {
+     "alias": "Limitante secundaria",
+     "orden": 9
+    },
+    "drenaje_s1": {
+     "alias": "Drenaje",
+     "orden": 10
+    },
+    "profund_s1": {
+     "alias": "Profundidad efectiva",
+     "orden": 11,
+     "unidad": "cm"
+    },
+    "text_sups1": {
+     "alias": "Textura superficial",
+     "orden": 12
+    },
+    "erhidr_s1": {
+     "alias": "Erosión hídrica",
+     "orden": 13
+    },
+    "ereoli_s1": {
+     "alias": "Erosión eólica",
+     "orden": 14
+    },
+    "alcalin_s1": {
+     "alias": "Alcalinidad",
+     "orden": 15
+    },
+    "orden_sue2": {
+     "alias": "Orden del suelo secundario",
+     "orden": 16
+    },
+    "porc_sue2": {
+     "alias": "Proporción del suelo secundario",
+     "orden": 17,
+     "unidad": "%"
+    }
+   },
+   "popup": {
+    "titulo": "Unidad {simbc}"
+   },
+   "busqueda": {
+    "campos": [
+     "simbc"
+    ],
+    "etiqueta": "Unidad {simbc}"
+   }
+  },
+  {
+   "id": "lenguas_indigenas",
+   "nombre_visible": "Lenguas indígenas por región",
+   "grupo": "Pueblos indígenas (INAI)",
+   "tipo": "vector",
+   "geometria": "poligono",
+   "url": "datos/lenguas_indigenas.fgb",
+   "visible_inicial": false,
+   "opacidad_inicial": 1,
+   "carga": "completa",
+   "estilo": {
+    "tipo": "categorizado",
+    "campo": "LENGUA",
+    "categorias": [
+     {
+      "valor": "4",
+      "etiqueta": "Tapiete",
+      "color": "#9F9D18",
+      "color_borde": "#FFFFFF",
+      "ancho_borde": 1.0,
+      "opacidad_relleno": 0.5
+     },
+     {
+      "valor": "5",
+      "etiqueta": "Chané",
+      "color": "#A00090",
+      "color_borde": "#FFFFFF",
+      "ancho_borde": 1.0,
+      "opacidad_relleno": 0.5
+     },
+     {
+      "valor": "7",
+      "etiqueta": "Ava guaraní",
+      "color": "#D6FF09",
+      "color_borde": "#FFFFFF",
+      "ancho_borde": 1.0,
+      "opacidad_relleno": 0.5
+     },
+     {
+      "valor": "9",
+      "etiqueta": "Chorote",
+      "color": "#FF0901",
+      "color_borde": "#FFFFFF",
+      "ancho_borde": 1.0,
+      "opacidad_relleno": 0.5
+     },
+     {
+      "valor": "14",
+      "etiqueta": "Conglomerado de lenguas",
+      "color": "#A6A6A6",
+      "color_borde": "#FFFFFF",
+      "ancho_borde": 1.0,
+      "opacidad_relleno": 0.5
+     },
+     {
+      "valor": "15",
+      "etiqueta": "Quechua",
+      "color": "#3CB400",
+      "color_borde": "#FFFFFF",
+      "ancho_borde": 1.0,
+      "opacidad_relleno": 0.5
+     }
+    ],
+    "ocultar_sin_clase": true
+   },
+   "campos": {
+    "LENGUA": {
+     "alias": "Lengua",
+     "orden": 1,
+     "valores": {
+      "4": "Tapiete",
+      "5": "Chané",
+      "7": "Ava guaraní",
+      "9": "Chorote",
+      "14": "Conglomerado de lenguas",
+      "15": "Quechua"
+     }
+    },
+    "OTROS_NOMB": {
+     "alias": "Otros nombres",
+     "orden": 2
+    },
+    "CODIGO_I_1": {
+     "alias": "Código ISO 639-3",
+     "orden": 3
+    },
+    "ZONA": {
+     "alias": "Zona",
+     "orden": 4
+    },
+    "LOCALIZACI": {
+     "alias": "Localización",
+     "orden": 5
+    },
+    "VARIEDADES": {
+     "alias": "Variedades",
+     "orden": 6
+    },
+    "POBLACION": {
+     "alias": "Población hablante",
+     "orden": 7
+    },
+    "SITUACION": {
+     "alias": "Situación",
+     "orden": 8
+    },
+    "COMO_SUENA": {
+     "alias": "Cómo suena",
+     "orden": 9
+    },
+    "REFERENCIA": {
+     "alias": "Referencias",
+     "orden": 10
+    }
+   },
+   "popup": {
+    "titulo": "{LENGUA}"
+   }
+  },
+  {
+   "id": "salta_forestal_parcelas",
+   "nombre_visible": "Salta Forestal · Parcelas de influencia",
+   "grupo": "Catastro",
+   "tipo": "vector",
+   "geometria": "poligono",
+   "url": "datos/salta_forestal_parcelas.fgb",
+   "visible_inicial": false,
+   "opacidad_inicial": 1,
+   "carga": "completa",
+   "fuente": "Fundación PRONORTE.",
+   "estilo": {
+    "tipo": "unico",
+    "color": "#2E7D32",
+    "opacidad_relleno": 0.35,
+    "color_borde": "#1B5E20",
+    "ancho_borde": 1.2
+   },
+   "campos": {
+    "categoria": {
+     "alias": "Categoría",
+     "orden": 1
+    },
+    "departa": {
+     "alias": "Código de departamento",
+     "orden": 2,
+     "texto": true
+    }
+   },
+   "popup": {
+    "titulo": "Parcela {categoria}"
+   }
+  },
+  {
+   "id": "parcelario_rural",
+   "nombre_visible": "Parcelario rural",
+   "grupo": "Catastro",
+   "tipo": "vector",
+   "geometria": "poligono",
+   "url": "datos/parcelario_rural.fgb",
+   "visible_inicial": false,
+   "opacidad_inicial": 1,
+   "carga": "por_vista",
+   "zoom_minimo": 11,
+   "fuente": "Dirección General de Inmuebles de Salta.",
+   "estilo": {
+    "tipo": "unico",
+    "sin_relleno": true,
+    "color_borde": "#8D6E63",
+    "ancho_borde": 0.8
+   },
+   "campos": {
+    "finca": {
+     "alias": "Finca",
+     "orden": 1
+    },
+    "vinculacio": {
+     "alias": "Vinculación catastral",
+     "orden": 2,
+     "texto": true
+    },
+    "plano": {
+     "alias": "Plano",
+     "orden": 3,
+     "texto": true
+    },
+    "departa": {
+     "alias": "Código de departamento",
+     "orden": 4,
+     "texto": true
+    },
+    "categoria": {
+     "alias": "Categoría",
+     "orden": 5
+    },
+    "localid": {
+     "alias": "Localidad (código)",
+     "orden": 6,
+     "texto": true
+    },
+    "seccion": {
+     "alias": "Sección",
+     "orden": 7
+    },
+    "area_ha": {
+     "alias": "Superficie",
+     "orden": 8,
+     "unidad": "ha",
+     "decimales": 2
+    }
+   },
+   "popup": {
+    "titulo": "Parcela {vinculacio}"
+   },
+   "busqueda": {
+    "campos": [
+     "finca",
+     "vinculacio"
+    ],
+    "etiqueta": "Parcela {vinculacio}"
+   }
+  },
+  {
+   "id": "municipios",
+   "nombre_visible": "Municipios",
+   "grupo": "Límites y localidades",
+   "tipo": "vector",
+   "geometria": "poligono",
+   "url": "datos/municipios.fgb",
+   "visible_inicial": false,
+   "opacidad_inicial": 1,
+   "carga": "completa",
+   "fuente": "IDESA.",
+   "estilo": {
+    "tipo": "unico",
+    "color_borde": "#959595",
+    "ancho_borde": 0.5,
+    "sin_relleno": true
+   },
+   "campos": {
+    "nombre": {
+     "alias": "Municipio",
+     "orden": 1
+    },
+    "departamen": {
+     "alias": "Departamento",
+     "orden": 2
+    },
+    "ley": {
+     "alias": "Ley",
+     "orden": 3
+    }
+   },
+   "popup": {
+    "titulo": "{nombre}"
+   },
+   "busqueda": {
+    "campos": [
+     "nombre"
+    ],
+    "etiqueta": "{nombre}"
+   }
+  },
+  {
+   "id": "departamentos",
+   "nombre_visible": "Departamentos",
+   "grupo": "Límites y localidades",
+   "tipo": "vector",
+   "geometria": "poligono",
+   "url": "datos/departamentos.fgb",
+   "visible_inicial": false,
+   "opacidad_inicial": 1,
+   "carga": "completa",
+   "fuente": "IGN.",
+   "estilo": {
+    "tipo": "unico",
+    "color_borde": "#404749",
+    "ancho_borde": 0.8,
+    "discontinua": true,
+    "sin_relleno": true
+   },
+   "campos": {
+    "nam": {
+     "alias": "Departamento",
+     "orden": 1
+    },
+    "fdc": {
+     "alias": "Fuente",
+     "orden": 2
+    }
+   },
+   "popup": {
+    "titulo": "{nam}"
+   },
+   "busqueda": {
+    "campos": [
+     "nam"
+    ],
+    "etiqueta": "{nam}"
+   }
+  },
+  {
+   "id": "otbn_2009",
+   "nombre_visible": "OTBN (SINIA, 2009)",
+   "grupo": "Ambiente y áreas protegidas",
+   "tipo": "vector",
+   "geometria": "poligono",
+   "url": "datos/otbn_2009.fgb",
+   "visible_inicial": false,
+   "opacidad_inicial": 1,
+   "carga": "completa",
+   "fuente": "SINIA, Ministerio de Ambiente de la Nación.",
+   "estilo": {
+    "tipo": "categorizado",
+    "campo": "cat_cons",
+    "categorias": [
+     {
+      "valor": "I",
+      "etiqueta": "Categoría I",
+      "color": "#FF1201",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "valor": "II",
+      "etiqueta": "Categoría II",
+      "color": "#FFEE01",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "valor": "III",
+      "etiqueta": "Categoría III",
+      "color": "#01FF38",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0
+     }
+    ],
+    "ocultar_sin_clase": true
+   },
+   "campos": {
+    "cat_cons": {
+     "alias": "Categoría",
+     "orden": 1
+    },
+    "clase": {
+     "alias": "Clase",
+     "orden": 2
+    },
+    "area_ha": {
+     "alias": "Superficie",
+     "orden": 3,
+     "unidad": "ha",
+     "decimales": 2
+    }
+   },
+   "popup": {
+    "titulo": "Categoría {cat_cons}"
+   }
+  },
+  {
+   "id": "otbn_2025",
+   "nombre_visible": "OTBN provincial (2025)",
+   "grupo": "Ambiente y áreas protegidas",
+   "tipo": "vector",
+   "geometria": "poligono",
+   "url": "datos/otbn_2025.fgb",
+   "visible_inicial": false,
+   "opacidad_inicial": 1,
+   "carga": "completa",
+   "fuente": "Gobierno de la Provincia de Salta (Ley 8.483). Simplificado a 50 m para la web.",
+   "estilo": {
+    "tipo": "categorizado",
+    "campo": "Cat_cons",
+    "categorias": [
+     {
+      "valor": "I",
+      "etiqueta": "Categoría I",
+      "color": "#FF1201",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "valor": "II",
+      "etiqueta": "Categoría II",
+      "color": "#FFEE01",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "valor": "Area de produccion y conservacion",
+      "etiqueta": "Area de Produccion y Conservacion (APC)",
+      "color": "#8B260F",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "valor": "Transformado",
+      "etiqueta": "Transformado",
+      "color": "#A4A4A4",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0
+     }
+    ],
+    "otros": {
+     "etiqueta": "Otros valores",
+     "color": "#9E9E9E"
+    }
+   },
+   "campos": {
+    "Cat_cons": {
+     "alias": "Categoría",
+     "orden": 1
+    },
+    "Clase": {
+     "alias": "Clase",
+     "orden": 2
+    },
+    "Area_ha": {
+     "alias": "Superficie",
+     "orden": 3,
+     "unidad": "ha",
+     "decimales": 0
+    }
+   },
+   "popup": {
+    "titulo": "Categoría {Cat_cons}"
+   }
+  },
+  {
+   "id": "areas_cites",
+   "nombre_visible": "Áreas de especies CITES",
+   "grupo": "Ambiente y áreas protegidas",
+   "tipo": "vector",
+   "geometria": "poligono",
+   "url": "datos/areas_cites.fgb",
+   "visible_inicial": false,
+   "opacidad_inicial": 1,
+   "carga": "completa",
+   "estilo": {
+    "tipo": "unico",
+    "color": "#FFAF19",
+    "color_borde": "#FFAF19",
+    "ancho_borde": 0.8,
+    "opacidad_relleno": 1,
+    "trama": "lineas",
+    "trama_angulo": 45.0
+   },
+   "campos": {
+    "n_comun": {
+     "alias": "Nombre común",
+     "orden": 1
+    },
+    "n_spp": {
+     "alias": "Especie",
+     "orden": 2
+    },
+    "Apendice": {
+     "alias": "Apéndice CITES",
+     "orden": 3
+    },
+    "Fecha": {
+     "alias": "Año",
+     "orden": 4,
+     "texto": true
+    },
+    "Fuente": {
+     "alias": "Fuente",
+     "orden": 5
+    }
+   },
+   "popup": {
+    "titulo": "{n_comun}"
+   }
+  },
+  {
+   "id": "areas_aicas",
+   "nombre_visible": "Áreas importantes para la conservación de las aves (AICA)",
+   "grupo": "Ambiente y áreas protegidas",
+   "tipo": "vector",
+   "geometria": "poligono",
+   "url": "datos/areas_aicas.fgb",
+   "visible_inicial": false,
+   "opacidad_inicial": 1,
+   "carga": "completa",
+   "estilo": {
+    "tipo": "unico",
+    "color": "#3700DC",
+    "color_borde": "#3700DC",
+    "ancho_borde": 0.8,
+    "opacidad_relleno": 1,
+    "trama": "lineas",
+    "trama_angulo": 45.0
+   },
+   "campos": {
+    "NATNAME": {
+     "alias": "Nombre",
+     "orden": 1
+    },
+    "IBACODE": {
+     "alias": "Código AICA",
+     "orden": 2
+    },
+    "PROTECCION": {
+     "alias": "Protección",
+     "orden": 3
+    }
+   },
+   "popup": {
+    "titulo": "{NATNAME}"
+   },
+   "busqueda": {
+    "campos": [
+     "NATNAME"
+    ],
+    "etiqueta": "{NATNAME}"
+   }
+  },
+  {
+   "id": "areas_mab",
+   "nombre_visible": "Reservas de la Biósfera y sitios Ramsar",
+   "grupo": "Ambiente y áreas protegidas",
+   "tipo": "vector",
+   "geometria": "poligono",
+   "url": "datos/areas_mab.fgb",
+   "visible_inicial": false,
+   "opacidad_inicial": 1,
+   "carga": "completa",
+   "estilo": {
+    "tipo": "unico",
+    "color": "#0B5501",
+    "color_borde": "#0B5501",
+    "ancho_borde": 0.8,
+    "opacidad_relleno": 1,
+    "trama": "lineas",
+    "trama_angulo": 45.0
+   },
+   "campos": {
+    "Nombre": {
+     "alias": "Nombre",
+     "orden": 1
+    },
+    "Categoria": {
+     "alias": "Categoría",
+     "orden": 2
+    },
+    "Año": {
+     "alias": "Año",
+     "orden": 3,
+     "texto": true
+    },
+    "Jurisdicci": {
+     "alias": "Jurisdicción",
+     "orden": 4
+    },
+    "MarcoLegal": {
+     "alias": "Marco legal",
+     "orden": 5
+    },
+    "IUCN": {
+     "alias": "Categoría UICN",
+     "orden": 6
+    },
+    "Provinc": {
+     "alias": "Provincias",
+     "orden": 7
+    },
+    "PATROCINAN": {
+     "alias": "Programa",
+     "orden": 8
+    },
+    "Sup_ha": {
+     "alias": "Superficie",
+     "orden": 9,
+     "unidad": "ha",
+     "decimales": 0
+    }
+   },
+   "popup": {
+    "titulo": "{Nombre}"
+   },
+   "busqueda": {
+    "campos": [
+     "Nombre"
+    ],
+    "etiqueta": "{Nombre}"
+   }
+  },
+  {
+   "id": "areas_protegidas",
+   "nombre_visible": "Áreas naturales protegidas",
+   "grupo": "Ambiente y áreas protegidas",
+   "tipo": "vector",
+   "geometria": "poligono",
+   "url": "datos/areas_protegidas.fgb",
+   "visible_inicial": false,
+   "opacidad_inicial": 1,
+   "carga": "completa",
+   "fuente": "Fundación PRONORTE (APN, ProYungas, SINIA, SIB).",
+   "estilo": {
+    "tipo": "categorizado",
+    "campo": "cat_gral",
+    "categorias": [
+     {
+      "valores": [
+       "Parque Nacional",
+       "Reserva Nacional"
+      ],
+      "etiqueta": "Parque/Reserva Nacional",
+      "color": "#1D5A09",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "valores": [
+       "Parque Provincial",
+       "Reserva Provincial"
+      ],
+      "etiqueta": "Parque/Reserva Provincial",
+      "color": "#31990F",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "valores": [
+       "Reserva Provincial (en disputa)"
+      ],
+      "etiqueta": "Reserva Provincial (en disputa)",
+      "color": "#545454",
+      "color_borde": "#545454",
+      "ancho_borde": 0.8,
+      "opacidad_relleno": 1,
+      "trama": "lineas",
+      "trama_angulo": 45.0
+     },
+     {
+      "valores": [
+       "Reserva Municipal"
+      ],
+      "etiqueta": "Parque/Reserva Municipal",
+      "color": "#4AE617",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "valores": [
+       "Reserva Privada"
+      ],
+      "etiqueta": "Reserva Privada",
+      "color": "#F4E221",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "valores": [
+       "Bosque Protector",
+       "Reserva de Uso Múltiple",
+       "Área de Conservación"
+      ],
+      "etiqueta": "Otras áreas naturales protegidas",
+      "color": "#FF8001",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "valores": [
+       "Monumento Natural",
+       "Refugio de Vida Silvestre"
+      ],
+      "etiqueta": "Refugio de vida silvestre o monumento natural",
+      "color": "#C0006D",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0
+     }
+    ],
+    "ocultar_sin_clase": true
+   },
+   "campos": {
+    "nombre": {
+     "alias": "Nombre",
+     "orden": 1
+    },
+    "cat_gral": {
+     "alias": "Categoría",
+     "orden": 2
+    },
+    "tipo_AP": {
+     "alias": "Tipo de área",
+     "orden": 3
+    },
+    "juris": {
+     "alias": "Jurisdicción",
+     "orden": 4
+    },
+    "adm": {
+     "alias": "Administración",
+     "orden": 5
+    },
+    "org_adm": {
+     "alias": "Organismo administrador",
+     "orden": 6
+    },
+    "creacion": {
+     "alias": "Año de creación",
+     "orden": 7,
+     "texto": true
+    },
+    "ins_legal": {
+     "alias": "Instrumento legal",
+     "orden": 8
+    },
+    "dom_tierra": {
+     "alias": "Dominio de la tierra",
+     "orden": 9
+    },
+    "cat_IUCN": {
+     "alias": "Categoría UICN",
+     "orden": 10
+    },
+    "ecorregion": {
+     "alias": "Ecorregión",
+     "orden": 11
+    },
+    "depto": {
+     "alias": "Departamento",
+     "orden": 12
+    },
+    "area_ha": {
+     "alias": "Superficie",
+     "orden": 13,
+     "unidad": "ha",
+     "decimales": 2
+    },
+    "fuente": {
+     "alias": "Fuente",
+     "orden": 14
+    }
+   },
+   "popup": {
+    "titulo": "{nombre}"
+   },
+   "busqueda": {
+    "campos": [
+     "nombre"
+    ],
+    "etiqueta": "{nombre}"
+   }
+  },
+  {
+   "id": "vialidad_regiones",
+   "nombre_visible": "Regiones de Vialidad de Salta",
+   "grupo": "Transporte",
+   "tipo": "vector",
+   "geometria": "poligono",
+   "url": "datos/vialidad_regiones.fgb",
+   "visible_inicial": false,
+   "opacidad_inicial": 1,
+   "carga": "completa",
+   "estilo": {
+    "tipo": "categorizado",
+    "campo": "nam",
+    "categorias": [
+     {
+      "valor": "Región Norte",
+      "etiqueta": "Región Norte",
+      "color": "#FFF4B5",
+      "color_borde": "#FFEA29",
+      "ancho_borde": 2.3,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "valor": "Región Este",
+      "etiqueta": "Región Este",
+      "color": "#B9FFFE",
+      "color_borde": "#00ECE0",
+      "ancho_borde": 2.3,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "valor": "Región Sur",
+      "etiqueta": "Región Sur",
+      "color": "#FEBDF4",
+      "color_borde": "#FF45F3",
+      "ancho_borde": 2.3,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "valor": "Región Oeste",
+      "etiqueta": "Región Oeste",
+      "color": "#FFE0B9",
+      "color_borde": "#FF950B",
+      "ancho_borde": 2.3,
+      "opacidad_relleno": 1.0
+     }
+    ],
+    "ocultar_sin_clase": true
+   },
+   "campos": {
+    "nam": {
+     "alias": "Región",
+     "orden": 1
+    },
+    "fdc": {
+     "alias": "Fuente",
+     "orden": 2
+    }
+   },
+   "popup": {
+    "titulo": "{nam}"
+   }
+  },
+  {
+   "id": "biomasa_wisdom",
+   "nombre_visible": "Balance de biomasa WISDOM 2016",
+   "grupo": "Industria y energía/Biomasa",
+   "tipo": "vector",
+   "geometria": "poligono",
+   "url": "datos/biomasa_wisdom.fgb",
+   "visible_inicial": false,
+   "opacidad_inicial": 1,
+   "carga": "completa",
+   "fuente": "FAO e INTA, WISDOM Argentina 2016.",
+   "estilo": {
+    "tipo": "graduado",
+    "campo": "Balance_tn_anio",
+    "rangos": [
+     {
+      "min": -999.57,
+      "max": -60.0,
+      "etiqueta": "Déficit inferior a -60 tn/año",
+      "color": "#D7191C",
+      "color_borde": "#545454",
+      "ancho_borde": 0.5,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "min": -60.0,
+      "max": -5.0,
+      "etiqueta": "-60 a -5",
+      "color": "#EA643F",
+      "color_borde": "#545454",
+      "ancho_borde": 0.5,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "min": -5.0,
+      "max": -1.0,
+      "etiqueta": "-5 a -1",
+      "color": "#FDAE61",
+      "color_borde": "#545454",
+      "ancho_borde": 0.5,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "min": -1.0,
+      "max": 0.0,
+      "etiqueta": "-1 a 0",
+      "color": "#FED791",
+      "color_borde": "#545454",
+      "ancho_borde": 0.5,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "min": 0.0,
+      "max": 7500.0,
+      "etiqueta": "0 a 7500",
+      "color": "#FFFFC0",
+      "color_borde": "#545454",
+      "ancho_borde": 0.5,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "min": 7500.0,
+      "max": 28700.0,
+      "etiqueta": "7500 a 28700",
+      "color": "#D3EC95",
+      "color_borde": "#545454",
+      "ancho_borde": 0.5,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "min": 28700.0,
+      "max": 57800.0,
+      "etiqueta": "28700 a 57800",
+      "color": "#A6D96A",
+      "color_borde": "#545454",
+      "ancho_borde": 0.5,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "min": 57800.0,
+      "max": 96800.0,
+      "etiqueta": "57800 a 96800",
+      "color": "#60B856",
+      "color_borde": "#545454",
+      "ancho_borde": 0.5,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "min": 96800.0,
+      "max": 242582.8815,
+      "etiqueta": "Supéravit superior a 96800 tn/año",
+      "color": "#1A9641",
+      "color_borde": "#545454",
+      "ancho_borde": 0.5,
+      "opacidad_relleno": 1.0
+     }
+    ],
+    "otros": {
+     "etiqueta": "Sin dato",
+     "color": "#BDBDBD"
+    }
+   },
+   "campos": {
+    "Balance_tn_anio": {
+     "alias": "Balance de biomasa",
+     "orden": 1,
+     "unidad": "t/año",
+     "decimales": 0
+    },
+    "radio_censal": {
+     "alias": "Radio censal",
+     "orden": 2,
+     "texto": true
+    }
+   },
+   "popup": {
+    "titulo": "Radio censal {radio_censal}"
+   }
+  },
+  {
+   "id": "hc_concesiones",
+   "nombre_visible": "Concesiones de explotación",
+   "grupo": "Industria y energía/Hidrocarburos",
+   "tipo": "vector",
+   "geometria": "poligono",
+   "url": "datos/hc_concesiones.fgb",
+   "visible_inicial": false,
+   "opacidad_inicial": 1,
+   "carga": "completa",
+   "fuente": "Secretaría de Energía de la Nación.",
+   "estilo": {
+    "tipo": "categorizado",
+    "campo": "empresa_informante",
+    "categorias": [
+     {
+      "valor": "HIGH LUCK GROUP LTD. - SUCURSAL ARGENTINA",
+      "etiqueta": "High Luck Group LTD - Sucursal Argentina",
+      "color": "#80CA74",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "valor": "MADALENA ENERGY ARGENTINA SRL",
+      "etiqueta": "Madalena Energy Argentina SRL",
+      "color": "#1CE5CA",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "valor": "PAN AMERICAN ENERGY SL",
+      "etiqueta": "Pan American Energy SL",
+      "color": "#C8B74B",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "valor": "PRESIDENT PETROLEUM S.A.",
+      "etiqueta": "President Petroleum SA",
+      "color": "#586AE4",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "valor": "TECPETROL S.A.",
+      "etiqueta": "Tecpetrol SA",
+      "color": "#D42F42",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0
+     }
+    ],
+    "ocultar_sin_clase": true
+   },
+   "campos": {
+    "areapermisoconcesion": {
+     "alias": "Área",
+     "orden": 1
+    },
+    "id_concesion": {
+     "alias": "Código",
+     "orden": 2,
+     "texto": true
+    },
+    "empresa_operadora": {
+     "alias": "Empresa operadora",
+     "orden": 3
+    },
+    "empresa_informante": {
+     "alias": "Empresa informante",
+     "orden": 4
+    },
+    "participacion": {
+     "alias": "Participación",
+     "orden": 5
+    },
+    "estadodearea": {
+     "alias": "Estado",
+     "orden": 6
+    }
+   },
+   "popup": {
+    "titulo": "{areapermisoconcesion}"
+   },
+   "busqueda": {
+    "campos": [
+     "areapermisoconcesion"
+    ],
+    "etiqueta": "{areapermisoconcesion}"
+   }
+  },
+  {
+   "id": "fajas_litogeneticas",
+   "nombre_visible": "Fajas litogenéticas",
+   "grupo": "Industria y energía/Minería",
+   "tipo": "vector",
+   "geometria": "poligono",
+   "url": "datos/fajas_litogeneticas.fgb",
+   "visible_inicial": false,
+   "opacidad_inicial": 1,
+   "carga": "completa",
+   "fuente": "SEGEMAR.",
+   "estilo": {
+    "tipo": "categorizado",
+    "campo": "mineral_roca",
+    "categorias": [
+     {
+      "valor": "Azufre",
+      "etiqueta": "Azufre",
+      "color": "#549DE2",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "valor": "Baritina",
+      "etiqueta": "Baritina",
+      "color": "#2FCDB0",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "valor": "Boratos, Sal, Sulfato de Na, Salmueras de Li",
+      "etiqueta": "Boratos, Sal, Sulfato de Na, Salmueras de Li",
+      "color": "#D3B739",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "valor": "Cuarzo-Feldespato-Mica",
+      "etiqueta": "Cuarzo-Feldespato-Mica",
+      "color": "#38D44F",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "valor": "Micas-Cuarzo-Feldespato, Caliza cristalina",
+      "etiqueta": "Micas-Cuarzo-Feldespato, Caliza cristalina",
+      "color": "#A3E754",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "valor": "Onix-Travertino, Boratos",
+      "etiqueta": "Onix-Travertino, Boratos",
+      "color": "#E85C43",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "valor": "Perlita",
+      "etiqueta": "Perlita",
+      "color": "#B043C8",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "valor": "Sal, Yeso, Bentonita, Caliza, Arcilla, Ceolitas",
+      "etiqueta": "Sal, Yeso, Bentonita, Caliza, Arcilla, Ceolitas",
+      "color": "#E63691",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0
+     }
+    ],
+    "ocultar_sin_clase": true
+   },
+   "campos": {
+    "faja": {
+     "alias": "Faja",
+     "orden": 1
+    },
+    "mineral_roca": {
+     "alias": "Mineral o roca",
+     "orden": 2
+    },
+    "potencial": {
+     "alias": "Potencial",
+     "orden": 3
+    },
+    "descripcion": {
+     "alias": "Descripción",
+     "orden": 4
+    },
+    "modelos_asociados": {
+     "alias": "Modelos asociados",
+     "orden": 5
+    },
+    "unidades_geologicas": {
+     "alias": "Unidades geológicas",
+     "orden": 6
+    },
+    "provincias_geologicas": {
+     "alias": "Provincias geológicas",
+     "orden": 7
+    },
+    "sigla": {
+     "alias": "Sigla",
+     "orden": 8
+    }
+   },
+   "popup": {
+    "titulo": "{mineral_roca}"
+   }
+  },
+  {
+   "id": "parcelario_minero",
+   "nombre_visible": "Parcelario minero",
+   "grupo": "Industria y energía/Minería",
+   "tipo": "vector",
+   "geometria": "poligono",
+   "url": "datos/parcelario_minero.fgb",
+   "visible_inicial": false,
+   "opacidad_inicial": 1,
+   "carga": "completa",
+   "estilo": {
+    "tipo": "categorizado",
+    "campo": "tipo",
+    "categorias": [
+     {
+      "valor": "Cantera",
+      "etiqueta": "Cantera",
+      "color": "#30123B",
+      "color_borde": "#CBCBCB",
+      "ancho_borde": 0.5,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "valor": "Cateo",
+      "etiqueta": "Cateo",
+      "color": "#466BE3",
+      "color_borde": "#CBCBCB",
+      "ancho_borde": 0.5,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "valor": "Convenio",
+      "etiqueta": "Convenio",
+      "color": "#28BCEB",
+      "color_borde": "#CBCBCB",
+      "ancho_borde": 0.5,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "valor": "Grupo Minero",
+      "etiqueta": "Grupo Minero",
+      "color": "#32F298",
+      "color_borde": "#CBCBCB",
+      "ancho_borde": 0.5,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "valor": "Manifestacion",
+      "etiqueta": "Manifestacion",
+      "color": "#A4FC3C",
+      "color_borde": "#CBCBCB",
+      "ancho_borde": 0.5,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "valor": "Mina",
+      "etiqueta": "Mina",
+      "color": "#EECF3A",
+      "color_borde": "#CBCBCB",
+      "ancho_borde": 0.5,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "valor": "Servidumbre",
+      "etiqueta": "Servidumbre",
+      "color": "#FB7E21",
+      "color_borde": "#CBCBCB",
+      "ancho_borde": 0.5,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "valor": "Zona de Investigación Geológica Minera",
+      "etiqueta": "Zona de Investigación Geológica Minera",
+      "color": "#D02F05",
+      "color_borde": "#CBCBCB",
+      "ancho_borde": 0.5,
+      "opacidad_relleno": 1.0
+     }
+    ],
+    "ocultar_sin_clase": true
+   },
+   "campos": {
+    "nombre": {
+     "alias": "Nombre",
+     "orden": 1
+    },
+    "tipo": {
+     "alias": "Tipo",
+     "orden": 2
+    },
+    "expediente": {
+     "alias": "Expediente",
+     "orden": 3,
+     "texto": true
+    },
+    "mineral": {
+     "alias": "Mineral",
+     "orden": 4
+    },
+    "estado": {
+     "alias": "Estado",
+     "orden": 5
+    },
+    "concesiona": {
+     "alias": "Concesionario",
+     "orden": 6
+    },
+    "resolucion": {
+     "alias": "Resolución",
+     "orden": 7
+    },
+    "fecha_inic": {
+     "alias": "Fecha de inicio",
+     "orden": 8
+    },
+    "departamen": {
+     "alias": "Departamento",
+     "orden": 9
+    },
+    "municipio": {
+     "alias": "Municipio",
+     "orden": 10
+    },
+    "lugar": {
+     "alias": "Lugar",
+     "orden": 11
+    },
+    "area_ha": {
+     "alias": "Superficie",
+     "orden": 12,
+     "unidad": "ha",
+     "decimales": 2
+    }
+   },
+   "popup": {
+    "titulo": "{tipo} {nombre}"
+   },
+   "busqueda": {
+    "campos": [
+     "nombre",
+     "expediente"
+    ],
+    "etiqueta": "{tipo} {nombre}"
+   }
+  },
+  {
+   "id": "tabaco_areas_riego",
+   "nombre_visible": "Áreas de riego",
+   "grupo": "PRONORTE/Consorcios tabacaleros",
+   "tipo": "vector",
+   "geometria": "poligono",
+   "url": "datos/tabaco_areas_riego.fgb",
+   "visible_inicial": false,
+   "opacidad_inicial": 1,
+   "carga": "completa",
+   "estilo": {
+    "tipo": "categorizado",
+    "campo": "Consorcio",
+    "categorias": [
+     {
+      "valor": "C.U.S.H. Arenales",
+      "etiqueta": "C.U.S.H. Arenales",
+      "color": "#2C1136",
+      "color_borde": "#232323",
+      "ancho_borde": 0.5,
+      "opacidad_relleno": 1.0,
+      "discontinua": true
+     },
+     {
+      "valor": "C.U.S.H. Chicoana-Pulares",
+      "etiqueta": "C.U.S.H. Chicoana-Pulares",
+      "color": "#3D48AB",
+      "color_borde": "#232323",
+      "ancho_borde": 0.5,
+      "opacidad_relleno": 1.0,
+      "discontinua": true
+     },
+     {
+      "valor": "C.U.S.H. Corralito",
+      "etiqueta": "C.U.S.H. Corralito",
+      "color": "#407AE4",
+      "color_borde": "#232323",
+      "ancho_borde": 0.5,
+      "opacidad_relleno": 1.0,
+      "discontinua": true
+     },
+     {
+      "valor": "C.U.S.H. El Espinal",
+      "etiqueta": "C.U.S.H. El Espinal",
+      "color": "#24AAD4",
+      "color_borde": "#232323",
+      "ancho_borde": 0.5,
+      "opacidad_relleno": 1.0,
+      "discontinua": true
+     },
+     {
+      "valor": "C.U.S.H. Guachipas",
+      "etiqueta": "C.U.S.H. Guachipas",
+      "color": "#19D1A5",
+      "color_borde": "#232323",
+      "ancho_borde": 0.5,
+      "opacidad_relleno": 1.0,
+      "discontinua": true
+     },
+     {
+      "valor": "C.U.S.H. Miraflores-Saucelito",
+      "etiqueta": "C.U.S.H. Miraflores-Saucelito",
+      "color": "#4FE269",
+      "color_borde": "#232323",
+      "ancho_borde": 0.5,
+      "opacidad_relleno": 1.0,
+      "discontinua": true
+     },
+     {
+      "valor": "C.U.S.H. Mojotoro",
+      "etiqueta": "C.U.S.H. Mojotoro",
+      "color": "#95E436",
+      "color_borde": "#232323",
+      "ancho_borde": 0.5,
+      "opacidad_relleno": 1.0,
+      "discontinua": true
+     },
+     {
+      "valor": "C.U.S.H. Río Piedras",
+      "etiqueta": "C.U.S.H. Río Piedras",
+      "color": "#C4CC31",
+      "color_borde": "#232323",
+      "ancho_borde": 0.5,
+      "opacidad_relleno": 1.0,
+      "discontinua": true
+     },
+     {
+      "valor": "C.U.S.H. Río Toro",
+      "etiqueta": "C.U.S.H. Río Toro",
+      "color": "#E0A532",
+      "color_borde": "#232323",
+      "ancho_borde": 0.5,
+      "opacidad_relleno": 1.0,
+      "discontinua": true
+     },
+     {
+      "valor": "C.U.S.H. San Ramón-Las Pircas",
+      "etiqueta": "C.U.S.H. San Ramón-Las Pircas",
+      "color": "#E1711E",
+      "color_borde": "#232323",
+      "ancho_borde": 0.5,
+      "opacidad_relleno": 1.0,
+      "discontinua": true
+     },
+     {
+      "valor": "C.U.S.H. Talapampa",
+      "etiqueta": "C.U.S.H. Talapampa",
+      "color": "#CB3D09",
+      "color_borde": "#232323",
+      "ancho_borde": 0.5,
+      "opacidad_relleno": 1.0,
+      "discontinua": true
+     },
+     {
+      "valor": "C.U.S.H. Toro MD-La Cámara",
+      "etiqueta": "C.U.S.H. Toro MD-La Cámara",
+      "color": "#A51A02",
+      "color_borde": "#232323",
+      "ancho_borde": 0.5,
+      "opacidad_relleno": 1.0,
+      "discontinua": true
+     },
+     {
+      "valor": "C.U.S.H. Chuñapampa",
+      "etiqueta": "C.U.S.H. Chuñapampa",
+      "color": "#54C834",
+      "color_borde": "#232323",
+      "ancho_borde": 0.5,
+      "opacidad_relleno": 1.0,
+      "discontinua": true
+     },
+     {
+      "valor": "C.U.S.H. La Candelaria",
+      "etiqueta": "C.U.S.H. La Candelaria",
+      "color": "#DB5EC0",
+      "color_borde": "#232323",
+      "ancho_borde": 0.5,
+      "opacidad_relleno": 1.0,
+      "discontinua": true
+     },
+     {
+      "valor": "C.U.S.H. La Viña",
+      "etiqueta": "C.U.S.H. La Viña",
+      "color": "#ED7992",
+      "color_borde": "#232323",
+      "ancho_borde": 0.5,
+      "opacidad_relleno": 1.0,
+      "discontinua": true
+     },
+     {
+      "valor": "C.U.S.H. Las Pavas",
+      "etiqueta": "C.U.S.H. Las Pavas",
+      "color": "#5A93C8",
+      "color_borde": "#232323",
+      "ancho_borde": 0.5,
+      "opacidad_relleno": 1.0,
+      "discontinua": true
+     },
+     {
+      "valor": "C.U.S.H. Lola Mora-El Tala",
+      "etiqueta": "C.U.S.H. Lola Mora-El Tala",
+      "color": "#8A64D0",
+      "color_borde": "#232323",
+      "ancho_borde": 0.5,
+      "opacidad_relleno": 1.0,
+      "discontinua": true
+     },
+     {
+      "valor": "C.U.S.H. Río Metán",
+      "etiqueta": "C.U.S.H. Río Metán",
+      "color": "#ED7CB4",
+      "color_borde": "#232323",
+      "ancho_borde": 0.5,
+      "opacidad_relleno": 1.0,
+      "discontinua": true
+     },
+     {
+      "valor": "C.U.S.H. Río Tala",
+      "etiqueta": "C.U.S.H. Río Tala",
+      "color": "#BC7CE1",
+      "color_borde": "#232323",
+      "ancho_borde": 0.5,
+      "opacidad_relleno": 1.0,
+      "discontinua": true
+     },
+     {
+      "valor": "C.U.S.H. Río Wierna",
+      "etiqueta": "C.U.S.H. Río Wierna",
+      "color": "#EEA419",
+      "color_borde": "#232323",
+      "ancho_borde": 0.5,
+      "opacidad_relleno": 1.0,
+      "discontinua": true
+     }
+    ],
+    "ocultar_sin_clase": true
+   },
+   "campos": {
+    "Consorcio": {
+     "alias": "Consorcio",
+     "orden": 1
+    },
+    "Perm_ha": {
+     "alias": "Superficie con riego permanente",
+     "orden": 2,
+     "unidad": "ha",
+     "decimales": 1
+    },
+    "Even_ha": {
+     "alias": "Superficie con riego eventual",
+     "orden": 3,
+     "unidad": "ha",
+     "decimales": 1
+    },
+    "Usuarios": {
+     "alias": "Usuarios",
+     "orden": 4
+    },
+    "Recorrido": {
+     "alias": "Recorrido",
+     "orden": 5
+    }
+   },
+   "popup": {
+    "titulo": "{Consorcio}"
+   },
+   "busqueda": {
+    "campos": [
+     "Consorcio"
+    ],
+    "etiqueta": "{Consorcio}"
+   }
+  },
+  {
+   "id": "red_ferroviaria",
+   "nombre_visible": "Red ferroviaria",
+   "grupo": "Transporte",
+   "tipo": "vector",
+   "geometria": "linea",
+   "url": "datos/red_ferroviaria.fgb",
+   "visible_inicial": false,
+   "opacidad_inicial": 1,
+   "carga": "completa",
+   "estilo": {
+    "tipo": "unico",
+    "color": "#000000",
+    "ancho_borde": 1,
+    "opacidad": 1.0
+   },
+   "campos": {
+    "fna": {
+     "alias": "Nombre",
+     "orden": 1
+    },
+    "nam": {
+     "alias": "Ramal",
+     "orden": 2
+    },
+    "gna": {
+     "alias": "Tipo",
+     "orden": 3
+    },
+    "fdc": {
+     "alias": "Fuente",
+     "orden": 4
+    }
+   },
+   "popup": {
+    "titulo": "{nam}"
+   }
+  },
+  {
+   "id": "red_vial_provincial",
+   "nombre_visible": "Red vial provincial",
+   "grupo": "Transporte",
+   "tipo": "vector",
+   "geometria": "linea",
+   "url": "datos/red_vial_provincial.fgb",
+   "visible_inicial": false,
+   "opacidad_inicial": 1,
+   "carga": "completa",
+   "fuente": "Dirección de Vialidad de Salta e IGN.",
+   "estilo": {
+    "tipo": "categorizado",
+    "campo": "CALZADA",
+    "categorias": [
+     {
+      "valor": "pavimentada",
+      "etiqueta": "Pavimentada",
+      "color": "#4B474C",
+      "ancho_borde": 1.5,
+      "opacidad": 1.0
+     },
+     {
+      "valor": "enripiada",
+      "etiqueta": "Enripiada",
+      "color": "#A5624D",
+      "ancho_borde": 1.5,
+      "opacidad": 1.0
+     },
+     {
+      "valor": "tierra o huella",
+      "etiqueta": "Tierra o huella",
+      "color": "#FF7D03",
+      "ancho_borde": 1.5,
+      "opacidad": 1.0
+     },
+     {
+      "valor": "variable",
+      "etiqueta": "Variable",
+      "color": "#09FD0D",
+      "ancho_borde": 1.5,
+      "opacidad": 1.0
+     },
+     {
+      "valor": "Sin datos",
+      "etiqueta": "Sin datos",
+      "color": "#C5C5C8",
+      "ancho_borde": 1.5,
+      "opacidad": 1.0
+     }
+    ],
+    "ocultar_sin_clase": true
+   },
+   "campos": {
+    "Name": {
+     "alias": "Ruta",
+     "orden": 1
+    },
+    "FNA": {
+     "alias": "Nombre completo",
+     "orden": 2
+    },
+    "RTN": {
+     "alias": "Tipo de ruta",
+     "orden": 3
+    },
+    "CALZADA": {
+     "alias": "Calzada",
+     "orden": 4
+    },
+    "TMDA_2014": {
+     "alias": "TMDA 2014",
+     "orden": 5,
+     "unidad": "veh./día"
+    },
+    "TMDA_2015": {
+     "alias": "TMDA 2015",
+     "orden": 6,
+     "unidad": "veh./día"
+    },
+    "TMDA_2016": {
+     "alias": "TMDA 2016",
+     "orden": 7,
+     "unidad": "veh./día"
+    },
+    "TMDA_2017": {
+     "alias": "TMDA 2017",
+     "orden": 8,
+     "unidad": "veh./día"
+    },
+    "TMDA_2018": {
+     "alias": "TMDA 2018",
+     "orden": 9,
+     "unidad": "veh./día"
+    },
+    "TMDA_2019": {
+     "alias": "TMDA 2019",
+     "orden": 10,
+     "unidad": "veh./día"
+    },
+    "TMDA_2021": {
+     "alias": "TMDA 2021",
+     "orden": 11,
+     "unidad": "veh./día"
+    },
+    "TMDA_2022": {
+     "alias": "TMDA 2022",
+     "orden": 12,
+     "unidad": "veh./día"
+    },
+    "TMDA_2023": {
+     "alias": "TMDA 2023",
+     "orden": 13,
+     "unidad": "veh./día"
+    },
+    "TMDA_2024": {
+     "alias": "TMDA 2024",
+     "orden": 14,
+     "unidad": "veh./día"
+    },
+    "TMDA_2025": {
+     "alias": "TMDA 2025",
+     "orden": 15,
+     "unidad": "veh./día"
+    }
+   },
+   "popup": {
+    "titulo": "{Name}"
+   },
+   "busqueda": {
+    "campos": [
+     "Name",
+     "FNA"
+    ],
+    "etiqueta": "{Name}"
+   }
+  },
+  {
+   "id": "red_vial_nacional",
+   "nombre_visible": "Red vial nacional",
+   "grupo": "Transporte",
+   "tipo": "vector",
+   "geometria": "linea",
+   "url": "datos/red_vial_nacional.fgb",
+   "visible_inicial": false,
+   "opacidad_inicial": 1,
+   "carga": "completa",
+   "estilo": {
+    "tipo": "categorizado",
+    "campo": "typ",
+    "categorias": [
+     {
+      "valor": "40",
+      "etiqueta": "Ruta nacional",
+      "color": "#FF1201",
+      "ancho_borde": 1.9,
+      "opacidad": 1.0
+     },
+     {
+      "valor": "47",
+      "etiqueta": "Autovía",
+      "color": "#FF1201",
+      "ancho_borde": 1.9,
+      "opacidad": 1.0
+     }
+    ],
+    "ocultar_sin_clase": true
+   },
+   "campos": {
+    "rtn": {
+     "alias": "Ruta nacional",
+     "orden": 1,
+     "texto": true
+    },
+    "calzadaDVS": {
+     "alias": "Calzada (DVS)",
+     "orden": 2
+    },
+    "categoriaDVS": {
+     "alias": "Categoría (DVS)",
+     "orden": 3
+    },
+    "fdc": {
+     "alias": "Fuente",
+     "orden": 4
+    }
+   },
+   "popup": {
+    "titulo": "Ruta Nacional {rtn}"
+   },
+   "busqueda": {
+    "campos": [
+     "rtn"
+    ],
+    "etiqueta": "Ruta Nacional {rtn}"
+   }
+  },
+  {
+   "id": "electricidad_edesa",
+   "nombre_visible": "Líneas de distribución (EDESA)",
+   "grupo": "Industria y energía/Red eléctrica",
+   "tipo": "vector",
+   "geometria": "linea",
+   "url": "datos/electricidad_edesa.fgb",
+   "visible_inicial": false,
+   "opacidad_inicial": 1,
+   "carga": "por_vista",
+   "zoom_minimo": 9,
+   "fuente": "EDESA.",
+   "estilo": {
+    "tipo": "categorizado",
+    "campo": "tension_kv",
+    "categorias": [
+     {
+      "valor": "33",
+      "etiqueta": "33 kV",
+      "color": "#00ABBE",
+      "ancho_borde": 1.3,
+      "opacidad": 1.0
+     },
+     {
+      "valor": "13.2",
+      "etiqueta": "13,2 kV",
+      "color": "#EA645D",
+      "ancho_borde": 1.3,
+      "opacidad": 1.0
+     }
+    ],
+    "otros": {
+     "etiqueta": "Sin datos",
+     "color": "#9A9C9A",
+     "ancho_borde": 1.3,
+     "opacidad": 1.0
+    }
+   },
+   "campos": {
+    "tension_kv": {
+     "alias": "Tensión",
+     "orden": 1,
+     "unidad": "kV"
+    }
+   },
+   "popup": {
+    "titulo": "Línea de {tension_kv}"
+   }
+  },
+  {
+   "id": "electricidad_cammesa",
+   "nombre_visible": "Líneas de alta tensión (CAMMESA)",
+   "grupo": "Industria y energía/Red eléctrica",
+   "tipo": "vector",
+   "geometria": "linea",
+   "url": "datos/electricidad_cammesa.fgb",
+   "visible_inicial": false,
+   "opacidad_inicial": 1,
+   "carga": "completa",
+   "fuente": "CAMMESA.",
+   "estilo": {
+    "tipo": "categorizado",
+    "campo": "tension_kv",
+    "categorias": [
+     {
+      "valores": [
+       132,
+       345,
+       500
+      ],
+      "etiqueta": "Alta tensión (AT)",
+      "color": "#000000",
+      "ancho_borde": 2.3,
+      "opacidad": 1.0
+     }
+    ],
+    "ocultar_sin_clase": true
+   },
+   "campos": {
+    "nombre": {
+     "alias": "Nombre",
+     "orden": 1
+    },
+    "tension_kv": {
+     "alias": "Tensión",
+     "orden": 2,
+     "unidad": "kV"
+    },
+    "propiedad": {
+     "alias": "Propiedad",
+     "orden": 3
+    },
+    "concesion": {
+     "alias": "Concesión",
+     "orden": 4
+    },
+    "seccion": {
+     "alias": "Sección",
+     "orden": 5
+    },
+    "material": {
+     "alias": "Material",
+     "orden": 6
+    },
+    "fases": {
+     "alias": "Fases",
+     "orden": 7
+    },
+    "fecha_puesta_servicio": {
+     "alias": "Puesta en servicio",
+     "orden": 8
+    }
+   },
+   "popup": {
+    "titulo": "{nombre}"
+   },
+   "busqueda": {
+    "campos": [
+     "nombre"
+    ],
+    "etiqueta": "{nombre}"
+   }
+  },
+  {
+   "id": "hc_ductos_midstream",
+   "nombre_visible": "Ductos (midstream y downstream)",
+   "grupo": "Industria y energía/Hidrocarburos",
+   "tipo": "vector",
+   "geometria": "linea",
+   "url": "datos/hc_ductos_midstream.fgb",
+   "visible_inicial": false,
+   "opacidad_inicial": 1,
+   "carga": "completa",
+   "fuente": "Secretaría de Energía de la Nación.",
+   "estilo": {
+    "tipo": "categorizado",
+    "campo": "tipotramo",
+    "categorias": [
+     {
+      "valor": "Distribucion",
+      "etiqueta": "Distribución",
+      "color": "#FFB82B",
+      "ancho_borde": 1.9,
+      "opacidad": 1.0
+     },
+     {
+      "valor": "Transporte",
+      "etiqueta": "Transporte",
+      "color": "#717171",
+      "ancho_borde": 1.9,
+      "opacidad": 1.0
+     },
+     {
+      "valor": "Proyectado",
+      "etiqueta": "Proyectado",
+      "color": "#0462FA",
+      "ancho_borde": 1.9,
+      "opacidad": 1.0
+     }
+    ],
+    "ocultar_sin_clase": true
+   },
+   "campos": {
+    "Ducto_tramo": {
+     "alias": "Tipo de ducto",
+     "orden": 1
+    },
+    "nombregaso": {
+     "alias": "Gasoducto",
+     "orden": 2
+    },
+    "nombretram": {
+     "alias": "Tramo",
+     "orden": 3
+    },
+    "tipotramo": {
+     "alias": "Tipo de tramo",
+     "orden": 4
+    },
+    "subtipotra": {
+     "alias": "Subtipo",
+     "orden": 5
+    },
+    "licenciata": {
+     "alias": "Licenciataria",
+     "orden": 6
+    }
+   },
+   "popup": {
+    "titulo": "{Ducto_tramo} {nombregaso}"
+   }
+  },
+  {
+   "id": "hc_ductos_upstream",
+   "nombre_visible": "Ductos (upstream)",
+   "grupo": "Industria y energía/Hidrocarburos",
+   "tipo": "vector",
+   "geometria": "linea",
+   "url": "datos/hc_ductos_upstream.fgb",
+   "visible_inicial": false,
+   "opacidad_inicial": 1,
+   "carga": "completa",
+   "fuente": "Secretaría de Energía de la Nación.",
+   "estilo": {
+    "tipo": "categorizado",
+    "campo": "tipo",
+    "categorias": [
+     {
+      "valor": "ACUEDUCTO",
+      "etiqueta": "Acueducto",
+      "color": "#B0D359",
+      "ancho_borde": 1.9,
+      "opacidad": 1.0
+     },
+     {
+      "valor": "GASODUCTO",
+      "etiqueta": "Gasoducto",
+      "color": "#D86459",
+      "ancho_borde": 1.9,
+      "opacidad": 1.0
+     },
+     {
+      "valor": "OLEODUCTO",
+      "etiqueta": "Óleoducto",
+      "color": "#6B83C3",
+      "ancho_borde": 1.9,
+      "opacidad": 1.0
+     },
+     {
+      "valor": "OTROS",
+      "etiqueta": "Otros",
+      "color": "#7EDDB8",
+      "ancho_borde": 1.9,
+      "opacidad": 1.0
+     }
+    ],
+    "ocultar_sin_clase": true
+   },
+   "campos": {
+    "ducto": {
+     "alias": "Ducto",
+     "orden": 1
+    },
+    "tipo": {
+     "alias": "Tipo",
+     "orden": 2
+    },
+    "nombre_tramo": {
+     "alias": "Tramo",
+     "orden": 3
+    },
+    "tipo_tramo": {
+     "alias": "Tendido",
+     "orden": 4
+    },
+    "diametro": {
+     "alias": "Diámetro",
+     "orden": 5,
+     "unidad": "pulg."
+    },
+    "espesor": {
+     "alias": "Espesor",
+     "orden": 6,
+     "unidad": "mm",
+     "decimales": 2
+    },
+    "profundidad": {
+     "alias": "Profundidad",
+     "orden": 7,
+     "unidad": "cm"
+    },
+    "material": {
+     "alias": "Material",
+     "orden": 8
+    },
+    "revestim": {
+     "alias": "Revestimiento",
+     "orden": 9
+    },
+    "empresa_informante": {
+     "alias": "Empresa informante",
+     "orden": 10
+    }
+   },
+   "popup": {
+    "titulo": "{ducto}"
+   }
+  },
+  {
+   "id": "ph40_canales",
+   "nombre_visible": "Canales",
+   "grupo": "PRONORTE/Plan Hídrico Ruta 40",
+   "tipo": "vector",
+   "geometria": "linea",
+   "url": "datos/ph40_canales.fgb",
+   "visible_inicial": false,
+   "opacidad_inicial": 1,
+   "carga": "completa",
+   "fuente": "Fundación PRONORTE.",
+   "estilo": {
+    "tipo": "categorizado",
+    "campo": "localidad",
+    "categorias": [
+     {
+      "valor": "Angastaco",
+      "etiqueta": "Angastaco",
+      "color": "#30123B",
+      "ancho_borde": 1.5,
+      "opacidad": 1.0
+     },
+     {
+      "valor": "Animaná",
+      "etiqueta": "Animaná",
+      "color": "#4662D8",
+      "ancho_borde": 1.5,
+      "opacidad": 1.0
+     },
+     {
+      "valor": "Cachi",
+      "etiqueta": "Cachi",
+      "color": "#35ABF8",
+      "ancho_borde": 1.5,
+      "opacidad": 1.0
+     },
+     {
+      "valor": "La Angostura",
+      "etiqueta": "La Angostura",
+      "color": "#1BE5B5",
+      "ancho_borde": 1.5,
+      "opacidad": 1.0
+     },
+     {
+      "valor": "La Poma",
+      "etiqueta": "La Poma",
+      "color": "#74FE5D",
+      "ancho_borde": 1.5,
+      "opacidad": 1.0
+     },
+     {
+      "valor": "Molinos",
+      "etiqueta": "Molinos",
+      "color": "#C9EF34",
+      "ancho_borde": 1.5,
+      "opacidad": 1.0
+     },
+     {
+      "valor": "Payogasta",
+      "etiqueta": "Payogasta",
+      "color": "#FBB938",
+      "ancho_borde": 1.5,
+      "opacidad": 1.0
+     },
+     {
+      "valor": "San Carlos",
+      "etiqueta": "San Carlos",
+      "color": "#F56918",
+      "ancho_borde": 1.5,
+      "opacidad": 1.0
+     },
+     {
+      "valor": "Seclantás",
+      "etiqueta": "Seclantás",
+      "color": "#C92903",
+      "ancho_borde": 1.5,
+      "opacidad": 1.0
+     }
+    ],
+    "ocultar_sin_clase": true
+   },
+   "campos": {
+    "nombre": {
+     "alias": "Nombre",
+     "orden": 1
+    },
+    "localidad": {
+     "alias": "Localidad",
+     "orden": 2
+    },
+    "consorcio": {
+     "alias": "Consorcio",
+     "orden": 3
+    }
+   },
+   "popup": {
+    "titulo": "{nombre}"
+   },
+   "busqueda": {
+    "campos": [
+     "nombre"
+    ],
+    "etiqueta": "{nombre}"
+   }
+  },
+  {
+   "id": "tabaco_canales_riego",
+   "nombre_visible": "Canales de riego",
+   "grupo": "PRONORTE/Consorcios tabacaleros",
+   "tipo": "vector",
+   "geometria": "linea",
+   "url": "datos/tabaco_canales_riego.fgb",
+   "visible_inicial": false,
+   "opacidad_inicial": 1,
+   "carga": "completa",
+   "estilo": {
+    "tipo": "categorizado",
+    "campo": "estado",
+    "categorias": [
+     {
+      "valor": "Bueno",
+      "etiqueta": "Bueno",
+      "color": "#33A02C",
+      "ancho_borde": 1.9,
+      "opacidad": 1.0
+     },
+     {
+      "valor": "Regular",
+      "etiqueta": "Regular",
+      "color": "#FFE607",
+      "ancho_borde": 1.9,
+      "opacidad": 1.0
+     },
+     {
+      "valor": "Precario",
+      "etiqueta": "Precario",
+      "color": "#F88811",
+      "ancho_borde": 1.9,
+      "opacidad": 1.0
+     },
+     {
+      "valor": "Malo",
+      "etiqueta": "Malo",
+      "color": "#FF0109",
+      "ancho_borde": 1.9,
+      "opacidad": 1.0
+     }
+    ],
+    "otros": {
+     "etiqueta": "Sin clasificar",
+     "color": "#737373",
+     "ancho_borde": 1.9,
+     "opacidad": 1.0
+    }
+   },
+   "campos": {
+    "Nombre": {
+     "alias": "Nombre",
+     "orden": 1
+    },
+    "Consorcio": {
+     "alias": "Consorcio",
+     "orden": 2
+    },
+    "Orden": {
+     "alias": "Orden",
+     "orden": 3
+    },
+    "Orden_1": {
+     "alias": "Tipo de conducción",
+     "orden": 4
+    },
+    "Material": {
+     "alias": "Material",
+     "orden": 5
+    },
+    "forma": {
+     "alias": "Forma",
+     "orden": 6
+    },
+    "finalidad": {
+     "alias": "Finalidad",
+     "orden": 7
+    },
+    "operacion": {
+     "alias": "Operación",
+     "orden": 8
+    },
+    "estado": {
+     "alias": "Estado",
+     "orden": 9
+    },
+    "observa": {
+     "alias": "Observaciones",
+     "orden": 10
+    }
+   },
+   "popup": {
+    "titulo": "{Nombre}"
+   }
+  },
+  {
+   "id": "inai_comunidades",
+   "nombre_visible": "Comunidades indígenas (2021)",
+   "grupo": "Pueblos indígenas (INAI)",
+   "tipo": "vector",
+   "geometria": "punto",
+   "url": "datos/inai_comunidades.fgb",
+   "visible_inicial": false,
+   "opacidad_inicial": 1,
+   "carga": "completa",
+   "fuente": "INAI, Registro Nacional de Comunidades Indígenas (2021).",
+   "estilo": {
+    "tipo": "categorizado",
+    "campo": "COMUNIDA_2",
+    "categorias": [
+     {
+      "valor": "Atacama",
+      "etiqueta": "Atacama",
+      "color": "#FFE601",
+      "color_borde": "#184B32",
+      "ancho_borde": 0.8,
+      "opacidad_relleno": 1.0,
+      "tamano": 6.0
+     },
+     {
+      "valor": "Ava Guaraní",
+      "etiqueta": "Ava Guaraní",
+      "color": "#FF8C09",
+      "color_borde": "#184B32",
+      "ancho_borde": 0.8,
+      "opacidad_relleno": 1.0,
+      "tamano": 6.0
+     },
+     {
+      "valor": "Chané",
+      "etiqueta": "Chané",
+      "color": "#A00090",
+      "color_borde": "#184B32",
+      "ancho_borde": 0.8,
+      "opacidad_relleno": 1.0,
+      "tamano": 6.0
+     },
+     {
+      "valor": "Chané - Guaraní",
+      "etiqueta": "Chané - Guaraní",
+      "color": "#E600CF",
+      "color_borde": "#184B32",
+      "ancho_borde": 0.8,
+      "opacidad_relleno": 1.0,
+      "tamano": 6.0
+     },
+     {
+      "valor": "Chorote",
+      "etiqueta": "Chorote",
+      "color": "#FF0901",
+      "color_borde": "#184B32",
+      "ancho_borde": 0.8,
+      "opacidad_relleno": 1.0,
+      "tamano": 6.0
+     },
+     {
+      "valor": "Chorote - Wichí",
+      "etiqueta": "Chorote - Wichí",
+      "color": "#FF4F4C",
+      "color_borde": "#184B32",
+      "ancho_borde": 0.8,
+      "opacidad_relleno": 1.0,
+      "tamano": 6.0
+     },
+     {
+      "valor": "Chulupí (Nivaclé)",
+      "etiqueta": "Chulupí (Nivaclé)",
+      "color": "#C8FF01",
+      "color_borde": "#184B32",
+      "ancho_borde": 0.8,
+      "opacidad_relleno": 1.0,
+      "tamano": 6.0
+     },
+     {
+      "valor": "Diaguita",
+      "etiqueta": "Diaguita",
+      "color": "#FF8401",
+      "color_borde": "#184B32",
+      "ancho_borde": 0.8,
+      "opacidad_relleno": 1.0,
+      "tamano": 6.0
+     },
+     {
+      "valor": "Diaguita Calchaquí",
+      "etiqueta": "Diaguita Calchaquí",
+      "color": "#FFA64C",
+      "color_borde": "#184B32",
+      "ancho_borde": 0.8,
+      "opacidad_relleno": 1.0,
+      "tamano": 6.0
+     },
+     {
+      "valor": "Diaguita Calchaquí - Wichí  - Lule",
+      "etiqueta": "Diaguita Calchaquí - Wichí  - Lule",
+      "color": "#FFCC99",
+      "color_borde": "#184B32",
+      "ancho_borde": 0.8,
+      "opacidad_relleno": 1.0,
+      "tamano": 6.0
+     },
+     {
+      "valor": "Guaraní",
+      "etiqueta": "Guaraní",
+      "color": "#0E8C4F",
+      "color_borde": "#184B32",
+      "ancho_borde": 0.8,
+      "opacidad_relleno": 1.0,
+      "tamano": 6.0
+     },
+     {
+      "valor": "Guaraní - Chané",
+      "etiqueta": "Guaraní - Chané",
+      "color": "#388C62",
+      "color_borde": "#184B32",
+      "ancho_borde": 0.8,
+      "opacidad_relleno": 1.0,
+      "tamano": 6.0
+     },
+     {
+      "valor": "Iogys",
+      "etiqueta": "Iogys",
+      "color": "#571007",
+      "color_borde": "#184B32",
+      "ancho_borde": 0.8,
+      "opacidad_relleno": 1.0,
+      "tamano": 6.0
+     },
+     {
+      "valor": "Kolla",
+      "etiqueta": "Kolla",
+      "color": "#8A180B",
+      "color_borde": "#184B32",
+      "ancho_borde": 0.8,
+      "opacidad_relleno": 1.0,
+      "tamano": 6.0
+     },
+     {
+      "valor": "Kolla - Guaraní",
+      "etiqueta": "Kolla - Guaraní",
+      "color": "#8A3026",
+      "color_borde": "#184B32",
+      "ancho_borde": 0.8,
+      "opacidad_relleno": 1.0,
+      "tamano": 6.0
+     },
+     {
+      "valor": "Kolla - Wichí - Guaraní",
+      "etiqueta": "Kolla - Wichí - Guaraní",
+      "color": "#8A4942",
+      "color_borde": "#184B32",
+      "ancho_borde": 0.8,
+      "opacidad_relleno": 1.0,
+      "tamano": 6.0
+     },
+     {
+      "valor": "Lule",
+      "etiqueta": "Lule",
+      "color": "#FF016F",
+      "color_borde": "#184B32",
+      "ancho_borde": 0.8,
+      "opacidad_relleno": 1.0,
+      "tamano": 6.0
+     },
+     {
+      "valor": "Lule Vilela",
+      "etiqueta": "Lule Vilela",
+      "color": "#FF6AAB",
+      "color_borde": "#184B32",
+      "ancho_borde": 0.8,
+      "opacidad_relleno": 1.0,
+      "tamano": 6.0
+     },
+     {
+      "valor": "Moqoit (Mocoví)",
+      "etiqueta": "Moqoit (Mocoví)",
+      "color": "#309666",
+      "color_borde": "#184B32",
+      "ancho_borde": 0.8,
+      "opacidad_relleno": 1.0,
+      "tamano": 6.0
+     },
+     {
+      "valor": "Qom (Toba)",
+      "etiqueta": "Qom (Toba)",
+      "color": "#960B83",
+      "color_borde": "#184B32",
+      "ancho_borde": 0.8,
+      "opacidad_relleno": 1.0,
+      "tamano": 6.0
+     },
+     {
+      "valor": "Sin dato",
+      "etiqueta": "Sin dato",
+      "color": "#000000",
+      "color_borde": "#184B32",
+      "ancho_borde": 0.8,
+      "opacidad_relleno": 1.0,
+      "tamano": 6.0
+     },
+     {
+      "valor": "Tapiete",
+      "etiqueta": "Tapiete",
+      "color": "#9F9D18",
+      "color_borde": "#184B32",
+      "ancho_borde": 0.8,
+      "opacidad_relleno": 1.0,
+      "tamano": 6.0
+     },
+     {
+      "valor": "Tastil",
+      "etiqueta": "Tastil",
+      "color": "#5BC136",
+      "color_borde": "#184B32",
+      "ancho_borde": 0.8,
+      "opacidad_relleno": 1.0,
+      "tamano": 6.0
+     },
+     {
+      "valor": "Tupí Guaraní",
+      "etiqueta": "Tupí Guaraní",
+      "color": "#9953C1",
+      "color_borde": "#184B32",
+      "ancho_borde": 0.8,
+      "opacidad_relleno": 1.0,
+      "tamano": 6.0
+     },
+     {
+      "valor": "Wichí",
+      "etiqueta": "Wichí",
+      "color": "#0026CE",
+      "color_borde": "#184B32",
+      "ancho_borde": 0.8,
+      "opacidad_relleno": 1.0,
+      "tamano": 6.0
+     },
+     {
+      "valor": "Wichí - Chiriguano",
+      "etiqueta": "Wichí - Chiriguano",
+      "color": "#294ACE",
+      "color_borde": "#184B32",
+      "ancho_borde": 0.8,
+      "opacidad_relleno": 1.0,
+      "tamano": 6.0
+     },
+     {
+      "valor": "Wichí - Chorote",
+      "etiqueta": "Wichí - Chorote",
+      "color": "#526BCE",
+      "color_borde": "#184B32",
+      "ancho_borde": 0.8,
+      "opacidad_relleno": 1.0,
+      "tamano": 6.0
+     },
+     {
+      "valor": "Wichí - Guaraní",
+      "etiqueta": "Wichí - Guaraní",
+      "color": "#7C8CCE",
+      "color_borde": "#184B32",
+      "ancho_borde": 0.8,
+      "opacidad_relleno": 1.0,
+      "tamano": 6.0
+     },
+     {
+      "valor": "Wichí - Qom (Toba)",
+      "etiqueta": "Wichí - Qom (Toba)",
+      "color": "#A5ADCE",
+      "color_borde": "#184B32",
+      "ancho_borde": 0.8,
+      "opacidad_relleno": 1.0,
+      "tamano": 6.0
+     }
+    ],
+    "ocultar_sin_clase": true
+   },
+   "campos": {
+    "COMUNIDA_1": {
+     "alias": "Comunidad",
+     "orden": 1
+    },
+    "COMUNIDA_2": {
+     "alias": "Pueblo",
+     "orden": 2
+    },
+    "COMUNIDA_4": {
+     "alias": "Departamento",
+     "orden": 3
+    },
+    "COMUNIDA_5": {
+     "alias": "Localidad",
+     "orden": 4
+    },
+    "COMUNIDA_6": {
+     "alias": "Paraje",
+     "orden": 5
+    },
+    "COMUNIDA_7": {
+     "alias": "Ámbito",
+     "orden": 6
+    },
+    "PERSONERIA": {
+     "alias": "Personería jurídica",
+     "orden": 7
+    },
+    "PERSONER_1": {
+     "alias": "Jurisdicción de la personería",
+     "orden": 8
+    },
+    "PERSONER_2": {
+     "alias": "Instrumento",
+     "orden": 9
+    },
+    "PERSONER_3": {
+     "alias": "Fecha de la personería",
+     "orden": 10
+    },
+    "PERSONER_4": {
+     "alias": "Registro",
+     "orden": 11
+    },
+    "RELEVAMIEN": {
+     "alias": "Relevamiento territorial (Ley 26.160)",
+     "orden": 12
+    },
+    "RELEVAMI_2": {
+     "alias": "Resolución del relevamiento",
+     "orden": 13
+    },
+    "RELEVAMI_3": {
+     "alias": "Fecha de la resolución",
+     "orden": 14
+    }
+   },
+   "popup": {
+    "titulo": "{COMUNIDA_1}"
+   },
+   "busqueda": {
+    "campos": [
+     "COMUNIDA_1",
+     "COMUNIDA_2"
+    ],
+    "etiqueta": "{COMUNIDA_1}"
+   }
+  },
+  {
+   "id": "localidades",
+   "nombre_visible": "Localidades",
+   "grupo": "Límites y localidades",
+   "tipo": "vector",
+   "geometria": "punto",
+   "url": "datos/localidades.fgb",
+   "visible_inicial": false,
+   "opacidad_inicial": 1,
+   "carga": "completa",
+   "fuente": "INDEC.",
+   "estilo": {
+    "tipo": "categorizado",
+    "campo": "Clasificacion",
+    "categorias": [
+     {
+      "valor": "Localidad urbana grande nivel I",
+      "etiqueta": "Capital de provincia",
+      "color": "#FFFFFF",
+      "color_borde": "#000000",
+      "ancho_borde": 1.5,
+      "opacidad_relleno": 1.0,
+      "tamano": 15.1
+     },
+     {
+      "valor": "Localidad urbana mediana",
+      "etiqueta": "Localidad urbana mediana",
+      "color": "#FFFFFF",
+      "color_borde": "#000000",
+      "ancho_borde": 1.5,
+      "opacidad_relleno": 1.0,
+      "tamano": 7.6
+     },
+     {
+      "valor": "Localidad urbana chica",
+      "etiqueta": "Localidad urbana chica",
+      "color": "#FFFFFF",
+      "color_borde": "#000000",
+      "ancho_borde": 1.5,
+      "opacidad_relleno": 1.0,
+      "tamano": 5.3
+     },
+     {
+      "valor": "Localidad rural grande",
+      "etiqueta": "Pueblo grande",
+      "color": "#91522D",
+      "color_borde": "#000000",
+      "ancho_borde": 0.8,
+      "opacidad_relleno": 1.0,
+      "tamano": 11.3
+     },
+     {
+      "valor": "Localidad rural chica",
+      "etiqueta": "Población rural",
+      "color": "#91522D",
+      "color_borde": "#000000",
+      "ancho_borde": 0.8,
+      "opacidad_relleno": 1.0,
+      "tamano": 5.3
+     }
+    ],
+    "otros": {
+     "etiqueta": "Sin clasificar",
+     "color": "#918F92",
+     "color_borde": "#000000",
+     "ancho_borde": 0.8,
+     "opacidad_relleno": 1.0,
+     "tamano": 5.3
+    }
+   },
+   "campos": {
+    "fna": {
+     "alias": "Localidad",
+     "orden": 1
+    },
+    "Clasificacion": {
+     "alias": "Clasificación",
+     "orden": 2
+    },
+    "Poblacion_2022": {
+     "alias": "Población (2022)",
+     "orden": 3,
+     "unidad": "hab."
+    },
+    "nom_depto": {
+     "alias": "Departamento",
+     "orden": 4
+    },
+    "tipo_asent": {
+     "alias": "Tipo de asentamiento",
+     "orden": 5
+    },
+    "nom_aglo": {
+     "alias": "Aglomerado",
+     "orden": 6
+    },
+    "cod_ase": {
+     "alias": "Código INDEC",
+     "orden": 7,
+     "texto": true
+    },
+    "fdc": {
+     "alias": "Fuente",
+     "orden": 8
+    }
+   },
+   "popup": {
+    "titulo": "{fna}"
+   },
+   "busqueda": {
+    "campos": [
+     "fna"
+    ],
+    "etiqueta": "{fna}"
+   }
+  },
+  {
+   "id": "transporte_aereo",
+   "nombre_visible": "Aeropuertos y aeródromos",
+   "grupo": "Transporte",
+   "tipo": "vector",
+   "geometria": "punto",
+   "url": "datos/transporte_aereo.fgb",
+   "visible_inicial": false,
+   "opacidad_inicial": 1,
+   "carga": "completa",
+   "estilo": {
+    "tipo": "categorizado",
+    "campo": "gna",
+    "categorias": [
+     {
+      "valor": "Aeródromo",
+      "etiqueta": "Aeródromo",
+      "color": "#000000",
+      "color_borde": "#FFFFFF",
+      "ancho_borde": 2.3,
+      "opacidad_relleno": 1.0,
+      "tamano": 11.3
+     },
+     {
+      "valor": "Aeropuerto Internacional",
+      "etiqueta": "Aeropuerto Internacional",
+      "color": "#000000",
+      "color_borde": "#FFFFFF",
+      "ancho_borde": 2.3,
+      "opacidad_relleno": 1.0,
+      "tamano": 22.7
+     }
+    ],
+    "ocultar_sin_clase": true
+   },
+   "campos": {
+    "fna": {
+     "alias": "Nombre",
+     "orden": 1
+    },
+    "gna": {
+     "alias": "Tipo",
+     "orden": 2
+    },
+    "fdc": {
+     "alias": "Fuente",
+     "orden": 3
+    }
+   },
+   "popup": {
+    "titulo": "{fna}"
+   },
+   "busqueda": {
+    "campos": [
+     "fna"
+    ],
+    "etiqueta": "{fna}"
+   }
+  },
+  {
+   "id": "estaciones_ferrocarril",
+   "nombre_visible": "Estaciones de ferrocarril",
+   "grupo": "Transporte",
+   "tipo": "vector",
+   "geometria": "punto",
+   "url": "datos/estaciones_ferrocarril.fgb",
+   "visible_inicial": false,
+   "opacidad_inicial": 1,
+   "carga": "completa",
+   "estilo": {
+    "tipo": "unico",
+    "color": "#000000",
+    "ancho_borde": 0,
+    "opacidad_relleno": 1.0,
+    "tamano": 4.5,
+    "forma": "square"
+   },
+   "campos": {
+    "fna": {
+     "alias": "Nombre",
+     "orden": 1
+    },
+    "gna": {
+     "alias": "Tipo",
+     "orden": 2
+    },
+    "fdc": {
+     "alias": "Fuente",
+     "orden": 3
+    }
+   },
+   "popup": {
+    "titulo": "{fna}"
+   },
+   "busqueda": {
+    "campos": [
+     "fna"
+    ],
+    "etiqueta": "{fna}"
+   }
+  },
+  {
+   "id": "biomasa_plantas",
+   "nombre_visible": "Refinerías y biodigestoras de biomasa",
+   "grupo": "Industria y energía/Biomasa",
+   "tipo": "vector",
+   "geometria": "punto",
+   "url": "datos/biomasa_plantas.fgb",
+   "visible_inicial": false,
+   "opacidad_inicial": 1,
+   "carga": "completa",
+   "estilo": {
+    "tipo": "categorizado",
+    "campo": "tipo_planta",
+    "categorias": [
+     {
+      "valor": "Biodigestora de residuos orgánicos",
+      "etiqueta": "Biodigestora de residuos orgánicos",
+      "color": "#FFFFFF",
+      "color_borde": "#AC1305",
+      "ancho_borde": 0.8,
+      "opacidad_relleno": 1.0,
+      "tamano": 15.1
+     },
+     {
+      "valor": "Refinería de aceites vegetales",
+      "etiqueta": "Refinería de aceites vegetales",
+      "color": "#FFFFFF",
+      "color_borde": "#1DA000",
+      "ancho_borde": 0.8,
+      "opacidad_relleno": 1.0,
+      "tamano": 15.1
+     },
+     {
+      "valor": "Refinería de bioetanol",
+      "etiqueta": "Refinería de bioetanol",
+      "color": "#FFFFFF",
+      "color_borde": "#295BFF",
+      "ancho_borde": 0.8,
+      "opacidad_relleno": 1.0,
+      "tamano": 15.1
+     }
+    ],
+    "otros": {
+     "etiqueta": "Otros valores",
+     "color": "#9E9E9E"
+    }
+   },
+   "campos": {
+    "tipo_planta": {
+     "alias": "Tipo de planta",
+     "orden": 1
+    },
+    "planta": {
+     "alias": "Planta",
+     "orden": 2
+    },
+    "establecimiento": {
+     "alias": "Establecimiento",
+     "orden": 3
+    },
+    "descripcion": {
+     "alias": "Descripción",
+     "orden": 4
+    },
+    "tipo_empresa": {
+     "alias": "Tipo de empresa",
+     "orden": 5
+    },
+    "tipo_sustrato": {
+     "alias": "Sustrato",
+     "orden": 6
+    },
+    "grano": {
+     "alias": "Materia prima",
+     "orden": 7
+    },
+    "capacidad_tn_produccion_aceite_diaria": {
+     "alias": "Capacidad de producción de aceite",
+     "orden": 8,
+     "unidad": "t/día"
+    },
+    "localidad": {
+     "alias": "Localidad",
+     "orden": 9
+    },
+    "departamento": {
+     "alias": "Departamento",
+     "orden": 10
+    },
+    "direccion": {
+     "alias": "Dirección",
+     "orden": 11
+    },
+    "georeferenciado": {
+     "alias": "Precisión de la ubicación",
+     "orden": 12
+    }
+   },
+   "popup": {
+    "titulo": "{tipo_planta}"
+   },
+   "busqueda": {
+    "campos": [
+     "planta",
+     "establecimiento"
+    ],
+    "etiqueta": "{tipo_planta}"
+   }
+  },
+  {
+   "id": "hc_venteos",
+   "nombre_visible": "Venteos de gases",
+   "grupo": "Industria y energía/Hidrocarburos",
+   "tipo": "vector",
+   "geometria": "punto",
+   "url": "datos/hc_venteos.fgb",
+   "visible_inicial": false,
+   "opacidad_inicial": 1,
+   "carga": "completa",
+   "fuente": "Secretaría de Energía de la Nación.",
+   "estilo": {
+    "tipo": "categorizado",
+    "campo": "estado_decla",
+    "categorias": [
+     {
+      "valor": "Declarado",
+      "etiqueta": "Declarado",
+      "color": "#A3E754",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0,
+      "tamano": 4
+     },
+     {
+      "valor": "Posiblemente no declarado",
+      "etiqueta": "Posiblemente no declarado",
+      "color": "#000000",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0,
+      "tamano": 4
+     }
+    ],
+    "ocultar_sin_clase": true
+   },
+   "campos": {
+    "estado_decla": {
+     "alias": "Estado de declaración",
+     "orden": 1
+    },
+    "nombre": {
+     "alias": "Nombre",
+     "orden": 2
+    },
+    "tipo": {
+     "alias": "Tipo",
+     "orden": 3
+    },
+    "procedencia": {
+     "alias": "Procedencia",
+     "orden": 4
+    },
+    "nombre_procedencia": {
+     "alias": "Instalación de procedencia",
+     "orden": 5
+    },
+    "empresa_operadora_area": {
+     "alias": "Empresa operadora del área",
+     "orden": 6
+    },
+    "fecha": {
+     "alias": "Fecha de detección",
+     "orden": 7
+    },
+    "satelite": {
+     "alias": "Satélite",
+     "orden": 8
+    }
+   },
+   "popup": {
+    "titulo": "Venteo · {estado_decla}"
+   }
+  },
+  {
+   "id": "hc_pozos",
+   "nombre_visible": "Pozos de petróleo y gas",
+   "grupo": "Industria y energía/Hidrocarburos",
+   "tipo": "vector",
+   "geometria": "punto",
+   "url": "datos/hc_pozos.fgb",
+   "visible_inicial": false,
+   "opacidad_inicial": 1,
+   "carga": "completa",
+   "fuente": "Secretaría de Energía de la Nación.",
+   "estilo": {
+    "tipo": "categorizado",
+    "campo": "empresa",
+    "categorias": [
+     {
+      "valor": "HIGH LUCK GROUP LTD. - SUCURSAL ARGENTINA",
+      "etiqueta": "High Luck Group LTD - Sucursal Argentina",
+      "color": "#80CA74",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0,
+      "tamano": 5.3
+     },
+     {
+      "valor": "MADALENA ENERGY ARGENTINA SRL",
+      "etiqueta": "Madalena Energy Argentina SRL",
+      "color": "#1CE5CA",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0,
+      "tamano": 5.3
+     },
+     {
+      "valor": "PAN AMERICAN ENERGY SL",
+      "etiqueta": "Pan American Energy SL",
+      "color": "#C8B74B",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0,
+      "tamano": 5.3
+     },
+     {
+      "valor": "PETROLERA SAN MIGUEL S.A.",
+      "etiqueta": "Petrolera San Miguel SA",
+      "color": "#B043C8",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0,
+      "tamano": 5.3
+     },
+     {
+      "valor": "PRESIDENT PETROLEUM S.A.",
+      "etiqueta": "President Petroleum SA",
+      "color": "#586AE4",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0,
+      "tamano": 5.3
+     },
+     {
+      "valor": "TECPETROL S.A.",
+      "etiqueta": "Tecpetrol SA",
+      "color": "#D42F42",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0,
+      "tamano": 5.3
+     }
+    ],
+    "otros": {
+     "etiqueta": "Sin clasificar",
+     "color": "#8B8B8B",
+     "ancho_borde": 0,
+     "opacidad_relleno": 1.0,
+     "tamano": 5.3
+    }
+   },
+   "campos": {
+    "sigla": {
+     "alias": "Sigla",
+     "orden": 1
+    },
+    "empresa": {
+     "alias": "Empresa",
+     "orden": 2
+    },
+    "area": {
+     "alias": "Área",
+     "orden": 3
+    },
+    "yacimiento": {
+     "alias": "Yacimiento",
+     "orden": 4
+    },
+    "formacion": {
+     "alias": "Formación",
+     "orden": 5
+    },
+    "clasificacion": {
+     "alias": "Clasificación",
+     "orden": 6
+    },
+    "subclasificacion": {
+     "alias": "Subclasificación",
+     "orden": 7
+    },
+    "tipopozo": {
+     "alias": "Tipo de pozo",
+     "orden": 8
+    },
+    "tipoestado": {
+     "alias": "Estado",
+     "orden": 9
+    },
+    "tipoextraccion": {
+     "alias": "Extracción",
+     "orden": 10
+    },
+    "tipo_recurso": {
+     "alias": "Tipo de recurso",
+     "orden": 11
+    },
+    "sub_tipo_recurso": {
+     "alias": "Subtipo de recurso",
+     "orden": 12
+    },
+    "gasplus": {
+     "alias": "Gas Plus",
+     "orden": 13
+    },
+    "cota_metros": {
+     "alias": "Cota",
+     "orden": 14,
+     "unidad": "m",
+     "decimales": 1
+    },
+    "profundidad_metros": {
+     "alias": "Profundidad",
+     "orden": 15,
+     "unidad": "m",
+     "decimales": 1
+    },
+    "adjiv_fecha_inicio_perf": {
+     "alias": "Inicio de perforación",
+     "orden": 16
+    },
+    "adjiv_fecha_fin_perf": {
+     "alias": "Fin de perforación",
+     "orden": 17
+    },
+    "adjiv_fecha_fin_term": {
+     "alias": "Fin de terminación",
+     "orden": 18
+    }
+   },
+   "popup": {
+    "titulo": "Pozo {sigla}"
+   },
+   "busqueda": {
+    "campos": [
+     "sigla",
+     "yacimiento"
+    ],
+    "etiqueta": "Pozo {sigla}"
+   }
+  },
+  {
+   "id": "hc_instalaciones",
+   "nombre_visible": "Instalaciones",
+   "grupo": "Industria y energía/Hidrocarburos",
+   "tipo": "vector",
+   "geometria": "punto",
+   "url": "datos/hc_instalaciones.fgb",
+   "visible_inicial": false,
+   "opacidad_inicial": 1,
+   "carga": "completa",
+   "fuente": "Secretaría de Energía de la Nación.",
+   "estilo": {
+    "tipo": "categorizado",
+    "campo": "empresa_operadora_area",
+    "categorias": [
+     {
+      "valor": "HIGH LUCK GROUP LTD. - SUCURSAL ARGENTINA",
+      "etiqueta": "High Luck Group LTD - Sucursal Argentina",
+      "color": "#80CA74",
+      "color_borde": "#232323",
+      "ancho_borde": 0.8,
+      "opacidad_relleno": 1.0,
+      "tamano": 7.6
+     },
+     {
+      "valor": "PAN AMERICAN ENERGY SL",
+      "etiqueta": "Pan American Energy SL",
+      "color": "#C8B74B",
+      "color_borde": "#232323",
+      "ancho_borde": 0.8,
+      "opacidad_relleno": 1.0,
+      "tamano": 7.6
+     },
+     {
+      "valor": "PRESIDENT PETROLEUM S.A.",
+      "etiqueta": "President Petroleum SA",
+      "color": "#586AE4",
+      "color_borde": "#232323",
+      "ancho_borde": 0.8,
+      "opacidad_relleno": 1.0,
+      "tamano": 7.6
+     },
+     {
+      "valor": "TECPETROL S.A.",
+      "etiqueta": "Tecpetrol SA",
+      "color": "#D42F42",
+      "color_borde": "#232323",
+      "ancho_borde": 0.8,
+      "opacidad_relleno": 1.0,
+      "tamano": 7.6
+     }
+    ],
+    "otros": {
+     "etiqueta": "Sin clasificar",
+     "color": "#8B8B8B",
+     "color_borde": "#232323",
+     "ancho_borde": 0.8,
+     "opacidad_relleno": 1.0,
+     "tamano": 7.6
+    }
+   },
+   "campos": {
+    "nombre": {
+     "alias": "Nombre",
+     "orden": 1
+    },
+    "tipo": {
+     "alias": "Tipo",
+     "orden": 2
+    },
+    "descripcion": {
+     "alias": "Descripción",
+     "orden": 3
+    },
+    "empresa_operadora_area": {
+     "alias": "Empresa operadora del área",
+     "orden": 4
+    },
+    "empresa_informante": {
+     "alias": "Empresa informante",
+     "orden": 5
+    }
+   },
+   "popup": {
+    "titulo": "{nombre}"
+   },
+   "busqueda": {
+    "campos": [
+     "nombre"
+    ],
+    "etiqueta": "{nombre}"
+   }
+  },
+  {
+   "id": "hc_plantas",
+   "nombre_visible": "Plantas de hidrocarburos",
+   "grupo": "Industria y energía/Hidrocarburos",
+   "tipo": "vector",
+   "geometria": "punto",
+   "url": "datos/hc_plantas.fgb",
+   "visible_inicial": false,
+   "opacidad_inicial": 1,
+   "carga": "completa",
+   "fuente": "Secretaría de Energía de la Nación.",
+   "estilo": {
+    "tipo": "categorizado",
+    "campo": "tipo_planta",
+    "categorias": [
+     {
+      "valor": "Compresoras de distribución de gas",
+      "etiqueta": "Compresoras de distribución de gas",
+      "color": "#2301FF",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0,
+      "tamano": 7.6
+     },
+     {
+      "valor": "Refinerías de hidrocarburos",
+      "etiqueta": "Refinerías de hidrocarburos",
+      "color": "#FF9E17",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0,
+      "tamano": 7.6
+     },
+     {
+      "valor": "Reguladoras de gas",
+      "etiqueta": "Reguladoras de gas",
+      "color": "#D450F5",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0,
+      "tamano": 7.6
+     }
+    ],
+    "ocultar_sin_clase": true
+   },
+   "campos": {
+    "tipo_planta": {
+     "alias": "Tipo de planta",
+     "orden": 1
+    },
+    "nombre": {
+     "alias": "Nombre",
+     "orden": 2
+    },
+    "planta": {
+     "alias": "Planta",
+     "orden": 3
+    },
+    "empresa": {
+     "alias": "Empresa",
+     "orden": 4
+    },
+    "licenciataria": {
+     "alias": "Licenciataria",
+     "orden": 5
+    },
+    "gasoducto": {
+     "alias": "Gasoducto",
+     "orden": 6
+    },
+    "tramo": {
+     "alias": "Tramo",
+     "orden": 7
+    },
+    "aglomeracion": {
+     "alias": "Aglomeración",
+     "orden": 8
+    },
+    "departamento": {
+     "alias": "Departamento",
+     "orden": 9
+    },
+    "direccion": {
+     "alias": "Dirección",
+     "orden": 10
+    },
+    "tipo_planta_res_1102": {
+     "alias": "Tipo (Res. 1102)",
+     "orden": 11
+    },
+    "tipo_empresa_res_419": {
+     "alias": "Tipo de empresa (Res. 419)",
+     "orden": 12
+    }
+   },
+   "popup": {
+    "titulo": "{tipo_planta}"
+   }
+  },
+  {
+   "id": "depositos_minerales",
+   "nombre_visible": "Depósitos minerales industriales",
+   "grupo": "Industria y energía/Minería",
+   "tipo": "vector",
+   "geometria": "punto",
+   "url": "datos/depositos_minerales.fgb",
+   "visible_inicial": false,
+   "opacidad_inicial": 1,
+   "carga": "completa",
+   "fuente": "SEGEMAR.",
+   "estilo": {
+    "tipo": "categorizado",
+    "campo": "commodity",
+    "categorias": [
+     {
+      "valor": "arcilla",
+      "etiqueta": "Arcilla",
+      "color": "#E63691",
+      "color_borde": "#232323",
+      "ancho_borde": 0.8,
+      "opacidad_relleno": 1.0,
+      "tamano": 9.8
+     },
+     {
+      "valor": "caliza",
+      "etiqueta": "Caliza",
+      "color": "#A3E754",
+      "color_borde": "#232323",
+      "ancho_borde": 0.8,
+      "opacidad_relleno": 1.0,
+      "tamano": 9.8
+     },
+     {
+      "valor": "caolín",
+      "etiqueta": "Caolín",
+      "color": "#284B00",
+      "color_borde": "#232323",
+      "ancho_borde": 0.8,
+      "opacidad_relleno": 1.0,
+      "tamano": 9.8
+     },
+     {
+      "valor": "halita  | yeso",
+      "etiqueta": "Halita  | yeso",
+      "color": "#E63691",
+      "color_borde": "#000000",
+      "ancho_borde": 0.8,
+      "opacidad_relleno": 1.0,
+      "tamano": 15.1,
+      "forma": "diamond"
+     },
+     {
+      "valor": "Onix",
+      "etiqueta": "Ónix",
+      "color": "#E85C43",
+      "color_borde": "#232323",
+      "ancho_borde": 0.8,
+      "opacidad_relleno": 1.0,
+      "tamano": 9.8
+     },
+     {
+      "valor": "perlita",
+      "etiqueta": "Perlita",
+      "color": "#B043C8",
+      "color_borde": "#232323",
+      "ancho_borde": 0.8,
+      "opacidad_relleno": 1.0,
+      "tamano": 9.8
+     }
+    ],
+    "ocultar_sin_clase": true
+   },
+   "campos": {
+    "nombre": {
+     "alias": "Nombre",
+     "orden": 1
+    },
+    "commodity": {
+     "alias": "Mineral",
+     "orden": 2
+    },
+    "modelo": {
+     "alias": "Modelo de depósito",
+     "orden": 3
+    },
+    "tamaño": {
+     "alias": "Tamaño",
+     "orden": 4
+    },
+    "distrito_minero": {
+     "alias": "Distrito minero",
+     "orden": 5
+    },
+    "estilo_min": {
+     "alias": "Estilo de mineralización",
+     "orden": 6
+    },
+    "asoc_min": {
+     "alias": "Asociación mineral",
+     "orden": 7
+    },
+    "lito_caja": {
+     "alias": "Roca de caja",
+     "orden": 8
+    },
+    "unid_estrati_caja": {
+     "alias": "Unidad estratigráfica",
+     "orden": 9
+    },
+    "recursos_min": {
+     "alias": "Recursos",
+     "orden": 10
+    },
+    "ficha": {
+     "alias": "Ficha SEGEMAR",
+     "orden": 11
+    }
+   },
+   "popup": {
+    "titulo": "{nombre}"
+   },
+   "busqueda": {
+    "campos": [
+     "nombre"
+    ],
+    "etiqueta": "{nombre}"
+   }
+  },
+  {
+   "id": "pozos_agua",
+   "nombre_visible": "Pozos de agua",
+   "grupo": "PRONORTE/Plan Hídrico Ruta 40",
+   "tipo": "vector",
+   "geometria": "punto",
+   "url": "datos/pozos_agua.fgb",
+   "visible_inicial": false,
+   "opacidad_inicial": 1,
+   "carga": "completa",
+   "estilo": {
+    "tipo": "categorizado",
+    "campo": "Uso",
+    "categorias": [
+     {
+      "valor": "Agricultura",
+      "etiqueta": "Agricultura",
+      "color": "#4EB612",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0,
+      "tamano": 6.0
+     },
+     {
+      "valor": "Agricultura/Ganadería",
+      "etiqueta": "Agricultura/Ganadería",
+      "color": "#4EB612",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0,
+      "tamano": 7.6,
+      "forma": "triangle"
+     },
+     {
+      "valor": "Ganadería",
+      "etiqueta": "Ganadería",
+      "color": "#4EB612",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0,
+      "tamano": 6.0,
+      "forma": "diamond"
+     },
+     {
+      "valor": "Industrial",
+      "etiqueta": "Industrial",
+      "color": "#6D6D6D",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0,
+      "tamano": 6.0
+     },
+     {
+      "valor": "Minería",
+      "etiqueta": "Minería",
+      "color": "#FF5A01",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0,
+      "tamano": 6.0
+     },
+     {
+      "valor": "Monitoreo",
+      "etiqueta": "Monitoreo",
+      "color": "#000000",
+      "color_borde": "#232323",
+      "ancho_borde": 0.8,
+      "opacidad_relleno": 1.0,
+      "tamano": 7.6
+     },
+     {
+      "valor": "Monitoreo hidraúlico",
+      "etiqueta": "Monitoreo hidraúlico",
+      "color": "#000000",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0,
+      "tamano": 7.6,
+      "forma": "triangle"
+     },
+     {
+      "valor": "Protección catódica",
+      "etiqueta": "Protección catódica",
+      "color": "#000000",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0,
+      "tamano": 6.0,
+      "forma": "diamond"
+     },
+     {
+      "valor": "Abastecimiento",
+      "etiqueta": "Abastecimiento",
+      "color": "#015AFF",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0,
+      "tamano": 6.0
+     },
+     {
+      "valor": "Riego",
+      "etiqueta": "Riego",
+      "color": "#015AFF",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0,
+      "tamano": 7.6,
+      "forma": "triangle"
+     },
+     {
+      "valor": "Consumo Humano",
+      "etiqueta": "Consumo Humano",
+      "color": "#015AFF",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0,
+      "tamano": 6.0,
+      "forma": "diamond"
+     },
+     {
+      "valor": "Uso general de instalaciones",
+      "etiqueta": "Uso general de instalaciones",
+      "color": "#FFE101",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0,
+      "tamano": 6.0
+     },
+     {
+      "valor": "Uso sanitario",
+      "etiqueta": "Uso sanitario",
+      "color": "#FFE101",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0,
+      "tamano": 7.6,
+      "forma": "triangle"
+     },
+     {
+      "valor": "Sistema contra incendios",
+      "etiqueta": "Sistema contra incendios",
+      "color": "#FF0901",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0,
+      "tamano": 6.0
+     }
+    ],
+    "otros": {
+     "etiqueta": "Sin dato",
+     "color": "#9E9E9E"
+    }
+   },
+   "campos": {
+    "Uso": {
+     "alias": "Uso",
+     "orden": 1
+    },
+    "Departamen": {
+     "alias": "Departamento",
+     "orden": 2
+    },
+    "Localidad": {
+     "alias": "Localidad",
+     "orden": 3
+    },
+    "Año": {
+     "alias": "Año",
+     "orden": 4,
+     "texto": true
+    },
+    "Expte": {
+     "alias": "Expediente",
+     "orden": 5,
+     "texto": true
+    },
+    "SRH": {
+     "alias": "SRH",
+     "orden": 6
+    }
+   },
+   "popup": {
+    "titulo": "Pozo · {Uso}"
+   },
+   "busqueda": {
+    "campos": [
+     "Localidad",
+     "Expte"
+    ],
+    "etiqueta": "Pozo · {Uso}"
+   }
+  },
+  {
+   "id": "ph40_obras",
+   "nombre_visible": "Obras",
+   "grupo": "PRONORTE/Plan Hídrico Ruta 40",
+   "tipo": "vector",
+   "geometria": "punto",
+   "url": "datos/ph40_obras.fgb",
+   "visible_inicial": false,
+   "opacidad_inicial": 1,
+   "carga": "completa",
+   "fuente": "Fundación PRONORTE.",
+   "estilo": {
+    "tipo": "categorizado",
+    "campo": "localidad",
+    "categorias": [
+     {
+      "valor": "Angastaco",
+      "etiqueta": "Angastaco",
+      "color": "#30123B",
+      "color_borde": "#232323",
+      "ancho_borde": 0.8,
+      "opacidad_relleno": 1.0,
+      "tamano": 7.6
+     },
+     {
+      "valor": "Animaná",
+      "etiqueta": "Animaná",
+      "color": "#4662D8",
+      "color_borde": "#232323",
+      "ancho_borde": 0.8,
+      "opacidad_relleno": 1.0,
+      "tamano": 7.6
+     },
+     {
+      "valor": "Cachi",
+      "etiqueta": "Cachi",
+      "color": "#35ABF8",
+      "color_borde": "#232323",
+      "ancho_borde": 0.8,
+      "opacidad_relleno": 1.0,
+      "tamano": 7.6
+     },
+     {
+      "valor": "La Angostura",
+      "etiqueta": "La Angostura",
+      "color": "#1BE5B5",
+      "color_borde": "#232323",
+      "ancho_borde": 0.8,
+      "opacidad_relleno": 1.0,
+      "tamano": 7.6
+     },
+     {
+      "valor": "La Poma",
+      "etiqueta": "La Poma",
+      "color": "#74FE5D",
+      "color_borde": "#232323",
+      "ancho_borde": 0.8,
+      "opacidad_relleno": 1.0,
+      "tamano": 7.6
+     },
+     {
+      "valor": "Molinos",
+      "etiqueta": "Molinos",
+      "color": "#C9EF34",
+      "color_borde": "#232323",
+      "ancho_borde": 0.8,
+      "opacidad_relleno": 1.0,
+      "tamano": 7.6
+     },
+     {
+      "valor": "Payogasta",
+      "etiqueta": "Payogasta",
+      "color": "#747EE7",
+      "color_borde": "#232323",
+      "ancho_borde": 0.8,
+      "opacidad_relleno": 1.0,
+      "tamano": 7.6
+     },
+     {
+      "valor": "San Carlos",
+      "etiqueta": "San Carlos",
+      "color": "#801AE0",
+      "color_borde": "#232323",
+      "ancho_borde": 0.8,
+      "opacidad_relleno": 1.0,
+      "tamano": 7.6
+     },
+     {
+      "valor": "Seclantás",
+      "etiqueta": "Seclantás",
+      "color": "#C92903",
+      "color_borde": "#232323",
+      "ancho_borde": 0.8,
+      "opacidad_relleno": 1.0,
+      "tamano": 7.6
+     }
+    ],
+    "otros": {
+     "etiqueta": "",
+     "color": "#E35514",
+     "color_borde": "#232323",
+     "ancho_borde": 0.8,
+     "opacidad_relleno": 1.0,
+     "tamano": 7.6
+    }
+   },
+   "campos": {
+    "Nombre": {
+     "alias": "Nombre de la obra",
+     "orden": 1
+    },
+    "tipo_obra": {
+     "alias": "Tipo de obra",
+     "orden": 2
+    },
+    "localidad": {
+     "alias": "Localidad",
+     "orden": 3
+    },
+    "consorcio": {
+     "alias": "Consorcio",
+     "orden": 4
+    }
+   },
+   "popup": {
+    "titulo": "{Nombre}"
+   },
+   "busqueda": {
+    "campos": [
+     "Nombre"
+    ],
+    "etiqueta": "{Nombre}"
+   }
+  },
+  {
+   "id": "tabaco_tomas_agua",
+   "nombre_visible": "Tomas de agua",
+   "grupo": "PRONORTE/Consorcios tabacaleros",
+   "tipo": "vector",
+   "geometria": "punto",
+   "url": "datos/tabaco_tomas_agua.fgb",
+   "visible_inicial": false,
+   "opacidad_inicial": 1,
+   "carga": "completa",
+   "estilo": {
+    "tipo": "categorizado",
+    "campo": "Consorcio",
+    "categorias": [
+     {
+      "valor": "C.U.S.H. Arenales",
+      "etiqueta": "C.U.S.H. Arenales",
+      "color": "#30123B",
+      "color_borde": "#232323",
+      "ancho_borde": 0.8,
+      "opacidad_relleno": 1.0,
+      "tamano": 7.6
+     },
+     {
+      "valor": "C.U.S.H. Chicoana-Pulares",
+      "etiqueta": "C.U.S.H. Chicoana-Pulares",
+      "color": "#434FBC",
+      "color_borde": "#232323",
+      "ancho_borde": 0.8,
+      "opacidad_relleno": 1.0,
+      "tamano": 7.6
+     },
+     {
+      "valor": "C.U.S.H. Corralito",
+      "etiqueta": "C.U.S.H. Corralito",
+      "color": "#4686FB",
+      "color_borde": "#232323",
+      "ancho_borde": 0.8,
+      "opacidad_relleno": 1.0,
+      "tamano": 7.6
+     },
+     {
+      "valor": "C.U.S.H. El Espinal",
+      "etiqueta": "C.U.S.H. El Espinal",
+      "color": "#28BCEB",
+      "color_borde": "#232323",
+      "ancho_borde": 0.8,
+      "opacidad_relleno": 1.0,
+      "tamano": 7.6
+     },
+     {
+      "valor": "C.U.S.H. Guachipas",
+      "etiqueta": "C.U.S.H. Guachipas",
+      "color": "#1BE5B5",
+      "color_borde": "#232323",
+      "ancho_borde": 0.8,
+      "opacidad_relleno": 1.0,
+      "tamano": 7.6
+     },
+     {
+      "valor": "C.U.S.H. Miraflores-Saucelito",
+      "etiqueta": "C.U.S.H. Miraflores-Saucelito",
+      "color": "#58FB74",
+      "color_borde": "#232323",
+      "ancho_borde": 0.8,
+      "opacidad_relleno": 1.0,
+      "tamano": 7.6
+     },
+     {
+      "valor": "C.U.S.H. Mojotoro",
+      "etiqueta": "C.U.S.H. Mojotoro",
+      "color": "#A4FC3C",
+      "color_borde": "#232323",
+      "ancho_borde": 0.8,
+      "opacidad_relleno": 1.0,
+      "tamano": 7.6
+     },
+     {
+      "valor": "C.U.S.H. Río Piedras",
+      "etiqueta": "C.U.S.H. Río Piedras",
+      "color": "#DAE336",
+      "color_borde": "#232323",
+      "ancho_borde": 0.8,
+      "opacidad_relleno": 1.0,
+      "tamano": 7.6
+     },
+     {
+      "valor": "C.U.S.H. Río Toro",
+      "etiqueta": "C.U.S.H. Río Toro",
+      "color": "#FBB938",
+      "color_borde": "#232323",
+      "ancho_borde": 0.8,
+      "opacidad_relleno": 1.0,
+      "tamano": 7.6
+     },
+     {
+      "valor": "C.U.S.H. San Ramón-Las Pircas",
+      "etiqueta": "C.U.S.H. San Ramón-Las Pircas",
+      "color": "#FB7E21",
+      "color_borde": "#232323",
+      "ancho_borde": 0.8,
+      "opacidad_relleno": 1.0,
+      "tamano": 7.6
+     },
+     {
+      "valor": "C.U.S.H. Talapampa",
+      "etiqueta": "C.U.S.H. Talapampa",
+      "color": "#E3440A",
+      "color_borde": "#232323",
+      "ancho_borde": 0.8,
+      "opacidad_relleno": 1.0,
+      "tamano": 7.6
+     },
+     {
+      "valor": "C.U.S.H. Toro MD-La Cámara",
+      "etiqueta": "C.U.S.H. Toro MD-La Cámara",
+      "color": "#B81D02",
+      "color_borde": "#232323",
+      "ancho_borde": 0.8,
+      "opacidad_relleno": 1.0,
+      "tamano": 7.6
+     }
+    ],
+    "ocultar_sin_clase": true
+   },
+   "campos": {
+    "Toma": {
+     "alias": "Toma",
+     "orden": 1
+    },
+    "Consorcio": {
+     "alias": "Consorcio",
+     "orden": 2
+    },
+    "Tipo": {
+     "alias": "Tipo",
+     "orden": 3
+    },
+    "Rio": {
+     "alias": "Río",
+     "orden": 4
+    }
+   },
+   "popup": {
+    "titulo": "{Consorcio}"
+   }
+  },
+  {
+   "id": "actores_otros",
+   "nombre_visible": "Otros actores",
+   "grupo": "PRONORTE/Potenciales actores SAF",
+   "tipo": "vector",
+   "geometria": "punto",
+   "url": "datos/actores_otros.fgb",
+   "visible_inicial": false,
+   "opacidad_inicial": 1,
+   "carga": "completa",
+   "fuente": "Fundación PRONORTE.",
+   "estilo": {
+    "tipo": "categorizado",
+    "campo": "grupo_acto",
+    "categorias": [
+     {
+      "valor": "Asociaciones",
+      "etiqueta": "Asociaciones",
+      "color": "#FF4B09",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0,
+      "tamano": 7.6
+     },
+     {
+      "valor": "Cámaras comerciales",
+      "etiqueta": "Cámaras comerciales",
+      "color": "#CC28ED",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0,
+      "tamano": 7.6
+     },
+     {
+      "valor": "Empresa líder",
+      "etiqueta": "Empresa líder",
+      "color": "#1B00CA",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0,
+      "tamano": 7.6
+     },
+     {
+      "valor": "Organizaciones ambientales y de la sociedad civil",
+      "etiqueta": "Organizaciones ambientales y de la sociedad civil",
+      "color": "#04E312",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0,
+      "tamano": 7.6
+     },
+     {
+      "valor": "Sector forestal y foresto-industrial",
+      "etiqueta": "Sector forestal y foresto-industrial",
+      "color": "#115911",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0,
+      "tamano": 7.6
+     },
+     {
+      "valor": "Sistema científico-tecnológico",
+      "etiqueta": "Sistema científico-tecnológico",
+      "color": "#3ACBE8",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0,
+      "tamano": 7.6
+     },
+     {
+      "valor": "Trabajadores del sector sucroalcoholero y forestal",
+      "etiqueta": "Trabajadores del sector sucroalcoholero y forestal",
+      "color": "#F1BE07",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0,
+      "tamano": 7.6
+     }
+    ],
+    "ocultar_sin_clase": true
+   },
+   "campos": {
+    "nombre_org": {
+     "alias": "Organización",
+     "orden": 1
+    },
+    "sigla": {
+     "alias": "Sigla",
+     "orden": 2
+    },
+    "tipo_actor": {
+     "alias": "Tipo de actor",
+     "orden": 3
+    },
+    "grupo_acto": {
+     "alias": "Grupo",
+     "orden": 4
+    },
+    "sede": {
+     "alias": "Sede",
+     "orden": 5
+    },
+    "domicilio": {
+     "alias": "Domicilio",
+     "orden": 6
+    },
+    "observacio": {
+     "alias": "Observaciones",
+     "orden": 7
+    },
+    "fuente": {
+     "alias": "Fuente",
+     "orden": 8
+    }
+   },
+   "popup": {
+    "titulo": "{nombre_org}"
+   },
+   "busqueda": {
+    "campos": [
+     "nombre_org",
+     "sigla"
+    ],
+    "etiqueta": "{nombre_org}"
+   }
+  },
+  {
+   "id": "actores_forestoindustrial",
+   "nombre_visible": "Sector forestal y forestoindustrial",
+   "grupo": "PRONORTE/Potenciales actores SAF",
+   "tipo": "vector",
+   "geometria": "punto",
+   "url": "datos/actores_forestoindustrial.fgb",
+   "visible_inicial": false,
+   "opacidad_inicial": 1,
+   "carga": "completa",
+   "fuente": "Fundación PRONORTE, relevamiento forestoindustrial.",
+   "estilo": {
+    "tipo": "categorizado",
+    "campo": "capa_ori",
+    "categorias": [
+     {
+      "valor": "aserraderos_2018",
+      "etiqueta": "Aserradero",
+      "color": "#FF4B09",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0,
+      "tamano": 7.6
+     },
+     {
+      "valor": "biomateriales",
+      "etiqueta": "Fabricante de biomateriales",
+      "color": "#CC28ED",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0,
+      "tamano": 7.6
+     },
+     {
+      "valor": "Industrias_impregnado",
+      "etiqueta": "Impregnadora",
+      "color": "#1B00CA",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0,
+      "tamano": 7.6
+     },
+     {
+      "valor": "relevamiento_viveros_forestales_publicacion",
+      "etiqueta": "Vivero forestal",
+      "color": "#04E312",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0,
+      "tamano": 7.6
+     },
+     {
+      "valor": "tecnicos_regionales_octubre_2024",
+      "etiqueta": "Organismo técnico regional",
+      "color": "#115911",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0,
+      "tamano": 7.6
+     }
+    ],
+    "otros": {
+     "etiqueta": "Otros valores",
+     "color": "#9E9E9E"
+    }
+   },
+   "campos": {
+    "capa_ori": {
+     "alias": "Tipo de actor",
+     "orden": 1
+    }
+   }
+  }
+ ],
+ "_ejemplos_de_estilo": {
+  "_LEEME": "Modelos para copiar dentro de 'estilo' cuando agregues capas. El visor no los usa.",
+  "unico_poligono": {
+   "tipo": "unico",
+   "color": "#00A1A1",
+   "opacidad_relleno": 0.5,
+   "color_borde": "#00A1A1",
+   "ancho_borde": 1.5,
+   "etiqueta": "Áreas naturales protegidas"
+  },
+  "unico_linea_discontinua": {
+   "tipo": "unico",
+   "color_borde": "#642878",
+   "ancho_borde": 1.5,
+   "discontinua": true,
+   "etiqueta": "Límite departamental"
+  },
+  "unico_punto_rombo": {
+   "tipo": "unico",
+   "simbolo": "rombo",
+   "tamano": 12,
+   "color": "#FE9700",
+   "color_borde": "#282B59",
+   "etiqueta": "Plantas de biomasa"
+  },
+  "graduado": {
+   "tipo": "graduado",
+   "campo": "exc_t_ha",
+   "color_borde": "#646464",
+   "ancho_borde": 0.5,
+   "opacidad_relleno": 0.75,
+   "rangos": [
+    {
+     "min": -999,
+     "max": 0,
+     "color": "#CFC0D6",
+     "etiqueta": "Déficit"
+    },
+    {
+     "min": 0,
+     "max": 0.41,
+     "color": "#FEE0B6",
+     "etiqueta": "0 – 0,41"
+    },
+    {
+     "min": 0.41,
+     "max": 0.78,
+     "color": "#F1A340",
+     "etiqueta": "0,41 – 0,78"
+    },
+    {
+     "min": 0.78,
+     "max": 999,
+     "color": "#B35806",
+     "etiqueta": "≥ 0,78"
+    }
+   ]
+  },
+  "rampa_raster": {
+   "tipo": "rampa",
+   "sin_dato": [
+    -9999
+   ],
+   "paradas": [
+    {
+     "valor": 0,
+     "color": "#FFFFCC",
+     "etiqueta": "0"
+    },
+    {
+     "valor": 50,
+     "color": "#41B6C4",
+     "etiqueta": "50"
+    },
+    {
+     "valor": 100,
+     "color": "#253494",
+     "etiqueta": "100 t/ha"
+    }
+   ]
+  }
+ }
+}

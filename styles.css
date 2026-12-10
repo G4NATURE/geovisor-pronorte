@@ -1,0 +1,322 @@
+/* ==========================================================================
+   GEOVISUALIZADOR PRONORTE · Hoja de estilos
+   Basada en el «Manual de identidad visual» v1.0 (noviembre de 2026).
+   Para cambiar un color en todo el visor, cambialo SOLO en :root.
+   ========================================================================== */
+
+:root {
+  /* Primarios – logo PRONORTE (diap. 9) */
+  --pn-naranja: #FE9700;   --pn-turquesa: #00A1A1;
+  --pn-magenta: #DD237B;   --pn-gris: #646464;
+  /* Impacto Verde */
+  --iv-verde: #65AE64;     --iv-lima: #CBD340;     --iv-rosa: #EB3A92;
+  /* Complementarios – sitio web (diap. 10) */
+  --pn-azul-noche: #282B59; --pn-berenjena: #32001E;
+  --pn-violeta: #642878;    --pn-hielo: #E3F4F8;
+  /* Neutros */
+  --pn-tinta: #1F2133;  --pn-gris-claro: #EAECF0;  --pn-blanco: #FFFFFF;
+  /* Hover de botones del sitio (diap. 18) */
+  --pn-naranja-hover: #FA920A;
+  /* Tipografías con alternativa Arial (diap. 14) */
+  --pn-font-titulos: "Sora", Arial, sans-serif;
+  --pn-font-texto: "Public Sans", Arial, sans-serif;
+  --pn-font-botones: "Syne", Arial, sans-serif;
+  /* Formas */
+  --pn-radio-boton: 999px;  --pn-radio-panel: 12px;
+  --pn-sombra: 0 2px 8px rgba(31, 33, 51, .12);
+
+  /* Medidas de la pantalla (diap. 5, 7 y 17) */
+  --alto-header: 72px;
+  --alto-logo: 46px;          /* 40–52 px en escritorio */
+  --alto-footer: 76px;
+  --alto-banner: 58px;        /* 56–64 px en escritorio */
+  --ancho-panel: 340px;       /* 320–360 px */
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  display: grid;
+  grid-template-rows: var(--alto-header) 1fr var(--alto-footer);
+  font-family: var(--pn-font-texto);
+  font-size: 15px;
+  color: var(--pn-tinta);
+  background: var(--pn-blanco);
+  overflow: hidden;
+}
+a { color: var(--pn-magenta); }
+/* Foco visible de 2 px en Magenta (accesibilidad, diap. 18) */
+:focus-visible { outline: 2px solid var(--pn-magenta); outline-offset: 2px; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- Barra superior (fondo blanco, decisión del 09/12/2026) ---------- */
+.pn-header {
+  display: flex; align-items: center; gap: 16px;
+  padding: 0 20px;
+  background: var(--pn-blanco);
+  border-bottom: 1px solid var(--pn-gris-claro);
+  position: relative; z-index: 1100;
+}
+.pn-logos { display: flex; align-items: center; gap: 14px; flex-shrink: 0; }
+.pn-logo { display: block; height: var(--alto-logo); width: auto; }
+/* Impacto Verde = 1,15 veces el alto de PRONORTE (diap. 5) */
+.pn-logo--iv { height: calc(var(--alto-logo) * 1.15); }
+
+.pn-title {
+  margin: 0 0 0 auto;
+  font-family: var(--pn-font-titulos); font-weight: 700; font-size: 22px;
+  color: var(--pn-azul-noche); line-height: 1.15; text-align: right;
+}
+.pn-subtitle { display: block; font-family: var(--pn-font-texto); font-weight: 400; font-size: 13px; color: var(--pn-gris); }
+
+.pn-icon-btn {
+  display: inline-grid; place-items: center;
+  width: 40px; height: 40px; flex-shrink: 0;
+  border: 1px solid var(--pn-gris-claro); border-radius: 10px;
+  background: var(--pn-blanco); color: var(--pn-azul-noche); cursor: pointer;
+}
+.pn-icon-btn svg { width: 22px; height: 22px; }
+.pn-icon-btn:hover { background: var(--pn-hielo); }
+
+/* ---------- Buscador ---------- */
+.pn-search { position: relative; width: 300px; flex-shrink: 1; min-width: 160px; }
+.pn-search > svg { position: absolute; left: 12px; top: 50%; width: 18px; height: 18px; transform: translateY(-50%); color: var(--pn-gris); pointer-events: none; }
+.pn-search input {
+  width: 100%; height: 40px; padding: 0 14px 0 38px;
+  border: 1px solid var(--pn-gris-claro); border-radius: var(--pn-radio-boton);
+  font: inherit; color: var(--pn-tinta); background: var(--pn-blanco);
+}
+.pn-search input:focus { border-color: var(--pn-azul-noche); outline: none; box-shadow: 0 0 0 2px var(--pn-magenta); }
+.pn-search__results {
+  position: absolute; top: 46px; left: 0; right: 0; max-height: 340px; overflow: auto;
+  margin: 0; padding: 6px; list-style: none;
+  background: var(--pn-blanco); border-radius: var(--pn-radio-panel); box-shadow: var(--pn-sombra);
+  border: 1px solid var(--pn-gris-claro);
+}
+.pn-search__results li { padding: 8px 10px; border-radius: 8px; cursor: pointer; line-height: 1.3; }
+.pn-search__results li small { display: block; color: var(--pn-gris); font-size: 12px; }
+.pn-search__results li:hover, .pn-search__results li[aria-selected="true"] { background: var(--pn-hielo); }
+.pn-search__results .pn-search__empty { color: var(--pn-gris); cursor: default; }
+.pn-search__results .pn-search__empty:hover { background: none; }
+
+/* ---------- Cuerpo: panel + mapa ---------- */
+.pn-main { position: relative; display: flex; min-height: 0; }
+.pn-sidebar {
+  width: var(--ancho-panel); flex-shrink: 0;
+  overflow-y: auto; padding: 20px 22px 28px;
+  background: var(--pn-blanco); border-right: 1px solid var(--pn-gris-claro);
+  transition: margin-left .25s ease;
+  z-index: 1000;
+}
+body.panel-cerrado .pn-sidebar { margin-left: calc(-1 * var(--ancho-panel)); }
+.pn-map { flex: 1; min-width: 0; background: #F4F6F6; }
+
+.pn-section + .pn-section { margin-top: 26px; }
+.pn-h2 { margin: 0 0 12px; font-family: var(--pn-font-titulos); font-weight: 700; font-size: 20px; color: var(--pn-azul-noche); }
+.pn-note { margin-top: 26px; font-size: 12.5px; color: var(--pn-gris); line-height: 1.45; }
+
+/* ---------- Árbol de capas ---------- */
+.pn-folder { margin: 0 0 6px; }
+.pn-folder > summary {
+  list-style: none; cursor: pointer; user-select: none;
+  display: flex; align-items: center; gap: 8px;
+  padding: 7px 4px; border-radius: 8px;
+  font-family: var(--pn-font-titulos); font-weight: 700; font-size: 14px; color: var(--pn-azul-noche);
+}
+.pn-folder > summary::-webkit-details-marker { display: none; }
+.pn-folder > summary::before {
+  content: ""; width: 7px; height: 7px; flex-shrink: 0;
+  border-right: 2px solid var(--pn-azul-noche); border-bottom: 2px solid var(--pn-azul-noche);
+  transform: rotate(-45deg); transition: transform .15s;
+}
+.pn-folder[open] > summary::before { transform: rotate(45deg); }
+.pn-folder > summary:hover { background: var(--pn-hielo); }
+.pn-folder__body { padding-left: 14px; border-left: 2px solid var(--pn-hielo); margin-left: 7px; }
+
+.pn-layer { padding: 9px 0 10px; border-bottom: 1px solid var(--pn-gris-claro); }
+.pn-layer:last-child { border-bottom: 0; }
+.pn-layer__row { display: flex; align-items: flex-start; gap: 10px; }
+.pn-layer__name { flex: 1; font-size: 15px; line-height: 1.3; cursor: pointer; }
+.pn-layer__status { display: block; font-size: 12px; color: var(--pn-gris); }
+.pn-layer__status.is-error { color: #B3261E; }
+
+/* Interruptor (switch) de encendido */
+.pn-switch { position: relative; width: 38px; height: 22px; flex-shrink: 0; margin-top: 1px; }
+.pn-switch input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; z-index: 1; }
+.pn-switch span {
+  position: absolute; inset: 0; border-radius: 999px;
+  background: var(--pn-gris-claro); border: 1px solid #C9CDD6; transition: background .15s;
+}
+.pn-switch span::after {
+  content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px;
+  border-radius: 50%; background: var(--pn-blanco); box-shadow: 0 1px 2px rgba(0,0,0,.25); transition: transform .15s;
+}
+.pn-switch input:checked + span { background: var(--pn-turquesa); border-color: var(--pn-turquesa); }
+.pn-switch input:checked + span::after { transform: translateX(16px); }
+.pn-switch input:focus-visible + span { outline: 2px solid var(--pn-magenta); outline-offset: 2px; }
+
+/* Opacidad */
+.pn-layer__opacity { display: flex; align-items: center; gap: 10px; margin: 8px 0 0 48px; font-size: 12px; color: var(--pn-gris); }
+.pn-layer__opacity input[type="range"] { flex: 1 1 auto; width: 100%; min-width: 0; accent-color: var(--pn-turquesa); }
+.pn-layer__opacity output { width: 44px; white-space: nowrap; text-align: right; font-variant-numeric: tabular-nums; }
+.pn-layer.is-off .pn-layer__opacity { opacity: .45; }
+
+/* Enlaces de metadatos / descarga (botones del manual, diap. 18) */
+.pn-layer__links { display: flex; gap: 8px; margin: 8px 0 0 48px; flex-wrap: wrap; }
+.pn-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 6px 14px; border-radius: var(--pn-radio-boton);
+  font-family: var(--pn-font-botones); font-weight: 600; font-size: 13px; text-decoration: none; cursor: pointer;
+}
+.pn-btn--primario { background: var(--pn-naranja); color: var(--pn-azul-noche); border: 1px solid var(--pn-naranja); }
+.pn-btn--primario:hover { background: var(--pn-naranja-hover); }
+.pn-btn--secundario { background: var(--pn-blanco); color: var(--pn-azul-noche); border: 1.5px solid var(--pn-azul-noche); }
+.pn-btn--secundario:hover { background: var(--pn-hielo); }
+
+/* Mapas base */
+.pn-basemaps { display: grid; gap: 6px; }
+.pn-basemaps label {
+  display: flex; align-items: center; gap: 10px; padding: 8px 10px;
+  border: 1px solid var(--pn-gris-claro); border-radius: 10px; cursor: pointer; font-size: 14.5px;
+}
+.pn-basemaps input { accent-color: var(--pn-turquesa); margin: 0; }
+.pn-basemaps label:has(input:checked) { border-color: var(--pn-turquesa); background: var(--pn-hielo); }
+
+/* ---------- Pie con banner de colaboradores ---------- */
+.pn-footer {
+  display: flex; align-items: center; justify-content: center; gap: 18px;
+  padding: 8px 16px; background: var(--pn-blanco); border-top: 1px solid var(--pn-gris-claro);
+  z-index: 1100;
+}
+.pn-footer__label { font-family: var(--pn-font-texto); font-weight: 600; font-size: 15px; color: var(--pn-gris); white-space: nowrap; }
+.pn-footer__banner { height: var(--alto-banner); width: auto; max-width: calc(100% - 120px); object-fit: contain; }
+
+/* ---------- Velo para móvil ---------- */
+.pn-scrim { position: absolute; inset: 0; background: rgba(31, 33, 51, .35); z-index: 999; }
+
+/* ---------- Aviso flotante ---------- */
+.pn-toast {
+  position: fixed; left: 50%; bottom: calc(var(--alto-footer) + 18px); transform: translateX(-50%);
+  max-width: min(92vw, 520px); padding: 10px 16px;
+  background: var(--pn-azul-noche); color: var(--pn-blanco); border-radius: 10px; box-shadow: var(--pn-sombra);
+  font-size: 14px; z-index: 2000;
+}
+.pn-toast.is-error { background: #8C1D18; }
+
+/* ==========================================================================
+   CONTROLES DE LEAFLET con la identidad PRONORTE
+   ========================================================================== */
+.leaflet-container { font-family: var(--pn-font-texto); font-size: 14px; }
+.leaflet-bar, .leaflet-control-layers { border: 0 !important; border-radius: 10px !important; box-shadow: var(--pn-sombra) !important; }
+.leaflet-bar a {
+  width: 40px !important; height: 40px !important; line-height: 40px !important;
+  color: var(--pn-azul-noche) !important; background: var(--pn-blanco);
+  border-bottom: 1px solid var(--pn-gris-claro) !important; font-size: 20px;
+}
+.leaflet-bar a:first-child { border-top-left-radius: 10px; border-top-right-radius: 10px; }
+.leaflet-bar a:last-child { border-bottom-left-radius: 10px; border-bottom-right-radius: 10px; border-bottom: 0 !important; }
+.leaflet-bar a:hover { background: var(--pn-hielo); }
+.pn-home svg { width: 20px; height: 20px; vertical-align: middle; margin-top: -3px; }
+
+/* Escala gráfica */
+.leaflet-control-scale-line {
+  border-color: var(--pn-azul-noche); color: var(--pn-tinta); background: rgba(255,255,255,.85);
+  font-size: 12px; font-family: var(--pn-font-texto);
+}
+.leaflet-control-attribution { font-size: 11px; }
+
+/* Leyenda (abajo a la derecha, panel blanco: diap. 17) */
+.pn-legend {
+  background: var(--pn-blanco); border-radius: var(--pn-radio-panel); box-shadow: var(--pn-sombra);
+  padding: 12px 16px 14px; max-width: 320px; max-height: 46vh; overflow: auto;
+}
+.pn-legend__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.pn-legend h3 { margin: 0; font-family: var(--pn-font-titulos); font-weight: 700; font-size: 17px; color: var(--pn-azul-noche); }
+.pn-legend__toggle { border: 0; background: none; color: var(--pn-azul-noche); cursor: pointer; font-size: 18px; line-height: 1; padding: 2px 4px; }
+.pn-legend.is-collapsed .pn-legend__body { display: none; }
+.pn-legend__layer { margin-top: 10px; }
+.pn-legend__layer h4 { margin: 0 0 6px; font-size: 13px; font-weight: 600; color: var(--pn-gris); }
+.pn-legend__item { display: flex; align-items: center; gap: 10px; margin: 4px 0; font-size: 13.5px; line-height: 1.25; }
+.pn-legend__sym { width: 20px; height: 14px; flex-shrink: 0; border-radius: 3px; border: 1px solid rgba(31,33,51,.35); }
+.pn-legend__sym--line { height: 0; border: 0; border-top: 3px solid; border-radius: 0; }
+.pn-legend__sym--dashed { border-top-style: dashed; }
+.pn-legend__sym--rombo { width: 12px; height: 12px; margin: 0 4px; transform: rotate(45deg); border-radius: 1px; }
+.pn-legend__sym--ramp { width: 100%; height: 12px; }
+.pn-legend__ramp-labels { display: flex; justify-content: space-between; font-size: 12px; color: var(--pn-gris); }
+.pn-legend__empty { margin: 8px 0 0; font-size: 13px; color: var(--pn-gris); }
+
+/* Ventanas emergentes (fichas): título Sora, etiquetas en Gris, valores en Tinta (diap. 17) */
+.leaflet-popup-content-wrapper { border-radius: var(--pn-radio-panel); box-shadow: var(--pn-sombra); }
+.leaflet-popup-content { margin: 14px 18px 14px; min-width: 240px; }
+.pn-popup__title { margin: 0 0 2px; font-family: var(--pn-font-titulos); font-weight: 700; font-size: 17px; color: var(--pn-azul-noche); line-height: 1.25; }
+.pn-popup__layer { margin: 0 0 10px; font-size: 12px; color: var(--pn-gris); }
+.pn-popup table { border-collapse: collapse; width: 100%; }
+.pn-popup th, .pn-popup td { padding: 4px 0; vertical-align: top; text-align: left; border-top: 1px solid var(--pn-gris-claro); }
+.pn-popup th { font-weight: 600; font-size: 13.5px; color: var(--pn-gris); padding-right: 14px; width: 48%; }
+.pn-popup td { font-size: 14px; color: var(--pn-tinta); font-variant-numeric: tabular-nums; }
+.pn-popup__swatch { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; border: 1px solid rgba(31,33,51,.3); }
+.pn-popup__item--sep { margin-top: 12px; padding-top: 10px; border-top: 2px solid var(--pn-hielo); }
+.leaflet-popup-content:has(.pn-popup__item) { max-height: 52vh; overflow-y: auto; }
+.pn-popup__more { margin: 10px 0 0; padding-top: 8px; border-top: 1px dashed var(--pn-gris-claro); }
+.pn-popup__more h5 { margin: 0 0 4px; font-size: 12px; color: var(--pn-gris); font-weight: 600; }
+
+/* Símbolo de rombo para puntos (motivo gráfico del logo) */
+.pn-rombo { background: transparent; border: 0; }
+.pn-rombo i { display: block; width: 100%; height: 100%; transform: rotate(45deg) scale(.72); border-radius: 2px; border: 1.5px solid; }
+
+/* Los controles de arriba (zoom, casa, medición) quedan por encima de la leyenda si se superponen */
+.leaflet-top { z-index: 1001; }
+
+/* Herramienta de medición */
+.leaflet-control-measure { border-radius: 10px !important; }
+.leaflet-control-measure .leaflet-control-measure-toggle,
+.leaflet-control-measure .leaflet-control-measure-toggle:hover {
+  width: 40px; height: 40px; border-radius: 10px;
+  /* Ícono de regla propio (Azul noche) en lugar de la imagen original del plugin */
+  background: var(--pn-blanco) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23282B59' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 17 17 3l4 4L7 21z'/%3E%3Cpath d='m7 13 2 2M10 10l2 2M13 7l2 2'/%3E%3C/svg%3E") center / 22px 22px no-repeat !important;
+}
+.leaflet-control-measure .leaflet-control-measure-toggle:hover { background-color: var(--pn-hielo) !important; }
+.leaflet-control-measure .leaflet-control-measure-interaction { font-family: var(--pn-font-texto); color: var(--pn-tinta); padding: 10px 12px; }
+.leaflet-control-measure h3 { font-family: var(--pn-font-titulos); color: var(--pn-azul-noche); }
+.leaflet-control-measure a, .leaflet-measure-resultpopup a { color: var(--pn-magenta); }
+
+/* ==========================================================================
+   DISEÑO RESPONSIVO
+   ========================================================================== */
+@media (max-width: 1100px) {
+  .pn-title { font-size: 18px; }
+  .pn-subtitle { display: none; }
+}
+@media (max-width: 900px) {
+  :root { --alto-header: 60px; --alto-logo: 32px; --ancho-panel: min(88vw, 340px); }
+  .pn-header { gap: 10px; padding: 0 10px; }
+  .pn-title { display: none; }
+  .pn-search { margin-left: auto; width: auto; flex: 1; }
+  /* El panel pasa a ser un cajón que se superpone al mapa */
+  .pn-sidebar { position: absolute; top: 0; bottom: 0; left: 0; box-shadow: var(--pn-sombra); }
+  .pn-legend { max-width: 240px; }
+}
+@media (max-width: 560px) {
+  .pn-logo--iv { display: none; }           /* en pantallas muy chicas queda solo PRONORTE */
+  .pn-legend { max-height: 32vh; }
+}
+@media (max-width: 760px) {
+  :root { --alto-footer: auto; }
+  /* El banner ocupa todo el ancho y la leyenda «Colaboran:» pasa arriba (diap. 7) */
+  .pn-footer { flex-direction: column; gap: 2px; padding: 6px 8px; }
+  .pn-footer__label { font-size: 12px; }
+  .pn-footer__banner { max-width: 100%; height: auto; max-height: 40px; }
+  .pn-toast { bottom: 80px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* v1.0: muestras de puntos con forma, notas de la leyenda y fuente en la ficha */
+.pn-legend__pt { flex-shrink: 0; width: 20px; height: 18px; }
+.pn-legend__nota { margin: 4px 0 0; font-size: 11px; color: var(--pn-gris); font-style: italic; }
+.pn-popup__fuente { margin: 8px 0 0; font-size: 11px; color: var(--pn-gris); }
+.pn-popup { max-height: 55vh; overflow-y: auto; }
