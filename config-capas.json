@@ -67,6 +67,14 @@
    "abierto": false
   },
   {
+   "ruta": "PRONORTE/SAF/Mapas de calor",
+   "abierto": false
+  },
+  {
+   "ruta": "PRONORTE/SAF/Aptitud SAF",
+   "abierto": false
+  },
+  {
    "ruta": "PRONORTE/Plan Hídrico Ruta 40",
    "abierto": false
   },
@@ -170,6 +178,442 @@
  "_grupos_fuente": "PRONORTE primero; después, clases y subclases del Catálogo de Objetos Geográficos de IDERA v2.2 (septiembre de 2025).",
  "_capas": "Orden de dibujo: la ÚLTIMA capa de la lista queda ARRIBA en el mapa. Este archivo lo genera herramientas/construir_visor.py a partir del geopaquete y los QML; si lo editás a mano, guardá una copia antes de volver a generarlo.",
  "capas": [
+  {
+   "id": "aptitud_residuos_forestales",
+   "nombre_visible": "Residuos forestales con gestión sostenible: aptitud SAF",
+   "grupo": "PRONORTE/SAF/Aptitud SAF",
+   "tipo": "raster",
+   "url": "datos/aptitud_residuos_forestales.tif",
+   "visible_inicial": false,
+   "opacidad_inicial": 0.85,
+   "fuente": "Fundación PRONORTE, Entregable G7 (2025/26).",
+   "estilo": {
+    "tipo": "categorizado",
+    "clases": [
+     {
+      "valor": 1,
+      "color": "#1B7837",
+      "etiqueta": "Apta · Cat. II (bosque 2007 sin pérdida)"
+     },
+     {
+      "valor": 2,
+      "color": "#7FBF7B",
+      "etiqueta": "Apta · APC (bosque 2007 sin pérdida)"
+     },
+     {
+      "valor": 3,
+      "color": "#D7301F",
+      "etiqueta": "No apta · OTBN 2025 Cat. I"
+     },
+     {
+      "valor": 4,
+      "color": "#D7301F",
+      "etiqueta": "No apta · Área natural protegida (ANP) con bosque nativo"
+     },
+     {
+      "valor": 5,
+      "color": "#D7301F",
+      "etiqueta": "No apta · Bosque 2007 perdido 2008–2025 (Cat. II y APC)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "aptitud_barbecho_inv24",
+   "nombre_visible": "Barbecho de invierno 2024 en el área potencial neta",
+   "grupo": "PRONORTE/SAF/Aptitud SAF",
+   "tipo": "raster",
+   "url": "datos/aptitud_barbecho_inv24.tif",
+   "visible_inicial": false,
+   "opacidad_inicial": 0.85,
+   "fuente": "Fundación PRONORTE, Entregable G7 (2025/26).",
+   "estilo": {
+    "tipo": "categorizado",
+    "clases": [
+     {
+      "valor": 1,
+      "color": "#1B7A5A",
+      "etiqueta": "Barbecho de invierno en área potencial neta, con cultivo de verano"
+     },
+     {
+      "valor": 2,
+      "color": "#8FD1B5",
+      "etiqueta": "Barbecho de invierno en área potencial neta, sin cultivo de verano identificado"
+     },
+     {
+      "valor": 3,
+      "color": "#C9C9C9",
+      "etiqueta": "Barbecho de invierno fuera del área potencial neta"
+     }
+    ]
+   }
+  },
+  {
+   "id": "aptitud_cana_2425",
+   "nombre_visible": "Caña de azúcar 2024/25 apta y no apta SAF",
+   "grupo": "PRONORTE/SAF/Aptitud SAF",
+   "tipo": "raster",
+   "url": "datos/aptitud_cana_2425.tif",
+   "visible_inicial": false,
+   "opacidad_inicial": 0.85,
+   "fuente": "Fundación PRONORTE, Entregable G7 (2025/26).",
+   "estilo": {
+    "tipo": "categorizado",
+    "clases": [
+     {
+      "valor": 1,
+      "color": "#FCC1B3",
+      "etiqueta": "Caña apta SAF"
+     },
+     {
+      "valor": 2,
+      "color": "#8C8C8C",
+      "etiqueta": "Caña probablemente no apta SAF (OTBN I/II)"
+     },
+     {
+      "valor": 3,
+      "color": "#FF1A01",
+      "etiqueta": "Caña no apta SAF (pérdida de vegetación 2008-2025)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "aptitud_maiz_2425",
+   "nombre_visible": "Maíz 2024/25 apto y no apto SAF",
+   "grupo": "PRONORTE/SAF/Aptitud SAF",
+   "tipo": "raster",
+   "url": "datos/aptitud_maiz_2425.tif",
+   "visible_inicial": false,
+   "opacidad_inicial": 0.85,
+   "fuente": "Fundación PRONORTE, Entregable G7 (2025/26).",
+   "estilo": {
+    "tipo": "categorizado",
+    "clases": [
+     {
+      "valor": 1,
+      "color": "#1D4E89",
+      "etiqueta": "Maíz apto SAF"
+     },
+     {
+      "valor": 2,
+      "color": "#A86A1C",
+      "etiqueta": "Maíz no apto SAF"
+     },
+     {
+      "valor": 3,
+      "color": "#8C8C8C",
+      "etiqueta": "Maíz probablemente no apto SAF"
+     }
+    ]
+   }
+  },
+  {
+   "id": "area_potencial_neta",
+   "nombre_visible": "Área potencial neta",
+   "grupo": "PRONORTE/SAF/Aptitud SAF",
+   "tipo": "raster",
+   "url": "datos/area_potencial_neta.tif",
+   "visible_inicial": false,
+   "opacidad_inicial": 0.85,
+   "fuente": "Fundación PRONORTE, Entregable G7 (2025/26).",
+   "estilo": {
+    "tipo": "categorizado",
+    "clases": [
+     {
+      "valor": 1,
+      "color": "#7FBF7B",
+      "etiqueta": "Área potencial neta"
+     }
+    ]
+   }
+  },
+  {
+   "id": "calor_raleg_2425",
+   "nombre_visible": "Concentración relativa de residuos agroindustriales asociados a legumbres (RALEG) 2024/25",
+   "grupo": "PRONORTE/SAF/Mapas de calor",
+   "tipo": "raster",
+   "url": "datos/calor_raleg_2425.tif",
+   "visible_inicial": false,
+   "opacidad_inicial": 0.85,
+   "fuente": "Fundación PRONORTE, Entregable G3 (2025): mapa de calor (densidad kernel). Concentración relativa, sin unidad.",
+   "estilo": {
+    "tipo": "rampa",
+    "paradas": [
+     {
+      "valor": 0.0,
+      "color": "#FFF5EB",
+      "etiqueta": "Baja"
+     },
+     {
+      "valor": 73299.777,
+      "color": "#FEE6CE"
+     },
+     {
+      "valor": 146599.554,
+      "color": "#FDD0A2"
+     },
+     {
+      "valor": 219899.331,
+      "color": "#FDAE6B"
+     },
+     {
+      "valor": 293199.107,
+      "color": "#FD8D3C"
+     },
+     {
+      "valor": 366498.884,
+      "color": "#F16913"
+     },
+     {
+      "valor": 439798.661,
+      "color": "#D94801"
+     },
+     {
+      "valor": 507459.994,
+      "color": "#A63603"
+     },
+     {
+      "valor": 563844.438,
+      "color": "#7F2704",
+      "etiqueta": "Alta"
+     }
+    ],
+    "decimales": 0
+   },
+   "consultable": false
+  },
+  {
+   "id": "calor_rabe_2425",
+   "nombre_visible": "Concentración relativa de residuos agroindustriales para bioetanol (RABE) 2024/25",
+   "grupo": "PRONORTE/SAF/Mapas de calor",
+   "tipo": "raster",
+   "url": "datos/calor_rabe_2425.tif",
+   "visible_inicial": false,
+   "opacidad_inicial": 0.85,
+   "fuente": "Fundación PRONORTE, Entregable G3 (2025): mapa de calor (densidad kernel). Concentración relativa, sin unidad.",
+   "estilo": {
+    "tipo": "rampa",
+    "paradas": [
+     {
+      "valor": 0.0,
+      "color": "#FFF5F0",
+      "etiqueta": "Baja"
+     },
+     {
+      "valor": 5846.812,
+      "color": "#FEE0D2"
+     },
+     {
+      "valor": 11693.624,
+      "color": "#FCBBA1"
+     },
+     {
+      "valor": 17540.436,
+      "color": "#FC9272"
+     },
+     {
+      "valor": 23387.248,
+      "color": "#FB6A4A"
+     },
+     {
+      "valor": 29234.06,
+      "color": "#EF3B2C"
+     },
+     {
+      "valor": 35080.872,
+      "color": "#CB181D"
+     },
+     {
+      "valor": 40477.929,
+      "color": "#A50F15"
+     },
+     {
+      "valor": 44975.477,
+      "color": "#67000D",
+      "etiqueta": "Alta"
+     }
+    ],
+    "decimales": 0
+   },
+   "consultable": false
+  },
+  {
+   "id": "calor_rabd_2425",
+   "nombre_visible": "Concentración relativa de residuos agroindustriales para biodiésel (RABD) 2024/25",
+   "grupo": "PRONORTE/SAF/Mapas de calor",
+   "tipo": "raster",
+   "url": "datos/calor_rabd_2425.tif",
+   "visible_inicial": false,
+   "opacidad_inicial": 0.85,
+   "fuente": "Fundación PRONORTE, Entregable G3 (2025): mapa de calor (densidad kernel). Concentración relativa, sin unidad.",
+   "estilo": {
+    "tipo": "rampa",
+    "paradas": [
+     {
+      "valor": 0.0,
+      "color": "#F7FCF5",
+      "etiqueta": "Baja"
+     },
+     {
+      "valor": 330768.531,
+      "color": "#C9EAC2"
+     },
+     {
+      "valor": 661537.062,
+      "color": "#7BC77C"
+     },
+     {
+      "valor": 992305.594,
+      "color": "#2A924B"
+     },
+     {
+      "valor": 1323074.125,
+      "color": "#00441B",
+      "etiqueta": "Alta"
+     }
+    ],
+    "decimales": 0
+   },
+   "consultable": false
+  },
+  {
+   "id": "calor_barbecho_2425",
+   "nombre_visible": "Concentración relativa de barbecho 2024/25",
+   "grupo": "PRONORTE/SAF/Mapas de calor",
+   "tipo": "raster",
+   "url": "datos/calor_barbecho_2425.tif",
+   "visible_inicial": false,
+   "opacidad_inicial": 0.85,
+   "fuente": "Fundación PRONORTE, Entregable G3 (2025): mapa de calor (densidad kernel). Concentración relativa, sin unidad.",
+   "estilo": {
+    "tipo": "rampa",
+    "paradas": [
+     {
+      "valor": 0.0,
+      "color": "#FAFAFA",
+      "etiqueta": "Baja"
+     },
+     {
+      "valor": 1914676.125,
+      "color": "#050505",
+      "etiqueta": "Alta"
+     }
+    ],
+    "decimales": 0
+   },
+   "consultable": false
+  },
+  {
+   "id": "calor_cana_2425",
+   "nombre_visible": "Concentración relativa de caña de azúcar 2024/25",
+   "grupo": "PRONORTE/SAF/Mapas de calor",
+   "tipo": "raster",
+   "url": "datos/calor_cana_2425.tif",
+   "visible_inicial": false,
+   "opacidad_inicial": 0.85,
+   "fuente": "Fundación PRONORTE, Entregable G3 (2025): mapa de calor (densidad kernel). Concentración relativa, sin unidad.",
+   "estilo": {
+    "tipo": "rampa",
+    "paradas": [
+     {
+      "valor": 0.0,
+      "color": "#FFEBFC",
+      "etiqueta": "Baja"
+     },
+     {
+      "valor": 94171.472,
+      "color": "#FFEAFC"
+     },
+     {
+      "valor": 188342.944,
+      "color": "#FFE6FC"
+     },
+     {
+      "valor": 282514.416,
+      "color": "#FFBAF7"
+     },
+     {
+      "valor": 376685.888,
+      "color": "#FF91EF"
+     },
+     {
+      "valor": 470857.359,
+      "color": "#FF77D6"
+     },
+     {
+      "valor": 565028.831,
+      "color": "#F657B9"
+     },
+     {
+      "valor": 651956.344,
+      "color": "#D42892"
+     },
+     {
+      "valor": 724395.938,
+      "color": "#B80071",
+      "etiqueta": "Alta"
+     }
+    ],
+    "decimales": 0
+   },
+   "consultable": false
+  },
+  {
+   "id": "calor_maiz_2425",
+   "nombre_visible": "Concentración relativa de maíz 2024/25",
+   "grupo": "PRONORTE/SAF/Mapas de calor",
+   "tipo": "raster",
+   "url": "datos/calor_maiz_2425.tif",
+   "visible_inicial": false,
+   "opacidad_inicial": 0.85,
+   "fuente": "Fundación PRONORTE, Entregable G3 (2025): mapa de calor (densidad kernel). Concentración relativa, sin unidad.",
+   "estilo": {
+    "tipo": "rampa",
+    "paradas": [
+     {
+      "valor": 0.0,
+      "color": "#F7FBFF",
+      "etiqueta": "Baja"
+     },
+     {
+      "valor": 71782.189,
+      "color": "#DEEBF7"
+     },
+     {
+      "valor": 143564.379,
+      "color": "#C6DBEF"
+     },
+     {
+      "valor": 215346.568,
+      "color": "#9ECAE1"
+     },
+     {
+      "valor": 287128.758,
+      "color": "#6BAED6"
+     },
+     {
+      "valor": 358910.947,
+      "color": "#4292C6"
+     },
+     {
+      "valor": 430693.136,
+      "color": "#2171B5"
+     },
+     {
+      "valor": 496953.619,
+      "color": "#08519C"
+     },
+     {
+      "valor": 552170.688,
+      "color": "#08306B",
+      "etiqueta": "Alta"
+     }
+    ],
+    "decimales": 0
+   },
+   "consultable": false
+  },
   {
    "id": "desocupacion_18_29",
    "nombre_visible": "Desocupación de 18 a 29 años (%)",

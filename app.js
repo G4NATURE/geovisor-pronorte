@@ -428,6 +428,9 @@
         pixelValuesToColorFn: valores => colorDe(valores[0]),
         caching: true
       });
+      // georaster-layer-for-leaflet 4.1.2 guarda las teselas ya dibujadas en un «cache» que
+      // COMPARTEN todas las capas: sin esto, al encender un ráster se ven teselas de otro.
+      capa.capaLeaflet.cache = {};
       capa.cargada = true;
       ponerEstado(capa, '');
       if (capa.visible) capa.capaLeaflet.addTo(estado.mapa);
@@ -848,7 +851,7 @@
     const e = capa.cfg.estilo || {};
     if (e.tipo === 'categorizado') {
       const c = (e.clases || []).find(x => Number(x.valor) === Number(v));
-      return { color: c?.color, texto: c ? c.etiqueta : `Valor ${formatearValor(v, e)}` };
+      return c ? { color: c.color, texto: c.etiqueta } : null;   // valor sin clase: no se dibuja ni se informa
     }
     return { color: null, texto: formatearValor(v, { unidad: e.unidad, decimales: e.decimales }) };
   }
@@ -888,6 +891,7 @@
         const v = await valorRasterEn(capa, latlng);
         if (v === undefined || v === null) continue;
         const d = descripcionPixel(capa, v);
+        if (!d) continue;
         filasRaster.push(`<tr><th scope="row">${esc(capa.cfg.nombre_visible)}</th><td>${d.color ? `<span class="pn-popup__swatch" style="background:${d.color}"></span>` : ''}${esc(d.texto)}</td></tr>`);
       } catch (err) { console.warn('No se pudo consultar el ráster', capa.cfg.id, err); }
     }

@@ -2,7 +2,8 @@
 
 Visor web de capas geográficas de Fundación PRONORTE. La página y las capas vectoriales se publican en **GitHub Pages**. Los rásteres (COG), cuando se sumen, irán a **Cloudflare R2**.
 
-> **Estado: versión 1.1 (11/12/2026), solo capas vectoriales.**
+> **Estado: versión 1.1 (11/12/2026), con capas vectoriales y rásteres SAF.**
+> - 11 rásteres COG en `datos/` (102 MB; el mayor, 17,4 MB): 6 mapas de calor (maíz, caña, barbecho, RABD, RABE, RALEG) y 5 de aptitud (área potencial neta, maíz, caña, barbecho y residuos forestales), en PRONORTE → SAF. Todos van en GitHub: ninguno llega a 25 MB, así que por ahora no hace falta R2.
 > - 46 capas de `PRONORTE_v1.1.gpkg` en 53 entradas del panel: Tipos de suelo tiene 5 vistas, una por `.qml`; Hogares, 3; Laborales, 2.
 > - Las capas están en la carpeta `datos/` (66 MB en total; la más pesada, OTBN 2025, pesa 10,8 MB).
 > - Panel: primero la carpeta PRONORTE (SAF, Plan Hídrico Ruta 40, Consorcios tabacaleros) y debajo las clases y subclases del Catálogo de Objetos Geográficos de IDERA v2.2 (septiembre de 2025).
@@ -339,6 +340,12 @@ Esa URL es la que corresponde al campo «Enlace» reservado en las fichas de met
 
 - Se suman las capas «SAF - Idoneidad de parcelas para maíz» (estilo `idoneidad_maiz_SAF.qml`) y «SAF - Idoneidad de parcelas para caña de azúcar» (estilo `idoneidad_cana_SAF.qml`), en PRONORTE → SAF → Idoneidad de parcelas.
 - Título: «Geovisualizador PRONORTE v1.1».
+- Rásteres SAF (11/12, 05:40): convertidos a COG (Web Mercator, DEFLATE; vecino más cercano en los de clases y bilineal en los mapas de calor). Superficies por clase verificadas: diferencias menores a 0,7 %. Colores de los `.qml`; etiquetas corregidas: «probablemente» (maíz) y «Área natural protegida (ANP)» (residuos forestales).
+- Mapas de calor (11/12, 06:02): nombres completos (RABD = Residuos agroindustriales para biodiésel; RABE = para bioetanol; RALEG = asociados a legumbres) y sin dato al hacer clic (`"consultable": false`).
+- Mapas de calor (11/12, 06:17): son concentración relativa, sin unidad. Se llaman «Concentración relativa de …» y la leyenda dice solo «Baja» y «Alta».
+- Mapa de calor de maíz: el primer `2024_2025_maiz.tif` era una copia del de caña. El archivo correcto llegó el 11/12 a las 06:21 (máximo 552.355, coincide con su `.qml`) y ya está publicado.
+- Total de rásteres: 11 (6 mapas de calor y 5 de aptitud), 102 MB en `datos/`.
+- `app.js`: cada ráster tiene su propia memoria de teselas (en georaster-layer-for-leaflet 4.1.2 la compartían y una capa podía mostrar teselas de otra). Los valores de píxel sin clase no se informan en la ficha.
 - Pozos de agua queda en PRONORTE → Plan Hídrico Ruta 40 y Consorcios tabacaleros en PRONORTE (decisión del usuario, 11/12). Las carpetas IDERA van sin código.
 - Panel reorganizado: PRONORTE primero; el resto según las clases y subclases de IDERA v2.2 (Industria y servicios, Infraestructura social, Transporte, Geografía física, Demarcación, Catastro y Unidades geoestadísticas).
 - Base: `PRONORTE_v1.1.gpkg` = `PRONORTE_v1.0.gpkg` + las dos capas nuevas de `PRONORTE_4` (la capa vieja de maíz se reemplaza por la nueva).
