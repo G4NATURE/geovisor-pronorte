@@ -2,13 +2,14 @@
 
 Visor web de capas geográficas de Fundación PRONORTE. La página y las capas vectoriales se publican en **GitHub Pages**. Los rásteres (COG), cuando se sumen, irán a **Cloudflare R2**.
 
-> **Estado: versión 1.0, solo capas vectoriales.**
-> - 44 capas de `PRONORTE_v1.0.gpkg` en 51 entradas del panel: Tipos de suelo tiene 5 vistas, una por `.qml`; Hogares, 3; Laborales, 2.
-> - Las capas están en la carpeta `datos/` (63 MB en total; la más pesada, OTBN 2025, pesa 10,8 MB).
+> **Estado: versión 1.1 (11/12/2026), solo capas vectoriales.**
+> - 46 capas de `PRONORTE_v1.1.gpkg` en 53 entradas del panel: Tipos de suelo tiene 5 vistas, una por `.qml`; Hogares, 3; Laborales, 2.
+> - Las capas están en la carpeta `datos/` (66 MB en total; la más pesada, OTBN 2025, pesa 10,8 MB).
+> - Panel: primero la carpeta PRONORTE (SAF, Plan Hídrico Ruta 40, Consorcios tabacaleros) y debajo las clases y subclases del Catálogo de Objetos Geográficos de IDERA v2.2 (septiembre de 2025).
 > - Simbología tomada de los `.qml`: colores, bordes, formas de los puntos, rayados y reglas.
 > - Todas arrancan apagadas y las carpetas, plegadas.
 > - Los archivos publicados llevan solo los campos que muestra cada ficha.
-> - No se publican las 5 capas de referencia (Países, Provincias, Límites interprovinciales, Límite internacional y Parcelario urbano). Tampoco Salta Forestal – Área de influencia, la capa de 58 plantas ni las parcelas de maíz y de caña.
+> - No se publican las 5 capas de referencia (Países, Provincias, Límites interprovinciales, Límite internacional y Parcelario urbano). Tampoco Salta Forestal – Área de influencia ni la capa de 58 plantas.
 
 ---
 
@@ -333,6 +334,14 @@ Esa URL es la que corresponde al campo «Enlace» reservado en las fichas de met
 ---
 
 ## 10. Decisiones tomadas y pendientes
+
+**Versión 1.1 (11/12/2026):**
+
+- Se suman las capas «SAF - Idoneidad de parcelas para maíz» (estilo `idoneidad_maiz_SAF.qml`) y «SAF - Idoneidad de parcelas para caña de azúcar» (estilo `idoneidad_cana_SAF.qml`), en PRONORTE → SAF → Idoneidad de parcelas.
+- Título: «Geovisualizador PRONORTE v1.1».
+- Pozos de agua queda en PRONORTE → Plan Hídrico Ruta 40 y Consorcios tabacaleros en PRONORTE (decisión del usuario, 11/12). Las carpetas IDERA van sin código.
+- Panel reorganizado: PRONORTE primero; el resto según las clases y subclases de IDERA v2.2 (Industria y servicios, Infraestructura social, Transporte, Geografía física, Demarcación, Catastro y Unidades geoestadísticas).
+- Base: `PRONORTE_v1.1.gpkg` = `PRONORTE_v1.0.gpkg` + las dos capas nuevas de `PRONORTE_4` (la capa vieja de maíz se reemplaza por la nueva).
 
 **Versión 1.0 (09/12/2026, noche):**
 

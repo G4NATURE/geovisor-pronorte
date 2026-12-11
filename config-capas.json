@@ -1,7 +1,7 @@
 {
  "_LEEME": "Catálogo de capas del geovisualizador PRONORTE. Este es el ÚNICO archivo que hay que tocar para agregar, quitar o cambiar capas, colores y alias. Las claves que empiezan con guion bajo (_) son comentarios: el visor las ignora. Ver README.md, sección 6.",
  "proyecto": {
-  "titulo": "Geovisualizador PRONORTE v1.0",
+  "titulo": "Geovisualizador PRONORTE v1.1",
   "subtitulo": "",
   "_vista_inicial": "Extensión que se muestra al abrir el visor y al tocar el botón de casa. [[latitud sur, longitud oeste], [latitud norte, longitud este]]. Ahora: provincia de Salta.",
   "vista_inicial": [
@@ -55,11 +55,15 @@
    "abierto": false
   },
   {
-   "ruta": "PRONORTE/Potenciales actores SAF",
+   "ruta": "PRONORTE/SAF",
    "abierto": false
   },
   {
-   "ruta": "PRONORTE/Consorcios tabacaleros",
+   "ruta": "PRONORTE/SAF/Potenciales actores SAF",
+   "abierto": false
+  },
+  {
+   "ruta": "PRONORTE/SAF/Idoneidad de parcelas",
    "abierto": false
   },
   {
@@ -67,23 +71,39 @@
    "abierto": false
   },
   {
-   "ruta": "Industria y energía",
+   "ruta": "PRONORTE/Consorcios tabacaleros",
    "abierto": false
   },
   {
-   "ruta": "Industria y energía/Minería",
+   "ruta": "Industria y servicios",
    "abierto": false
   },
   {
-   "ruta": "Industria y energía/Hidrocarburos",
+   "ruta": "Industria y servicios/Extracción",
    "abierto": false
   },
   {
-   "ruta": "Industria y energía/Biomasa",
+   "ruta": "Industria y servicios/Fabricación y procesamiento",
    "abierto": false
   },
   {
-   "ruta": "Industria y energía/Red eléctrica",
+   "ruta": "Industria y servicios/Energía",
+   "abierto": false
+  },
+  {
+   "ruta": "Industria y servicios/Estructura asociada",
+   "abierto": false
+  },
+  {
+   "ruta": "Infraestructura social",
+   "abierto": false
+  },
+  {
+   "ruta": "Infraestructura social/Cultura",
+   "abierto": false
+  },
+  {
+   "ruta": "Infraestructura social/Derechos humanos",
    "abierto": false
   },
   {
@@ -91,11 +111,35 @@
    "abierto": false
   },
   {
-   "ruta": "Ambiente y áreas protegidas",
+   "ruta": "Transporte/Ferroviario",
    "abierto": false
   },
   {
-   "ruta": "Límites y localidades",
+   "ruta": "Transporte/Vial",
+   "abierto": false
+  },
+  {
+   "ruta": "Transporte/Aéreo",
+   "abierto": false
+  },
+  {
+   "ruta": "Geografía física",
+   "abierto": false
+  },
+  {
+   "ruta": "Geografía física/Edafología",
+   "abierto": false
+  },
+  {
+   "ruta": "Geografía física/Áreas de conservación y manejo sustentable",
+   "abierto": false
+  },
+  {
+   "ruta": "Demarcación",
+   "abierto": false
+  },
+  {
+   "ruta": "Demarcación/Fronteras y límites",
    "abierto": false
   },
   {
@@ -103,24 +147,33 @@
    "abierto": false
   },
   {
-   "ruta": "Pueblos indígenas (INAI)",
+   "ruta": "Catastro/Parcelario",
    "abierto": false
   },
   {
-   "ruta": "Suelos (INTA)",
+   "ruta": "Catastro/Minero",
    "abierto": false
   },
   {
-   "ruta": "Población (Poblaciones · CONICET)",
+   "ruta": "Unidades geoestadísticas",
+   "abierto": false
+  },
+  {
+   "ruta": "Unidades geoestadísticas/Divisiones censales",
+   "abierto": false
+  },
+  {
+   "ruta": "Unidades geoestadísticas/Áreas urbanas censales",
    "abierto": false
   }
  ],
+ "_grupos_fuente": "PRONORTE primero; después, clases y subclases del Catálogo de Objetos Geográficos de IDERA v2.2 (septiembre de 2025).",
  "_capas": "Orden de dibujo: la ÚLTIMA capa de la lista queda ARRIBA en el mapa. Este archivo lo genera herramientas/construir_visor.py a partir del geopaquete y los QML; si lo editás a mano, guardá una copia antes de volver a generarlo.",
  "capas": [
   {
    "id": "desocupacion_18_29",
    "nombre_visible": "Desocupación de 18 a 29 años (%)",
-   "grupo": "Población (Poblaciones · CONICET)",
+   "grupo": "Unidades geoestadísticas/Divisiones censales",
    "tipo": "vector",
    "geometria": "poligono",
    "url": "datos/poblaciones_laborales.fgb",
@@ -231,9 +284,233 @@
    }
   },
   {
+   "id": "saf_idoneidad_cana",
+   "nombre_visible": "Idoneidad de parcelas para caña de azúcar",
+   "grupo": "PRONORTE/SAF/Idoneidad de parcelas",
+   "tipo": "vector",
+   "geometria": "poligono",
+   "url": "datos/saf_idoneidad_cana.fgb",
+   "visible_inicial": false,
+   "opacidad_inicial": 1,
+   "carga": "completa",
+   "fuente": "Fundación PRONORTE, Entregable G7 (2025/26).",
+   "estilo": {
+    "tipo": "categorizado",
+    "campo": "cat_g7",
+    "categorias": [
+     {
+      "valor": "A",
+      "etiqueta": "A · Apta (≥ 95 %)",
+      "color": "#1A5AA6",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "valor": "B",
+      "etiqueta": "B · Mayoritariamente apta (80 a 95 %)",
+      "color": "#1E7D4A",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "valor": "C",
+      "etiqueta": "C · Parcialmente apta (50 a 80 %)",
+      "color": "#D98A2B",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "valor": "D",
+      "etiqueta": "D · No recomendada (< 50 %)",
+      "color": "#CFC0D6",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0
+     }
+    ],
+    "ocultar_sin_clase": true
+   },
+   "campos": {
+    "cumplim": {
+     "alias": "Clase",
+     "orden": 1
+    },
+    "depto_nom": {
+     "alias": "Departamento",
+     "orden": 2
+    },
+    "nivel_pol": {
+     "alias": "Prioridad",
+     "orden": 3
+    },
+    "pct_cana_a": {
+     "alias": "Cumplimiento (caña apta SAF)",
+     "orden": 4,
+     "unidad": "%",
+     "decimales": 1
+    },
+    "ha_cana": {
+     "alias": "Superficie de caña 2024/25",
+     "orden": 5,
+     "unidad": "ha",
+     "decimales": 1
+    },
+    "ha_cana_ap": {
+     "alias": "Caña apta SAF",
+     "orden": 6,
+     "unidad": "ha",
+     "decimales": 1
+    },
+    "ha_cana_no": {
+     "alias": "Caña no apta SAF",
+     "orden": 7,
+     "unidad": "ha",
+     "decimales": 1
+    },
+    "ha_cana_pr": {
+     "alias": "Caña probablemente no apta SAF",
+     "orden": 8,
+     "unidad": "ha",
+     "decimales": 1
+    },
+    "ha_parcela": {
+     "alias": "Superficie de la parcela",
+     "orden": 9,
+     "unidad": "ha",
+     "decimales": 1
+    },
+    "pct_dispon": {
+     "alias": "Margen (superficie disponible)",
+     "orden": 10,
+     "unidad": "%",
+     "decimales": 1
+    }
+   },
+   "popup": {
+    "titulo": "{cat_g7} · {cumplim}"
+   }
+  },
+  {
+   "id": "saf_idoneidad_maiz",
+   "nombre_visible": "Idoneidad de parcelas para maíz",
+   "grupo": "PRONORTE/SAF/Idoneidad de parcelas",
+   "tipo": "vector",
+   "geometria": "poligono",
+   "url": "datos/saf_idoneidad_maiz.fgb",
+   "visible_inicial": false,
+   "opacidad_inicial": 1,
+   "carga": "completa",
+   "fuente": "Fundación PRONORTE, Entregable G7 (2025/26).",
+   "estilo": {
+    "tipo": "categorizado",
+    "campo": "cat_g7",
+    "categorias": [
+     {
+      "valor": "A1",
+      "etiqueta": "A1 · Apta · Margen alto (≥ 70 %)",
+      "color": "#1A5AA6",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "valor": "A2",
+      "etiqueta": "A2 · Apta · Margen limitado (< 70 %)",
+      "color": "#78A0D7",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "valor": "B1",
+      "etiqueta": "B1 · Mayoritariamente apta · Margen alto (≥ 70 %)",
+      "color": "#1E7D4A",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "valor": "B2",
+      "etiqueta": "B2 · Mayoritariamente apta · Margen limitado (< 70 %)",
+      "color": "#A3D977",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "valor": "C",
+      "etiqueta": "C · Parcialmente apta · Margen alto (≥ 30 %)",
+      "color": "#D98A2B",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "valor": "D",
+      "etiqueta": "D · Parcialmente apta · Margen limitado (< 30 %)",
+      "color": "#CFC0D6",
+      "ancho_borde": 0,
+      "opacidad_relleno": 1.0
+     }
+    ],
+    "ocultar_sin_clase": true
+   },
+   "campos": {
+    "clase_g7": {
+     "alias": "Clase",
+     "orden": 1
+    },
+    "depto_nom": {
+     "alias": "Departamento",
+     "orden": 2
+    },
+    "nivel_pol": {
+     "alias": "Prioridad",
+     "orden": 3
+    },
+    "pct_maiz_a": {
+     "alias": "Cumplimiento (maíz apto SAF)",
+     "orden": 4,
+     "unidad": "%",
+     "decimales": 1
+    },
+    "ha_maiz": {
+     "alias": "Superficie de maíz 2024/25",
+     "orden": 5,
+     "unidad": "ha",
+     "decimales": 1
+    },
+    "ha_maiz_ap": {
+     "alias": "Maíz apto SAF",
+     "orden": 6,
+     "unidad": "ha",
+     "decimales": 1
+    },
+    "ha_maiz_no": {
+     "alias": "Maíz no apto SAF",
+     "orden": 7,
+     "unidad": "ha",
+     "decimales": 1
+    },
+    "ha_parcela": {
+     "alias": "Superficie de la parcela",
+     "orden": 8,
+     "unidad": "ha",
+     "decimales": 1
+    },
+    "pct_dispon": {
+     "alias": "Margen (superficie disponible)",
+     "orden": 9,
+     "unidad": "%",
+     "decimales": 1
+    },
+    "categoria": {
+     "alias": "Categoría catastral",
+     "orden": 10
+    }
+   },
+   "popup": {
+    "titulo": "{cat_g7} · {cumplim}"
+   }
+  },
+  {
    "id": "desocupacion_total",
    "nombre_visible": "Desocupación total (%)",
-   "grupo": "Población (Poblaciones · CONICET)",
+   "grupo": "Unidades geoestadísticas/Divisiones censales",
    "tipo": "vector",
    "geometria": "poligono",
    "url": "datos/poblaciones_laborales.fgb",
@@ -346,7 +623,7 @@
   {
    "id": "hogares_jefe_secundario",
    "nombre_visible": "Jefatura con secundario completo (%)",
-   "grupo": "Población (Poblaciones · CONICET)",
+   "grupo": "Unidades geoestadísticas/Divisiones censales",
    "tipo": "vector",
    "geometria": "poligono",
    "url": "datos/poblaciones_hogares.fgb",
@@ -445,7 +722,7 @@
   {
    "id": "hogares_jefa_mujer",
    "nombre_visible": "Hogares con jefatura femenina (%)",
-   "grupo": "Población (Poblaciones · CONICET)",
+   "grupo": "Unidades geoestadísticas/Divisiones censales",
    "tipo": "vector",
    "geometria": "poligono",
    "url": "datos/poblaciones_hogares.fgb",
@@ -544,7 +821,7 @@
   {
    "id": "hogares_nbi",
    "nombre_visible": "Hogares con NBI (%)",
-   "grupo": "Población (Poblaciones · CONICET)",
+   "grupo": "Unidades geoestadísticas/Divisiones censales",
    "tipo": "vector",
    "geometria": "poligono",
    "url": "datos/poblaciones_hogares.fgb",
@@ -652,7 +929,7 @@
   {
    "id": "suelos_erosion",
    "nombre_visible": "Riesgo de erosión hídrica",
-   "grupo": "Suelos (INTA)",
+   "grupo": "Geografía física/Edafología",
    "tipo": "vector",
    "geometria": "poligono",
    "url": "datos/suelos_inta.fgb",
@@ -781,7 +1058,7 @@
   {
    "id": "suelos_drenaje",
    "nombre_visible": "Drenaje",
-   "grupo": "Suelos (INTA)",
+   "grupo": "Geografía física/Edafología",
    "tipo": "vector",
    "geometria": "poligono",
    "url": "datos/suelos_inta.fgb",
@@ -941,7 +1218,7 @@
   {
    "id": "suelos_profundidad",
    "nombre_visible": "Profundidad efectiva",
-   "grupo": "Suelos (INTA)",
+   "grupo": "Geografía física/Edafología",
    "tipo": "vector",
    "geometria": "poligono",
    "url": "datos/suelos_inta.fgb",
@@ -1101,7 +1378,7 @@
   {
    "id": "suelos_productividad",
    "nombre_visible": "Índice de productividad",
-   "grupo": "Suelos (INTA)",
+   "grupo": "Geografía física/Edafología",
    "tipo": "vector",
    "geometria": "poligono",
    "url": "datos/suelos_inta.fgb",
@@ -1285,7 +1562,7 @@
   {
    "id": "suelos_orden",
    "nombre_visible": "Orden de suelo",
-   "grupo": "Suelos (INTA)",
+   "grupo": "Geografía física/Edafología",
    "tipo": "vector",
    "geometria": "poligono",
    "url": "datos/suelos_inta.fgb",
@@ -1438,7 +1715,7 @@
   {
    "id": "lenguas_indigenas",
    "nombre_visible": "Lenguas indígenas por región",
-   "grupo": "Pueblos indígenas (INAI)",
+   "grupo": "Infraestructura social/Cultura",
    "tipo": "vector",
    "geometria": "poligono",
    "url": "datos/lenguas_indigenas.fgb",
@@ -1557,7 +1834,7 @@
   {
    "id": "salta_forestal_parcelas",
    "nombre_visible": "Salta Forestal · Parcelas de influencia",
-   "grupo": "Catastro",
+   "grupo": "Catastro/Parcelario",
    "tipo": "vector",
    "geometria": "poligono",
    "url": "datos/salta_forestal_parcelas.fgb",
@@ -1590,7 +1867,7 @@
   {
    "id": "parcelario_rural",
    "nombre_visible": "Parcelario rural",
-   "grupo": "Catastro",
+   "grupo": "Catastro/Parcelario",
    "tipo": "vector",
    "geometria": "poligono",
    "url": "datos/parcelario_rural.fgb",
@@ -1659,7 +1936,7 @@
   {
    "id": "municipios",
    "nombre_visible": "Municipios",
-   "grupo": "Límites y localidades",
+   "grupo": "Demarcación/Fronteras y límites",
    "tipo": "vector",
    "geometria": "poligono",
    "url": "datos/municipios.fgb",
@@ -1700,7 +1977,7 @@
   {
    "id": "departamentos",
    "nombre_visible": "Departamentos",
-   "grupo": "Límites y localidades",
+   "grupo": "Demarcación/Fronteras y límites",
    "tipo": "vector",
    "geometria": "poligono",
    "url": "datos/departamentos.fgb",
@@ -1738,7 +2015,7 @@
   {
    "id": "otbn_2009",
    "nombre_visible": "OTBN (SINIA, 2009)",
-   "grupo": "Ambiente y áreas protegidas",
+   "grupo": "Geografía física/Áreas de conservación y manejo sustentable",
    "tipo": "vector",
    "geometria": "poligono",
    "url": "datos/otbn_2009.fgb",
@@ -1797,7 +2074,7 @@
   {
    "id": "otbn_2025",
    "nombre_visible": "OTBN provincial (2025)",
-   "grupo": "Ambiente y áreas protegidas",
+   "grupo": "Geografía física/Áreas de conservación y manejo sustentable",
    "tipo": "vector",
    "geometria": "poligono",
    "url": "datos/otbn_2025.fgb",
@@ -1866,7 +2143,7 @@
   {
    "id": "areas_cites",
    "nombre_visible": "Áreas de especies CITES",
-   "grupo": "Ambiente y áreas protegidas",
+   "grupo": "Geografía física/Áreas de conservación y manejo sustentable",
    "tipo": "vector",
    "geometria": "poligono",
    "url": "datos/areas_cites.fgb",
@@ -1912,7 +2189,7 @@
   {
    "id": "areas_aicas",
    "nombre_visible": "Áreas importantes para la conservación de las aves (AICA)",
-   "grupo": "Ambiente y áreas protegidas",
+   "grupo": "Geografía física/Áreas de conservación y manejo sustentable",
    "tipo": "vector",
    "geometria": "poligono",
    "url": "datos/areas_aicas.fgb",
@@ -1955,7 +2232,7 @@
   {
    "id": "areas_mab",
    "nombre_visible": "Reservas de la Biósfera y sitios Ramsar",
-   "grupo": "Ambiente y áreas protegidas",
+   "grupo": "Geografía física/Áreas de conservación y manejo sustentable",
    "tipo": "vector",
    "geometria": "poligono",
    "url": "datos/areas_mab.fgb",
@@ -2025,7 +2302,7 @@
   {
    "id": "areas_protegidas",
    "nombre_visible": "Áreas naturales protegidas",
-   "grupo": "Ambiente y áreas protegidas",
+   "grupo": "Geografía física/Áreas de conservación y manejo sustentable",
    "tipo": "vector",
    "geometria": "poligono",
    "url": "datos/areas_protegidas.fgb",
@@ -2185,7 +2462,7 @@
   {
    "id": "vialidad_regiones",
    "nombre_visible": "Regiones de Vialidad de Salta",
-   "grupo": "Transporte",
+   "grupo": "Transporte/Vial",
    "tipo": "vector",
    "geometria": "poligono",
    "url": "datos/vialidad_regiones.fgb",
@@ -2248,7 +2525,7 @@
   {
    "id": "biomasa_wisdom",
    "nombre_visible": "Balance de biomasa WISDOM 2016",
-   "grupo": "Industria y energía/Biomasa",
+   "grupo": "Industria y servicios/Energía",
    "tipo": "vector",
    "geometria": "poligono",
    "url": "datos/biomasa_wisdom.fgb",
@@ -2367,7 +2644,7 @@
   {
    "id": "hc_concesiones",
    "nombre_visible": "Concesiones de explotación",
-   "grupo": "Industria y energía/Hidrocarburos",
+   "grupo": "Industria y servicios/Extracción",
    "tipo": "vector",
    "geometria": "poligono",
    "url": "datos/hc_concesiones.fgb",
@@ -2457,7 +2734,7 @@
   {
    "id": "fajas_litogeneticas",
    "nombre_visible": "Fajas litogenéticas",
-   "grupo": "Industria y energía/Minería",
+   "grupo": "Industria y servicios/Extracción",
    "tipo": "vector",
    "geometria": "poligono",
    "url": "datos/fajas_litogeneticas.fgb",
@@ -2569,7 +2846,7 @@
   {
    "id": "parcelario_minero",
    "nombre_visible": "Parcelario minero",
-   "grupo": "Industria y energía/Minería",
+   "grupo": "Catastro/Minero",
    "tipo": "vector",
    "geometria": "poligono",
    "url": "datos/parcelario_minero.fgb",
@@ -2947,7 +3224,7 @@
   {
    "id": "red_ferroviaria",
    "nombre_visible": "Red ferroviaria",
-   "grupo": "Transporte",
+   "grupo": "Transporte/Ferroviario",
    "tipo": "vector",
    "geometria": "linea",
    "url": "datos/red_ferroviaria.fgb",
@@ -2985,7 +3262,7 @@
   {
    "id": "red_vial_provincial",
    "nombre_visible": "Red vial provincial",
-   "grupo": "Transporte",
+   "grupo": "Transporte/Vial",
    "tipo": "vector",
    "geometria": "linea",
    "url": "datos/red_vial_provincial.fgb",
@@ -3122,7 +3399,7 @@
   {
    "id": "red_vial_nacional",
    "nombre_visible": "Red vial nacional",
-   "grupo": "Transporte",
+   "grupo": "Transporte/Vial",
    "tipo": "vector",
    "geometria": "linea",
    "url": "datos/red_vial_nacional.fgb",
@@ -3182,7 +3459,7 @@
   {
    "id": "electricidad_edesa",
    "nombre_visible": "Líneas de distribución (EDESA)",
-   "grupo": "Industria y energía/Red eléctrica",
+   "grupo": "Industria y servicios/Energía",
    "tipo": "vector",
    "geometria": "linea",
    "url": "datos/electricidad_edesa.fgb",
@@ -3231,7 +3508,7 @@
   {
    "id": "electricidad_cammesa",
    "nombre_visible": "Líneas de alta tensión (CAMMESA)",
-   "grupo": "Industria y energía/Red eléctrica",
+   "grupo": "Industria y servicios/Energía",
    "tipo": "vector",
    "geometria": "linea",
    "url": "datos/electricidad_cammesa.fgb",
@@ -3305,7 +3582,7 @@
   {
    "id": "hc_ductos_midstream",
    "nombre_visible": "Ductos (midstream y downstream)",
-   "grupo": "Industria y energía/Hidrocarburos",
+   "grupo": "Industria y servicios/Estructura asociada",
    "tipo": "vector",
    "geometria": "linea",
    "url": "datos/hc_ductos_midstream.fgb",
@@ -3374,7 +3651,7 @@
   {
    "id": "hc_ductos_upstream",
    "nombre_visible": "Ductos (upstream)",
-   "grupo": "Industria y energía/Hidrocarburos",
+   "grupo": "Industria y servicios/Estructura asociada",
    "tipo": "vector",
    "geometria": "linea",
    "url": "datos/hc_ductos_upstream.fgb",
@@ -3671,7 +3948,7 @@
   {
    "id": "inai_comunidades",
    "nombre_visible": "Comunidades indígenas (2021)",
-   "grupo": "Pueblos indígenas (INAI)",
+   "grupo": "Infraestructura social/Derechos humanos",
    "tipo": "vector",
    "geometria": "punto",
    "url": "datos/inai_comunidades.fgb",
@@ -4019,7 +4296,7 @@
   {
    "id": "localidades",
    "nombre_visible": "Localidades",
-   "grupo": "Límites y localidades",
+   "grupo": "Unidades geoestadísticas/Áreas urbanas censales",
    "tipo": "vector",
    "geometria": "punto",
    "url": "datos/localidades.fgb",
@@ -4135,7 +4412,7 @@
   {
    "id": "transporte_aereo",
    "nombre_visible": "Aeropuertos y aeródromos",
-   "grupo": "Transporte",
+   "grupo": "Transporte/Aéreo",
    "tipo": "vector",
    "geometria": "punto",
    "url": "datos/transporte_aereo.fgb",
@@ -4194,7 +4471,7 @@
   {
    "id": "estaciones_ferrocarril",
    "nombre_visible": "Estaciones de ferrocarril",
-   "grupo": "Transporte",
+   "grupo": "Transporte/Ferroviario",
    "tipo": "vector",
    "geometria": "punto",
    "url": "datos/estaciones_ferrocarril.fgb",
@@ -4236,7 +4513,7 @@
   {
    "id": "biomasa_plantas",
    "nombre_visible": "Refinerías y biodigestoras de biomasa",
-   "grupo": "Industria y energía/Biomasa",
+   "grupo": "Industria y servicios/Fabricación y procesamiento",
    "tipo": "vector",
    "geometria": "punto",
    "url": "datos/biomasa_plantas.fgb",
@@ -4345,7 +4622,7 @@
   {
    "id": "hc_venteos",
    "nombre_visible": "Venteos de gases",
-   "grupo": "Industria y energía/Hidrocarburos",
+   "grupo": "Industria y servicios/Extracción",
    "tipo": "vector",
    "geometria": "punto",
    "url": "datos/hc_venteos.fgb",
@@ -4417,7 +4694,7 @@
   {
    "id": "hc_pozos",
    "nombre_visible": "Pozos de petróleo y gas",
-   "grupo": "Industria y energía/Hidrocarburos",
+   "grupo": "Industria y servicios/Extracción",
    "tipo": "vector",
    "geometria": "punto",
    "url": "datos/hc_pozos.fgb",
@@ -4578,7 +4855,7 @@
   {
    "id": "hc_instalaciones",
    "nombre_visible": "Instalaciones",
-   "grupo": "Industria y energía/Hidrocarburos",
+   "grupo": "Industria y servicios/Extracción",
    "tipo": "vector",
    "geometria": "punto",
    "url": "datos/hc_instalaciones.fgb",
@@ -4671,7 +4948,7 @@
   {
    "id": "hc_plantas",
    "nombre_visible": "Plantas de hidrocarburos",
-   "grupo": "Industria y energía/Hidrocarburos",
+   "grupo": "Industria y servicios/Fabricación y procesamiento",
    "tipo": "vector",
    "geometria": "punto",
    "url": "datos/hc_plantas.fgb",
@@ -4767,7 +5044,7 @@
   {
    "id": "depositos_minerales",
    "nombre_visible": "Depósitos minerales industriales",
-   "grupo": "Industria y energía/Minería",
+   "grupo": "Industria y servicios/Extracción",
    "tipo": "vector",
    "geometria": "punto",
    "url": "datos/depositos_minerales.fgb",
@@ -5356,7 +5633,7 @@
   {
    "id": "actores_otros",
    "nombre_visible": "Otros actores",
-   "grupo": "PRONORTE/Potenciales actores SAF",
+   "grupo": "PRONORTE/SAF/Potenciales actores SAF",
    "tipo": "vector",
    "geometria": "punto",
    "url": "datos/actores_otros.fgb",
@@ -5475,7 +5752,7 @@
   {
    "id": "actores_forestoindustrial",
    "nombre_visible": "Sector forestal y forestoindustrial",
-   "grupo": "PRONORTE/Potenciales actores SAF",
+   "grupo": "PRONORTE/SAF/Potenciales actores SAF",
    "tipo": "vector",
    "geometria": "punto",
    "url": "datos/actores_forestoindustrial.fgb",
