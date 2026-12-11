@@ -2,7 +2,8 @@
 
 Visor web de capas geográficas de Fundación PRONORTE. La página y las capas vectoriales se publican en **GitHub Pages**. Los rásteres (COG), cuando se sumen, irán a **Cloudflare R2**.
 
-> **Estado: versión 1.1 (11/12/2026), con capas vectoriales y rásteres SAF.**
+> **Estado: versión 1.2 (11/12/2026), con capas vectoriales, rásteres SAF y rásteres del INTA.**
+> - v1.2: 6 rásteres del INTA en `datos/` (17,8 MB): cultivos de verano 2024/25 e invierno 2024 (Mapa Nacional de Cultivos) en Industria y servicios → Actividad agropecuaria, y textura del suelo a 0–15, 15–30, 30–60 y 60–100 cm en Geografía física → Edafología.
 > - 11 rásteres COG en `datos/` (102 MB; el mayor, 17,4 MB): 6 mapas de calor (maíz, caña, barbecho, RABD, RABE, RALEG) y 5 de aptitud (área potencial neta, maíz, caña, barbecho y residuos forestales), en PRONORTE → SAF. Todos van en GitHub: ninguno llega a 25 MB, así que por ahora no hace falta R2.
 > - 46 capas de `PRONORTE_v1.1.gpkg` en 53 entradas del panel: Tipos de suelo tiene 5 vistas, una por `.qml`; Hogares, 3; Laborales, 2.
 > - Las capas están en la carpeta `datos/` (66 MB en total; la más pesada, OTBN 2025, pesa 10,8 MB).
@@ -335,6 +336,14 @@ Esa URL es la que corresponde al campo «Enlace» reservado en las fichas de met
 ---
 
 ## 10. Decisiones tomadas y pendientes
+
+**Versión 1.2 (11/12/2026):**
+
+- Rásteres del INTA convertidos a COG (vecino más cercano). Mapa Nacional de Cultivos: 30 m, EPSG:4326; superficies por clase verificadas (diferencias de 0,2 % a 0,4 %). Textura del suelo: clases guardadas como decimales en el original; se pasaron a enteros sin pérdida (0 = sin dato). 0–15 y 15–30 cm a 0,002° (~200 m); 30–60 y 60–100 cm a 0,0083° (~900 m).
+- Estilos: `MNC_ver25.qml`, `MNC_inv24.qml` (pseudocolor usado como tabla de clases: los valores que no figuran en el `.qml` no se dibujan) y `textura_suelos.qml` (las cuatro profundidades).
+- Cultivos de verano: valores 20 (610 píxeles) y 30 (6.039 píxeles, ~5 km²) no figuran en el `.qml` y no se dibujan.
+- Nueva subcarpeta IDERA: Industria y servicios → Actividad agropecuaria (subclase 0103).
+- Título: «Geovisualizador PRONORTE v1.2».
 
 **Versión 1.1 (11/12/2026):**
 

@@ -1,7 +1,7 @@
 {
  "_LEEME": "Catálogo de capas del geovisualizador PRONORTE. Este es el ÚNICO archivo que hay que tocar para agregar, quitar o cambiar capas, colores y alias. Las claves que empiezan con guion bajo (_) son comentarios: el visor las ignora. Ver README.md, sección 6.",
  "proyecto": {
-  "titulo": "Geovisualizador PRONORTE v1.1",
+  "titulo": "Geovisualizador PRONORTE v1.2",
   "subtitulo": "",
   "_vista_inicial": "Extensión que se muestra al abrir el visor y al tocar el botón de casa. [[latitud sur, longitud oeste], [latitud norte, longitud este]]. Ahora: provincia de Salta.",
   "vista_inicial": [
@@ -95,6 +95,10 @@
    "abierto": false
   },
   {
+   "ruta": "Industria y servicios/Actividad agropecuaria",
+   "abierto": false
+  },
+  {
    "ruta": "Industria y servicios/Energía",
    "abierto": false
   },
@@ -178,6 +182,471 @@
  "_grupos_fuente": "PRONORTE primero; después, clases y subclases del Catálogo de Objetos Geográficos de IDERA v2.2 (septiembre de 2025).",
  "_capas": "Orden de dibujo: la ÚLTIMA capa de la lista queda ARRIBA en el mapa. Este archivo lo genera herramientas/construir_visor.py a partir del geopaquete y los QML; si lo editás a mano, guardá una copia antes de volver a generarlo.",
  "capas": [
+  {
+   "id": "inta_textura_suelo_60_100",
+   "nombre_visible": "Textura del suelo de 60 a 100 cm",
+   "grupo": "Geografía física/Edafología",
+   "tipo": "raster",
+   "url": "datos/inta_textura_suelo_60_100.tif",
+   "visible_inicial": false,
+   "opacidad_inicial": 0.85,
+   "fuente": "INTA.",
+   "estilo": {
+    "tipo": "categorizado",
+    "clases": [
+     {
+      "valor": 1,
+      "color": "#E31A1C",
+      "etiqueta": "Arcilloso"
+     },
+     {
+      "valor": 2,
+      "color": "#FF821C",
+      "etiqueta": "Franco arcilloso"
+     },
+     {
+      "valor": 3,
+      "color": "#FFFB00",
+      "etiqueta": "Franco"
+     },
+     {
+      "valor": 4,
+      "color": "#E5C346",
+      "etiqueta": "Franco / franco limoso"
+     },
+     {
+      "valor": 5,
+      "color": "#4FDA3A",
+      "etiqueta": "Areno franco"
+     },
+     {
+      "valor": 6,
+      "color": "#ACFF9D",
+      "etiqueta": "Arenoso"
+     },
+     {
+      "valor": 7,
+      "color": "#1E5200",
+      "etiqueta": "Arcillo arenoso"
+     },
+     {
+      "valor": 8,
+      "color": "#00A0EA",
+      "etiqueta": "Franco arenoso"
+     },
+     {
+      "valor": 9,
+      "color": "#0000CA",
+      "etiqueta": "Limoso"
+     },
+     {
+      "valor": 10,
+      "color": "#B421E1",
+      "etiqueta": "Arcillo limoso"
+     },
+     {
+      "valor": 11,
+      "color": "#DC00CD",
+      "etiqueta": "Franco arcillo limoso"
+     },
+     {
+      "valor": 12,
+      "color": "#CE0078",
+      "etiqueta": "Franco limoso"
+     },
+     {
+      "valor": 100,
+      "color": "#A6A6A6",
+      "etiqueta": "Misceláneo"
+     }
+    ]
+   }
+  },
+  {
+   "id": "inta_textura_suelo_30_60",
+   "nombre_visible": "Textura del suelo de 30 a 60 cm",
+   "grupo": "Geografía física/Edafología",
+   "tipo": "raster",
+   "url": "datos/inta_textura_suelo_30_60.tif",
+   "visible_inicial": false,
+   "opacidad_inicial": 0.85,
+   "fuente": "INTA.",
+   "estilo": {
+    "tipo": "categorizado",
+    "clases": [
+     {
+      "valor": 1,
+      "color": "#E31A1C",
+      "etiqueta": "Arcilloso"
+     },
+     {
+      "valor": 2,
+      "color": "#FF821C",
+      "etiqueta": "Franco arcilloso"
+     },
+     {
+      "valor": 3,
+      "color": "#FFFB00",
+      "etiqueta": "Franco"
+     },
+     {
+      "valor": 4,
+      "color": "#E5C346",
+      "etiqueta": "Franco / franco limoso"
+     },
+     {
+      "valor": 5,
+      "color": "#4FDA3A",
+      "etiqueta": "Areno franco"
+     },
+     {
+      "valor": 6,
+      "color": "#ACFF9D",
+      "etiqueta": "Arenoso"
+     },
+     {
+      "valor": 7,
+      "color": "#1E5200",
+      "etiqueta": "Arcillo arenoso"
+     },
+     {
+      "valor": 8,
+      "color": "#00A0EA",
+      "etiqueta": "Franco arenoso"
+     },
+     {
+      "valor": 9,
+      "color": "#0000CA",
+      "etiqueta": "Limoso"
+     },
+     {
+      "valor": 10,
+      "color": "#B421E1",
+      "etiqueta": "Arcillo limoso"
+     },
+     {
+      "valor": 11,
+      "color": "#DC00CD",
+      "etiqueta": "Franco arcillo limoso"
+     },
+     {
+      "valor": 12,
+      "color": "#CE0078",
+      "etiqueta": "Franco limoso"
+     },
+     {
+      "valor": 100,
+      "color": "#A6A6A6",
+      "etiqueta": "Misceláneo"
+     }
+    ]
+   }
+  },
+  {
+   "id": "inta_textura_suelo_15_30",
+   "nombre_visible": "Textura del suelo de 15 a 30 cm",
+   "grupo": "Geografía física/Edafología",
+   "tipo": "raster",
+   "url": "datos/inta_textura_suelo_15_30.tif",
+   "visible_inicial": false,
+   "opacidad_inicial": 0.85,
+   "fuente": "INTA.",
+   "estilo": {
+    "tipo": "categorizado",
+    "clases": [
+     {
+      "valor": 1,
+      "color": "#E31A1C",
+      "etiqueta": "Arcilloso"
+     },
+     {
+      "valor": 2,
+      "color": "#FF821C",
+      "etiqueta": "Franco arcilloso"
+     },
+     {
+      "valor": 3,
+      "color": "#FFFB00",
+      "etiqueta": "Franco"
+     },
+     {
+      "valor": 4,
+      "color": "#E5C346",
+      "etiqueta": "Franco / franco limoso"
+     },
+     {
+      "valor": 5,
+      "color": "#4FDA3A",
+      "etiqueta": "Areno franco"
+     },
+     {
+      "valor": 6,
+      "color": "#ACFF9D",
+      "etiqueta": "Arenoso"
+     },
+     {
+      "valor": 7,
+      "color": "#1E5200",
+      "etiqueta": "Arcillo arenoso"
+     },
+     {
+      "valor": 8,
+      "color": "#00A0EA",
+      "etiqueta": "Franco arenoso"
+     },
+     {
+      "valor": 9,
+      "color": "#0000CA",
+      "etiqueta": "Limoso"
+     },
+     {
+      "valor": 10,
+      "color": "#B421E1",
+      "etiqueta": "Arcillo limoso"
+     },
+     {
+      "valor": 11,
+      "color": "#DC00CD",
+      "etiqueta": "Franco arcillo limoso"
+     },
+     {
+      "valor": 12,
+      "color": "#CE0078",
+      "etiqueta": "Franco limoso"
+     },
+     {
+      "valor": 100,
+      "color": "#A6A6A6",
+      "etiqueta": "Misceláneo"
+     }
+    ]
+   }
+  },
+  {
+   "id": "inta_textura_suelo_0_15",
+   "nombre_visible": "Textura del suelo de 0 a 15 cm",
+   "grupo": "Geografía física/Edafología",
+   "tipo": "raster",
+   "url": "datos/inta_textura_suelo_0_15.tif",
+   "visible_inicial": false,
+   "opacidad_inicial": 0.85,
+   "fuente": "INTA.",
+   "estilo": {
+    "tipo": "categorizado",
+    "clases": [
+     {
+      "valor": 1,
+      "color": "#E31A1C",
+      "etiqueta": "Arcilloso"
+     },
+     {
+      "valor": 2,
+      "color": "#FF821C",
+      "etiqueta": "Franco arcilloso"
+     },
+     {
+      "valor": 3,
+      "color": "#FFFB00",
+      "etiqueta": "Franco"
+     },
+     {
+      "valor": 4,
+      "color": "#E5C346",
+      "etiqueta": "Franco / franco limoso"
+     },
+     {
+      "valor": 5,
+      "color": "#4FDA3A",
+      "etiqueta": "Areno franco"
+     },
+     {
+      "valor": 6,
+      "color": "#ACFF9D",
+      "etiqueta": "Arenoso"
+     },
+     {
+      "valor": 7,
+      "color": "#1E5200",
+      "etiqueta": "Arcillo arenoso"
+     },
+     {
+      "valor": 8,
+      "color": "#00A0EA",
+      "etiqueta": "Franco arenoso"
+     },
+     {
+      "valor": 9,
+      "color": "#0000CA",
+      "etiqueta": "Limoso"
+     },
+     {
+      "valor": 10,
+      "color": "#B421E1",
+      "etiqueta": "Arcillo limoso"
+     },
+     {
+      "valor": 11,
+      "color": "#DC00CD",
+      "etiqueta": "Franco arcillo limoso"
+     },
+     {
+      "valor": 12,
+      "color": "#CE0078",
+      "etiqueta": "Franco limoso"
+     },
+     {
+      "valor": 100,
+      "color": "#A6A6A6",
+      "etiqueta": "Misceláneo"
+     }
+    ]
+   }
+  },
+  {
+   "id": "inta_cultivos_invierno_2024",
+   "nombre_visible": "Cultivos de invierno 2024 (Mapa Nacional de Cultivos)",
+   "grupo": "Industria y servicios/Actividad agropecuaria",
+   "tipo": "raster",
+   "url": "datos/inta_cultivos_invierno_2024.tif",
+   "visible_inicial": false,
+   "opacidad_inicial": 0.85,
+   "fuente": "INTA, Mapa Nacional de Cultivos, campaña 2024/25 (invierno 2024).",
+   "estilo": {
+    "tipo": "categorizado",
+    "clases": [
+     {
+      "valor": 6,
+      "color": "#EC7D74",
+      "etiqueta": "Garbanzo"
+     },
+     {
+      "valor": 16,
+      "color": "#42F4CE",
+      "etiqueta": "Cereales de invierno"
+     },
+     {
+      "valor": 17,
+      "color": "#FF8000",
+      "etiqueta": "Otros cultivos"
+     },
+     {
+      "valor": 18,
+      "color": "#646B63",
+      "etiqueta": "Barbecho"
+     },
+     {
+      "valor": 19,
+      "color": "#FCC1B3",
+      "etiqueta": "Caña de azúcar"
+     },
+     {
+      "valor": 20,
+      "color": "#E6F0C2",
+      "etiqueta": "No agrícola"
+     },
+     {
+      "valor": 24,
+      "color": "#D54B01",
+      "etiqueta": "Arveja"
+     },
+     {
+      "valor": 25,
+      "color": "#000000",
+      "etiqueta": "Máscara"
+     },
+     {
+      "valor": 26,
+      "color": "#FF5050",
+      "etiqueta": "Papa"
+     }
+    ]
+   }
+  },
+  {
+   "id": "inta_cultivos_verano_2425",
+   "nombre_visible": "Cultivos de verano 2024/25 (Mapa Nacional de Cultivos)",
+   "grupo": "Industria y servicios/Actividad agropecuaria",
+   "tipo": "raster",
+   "url": "datos/inta_cultivos_verano_2425.tif",
+   "visible_inicial": false,
+   "opacidad_inicial": 0.85,
+   "fuente": "INTA, Mapa Nacional de Cultivos, campaña 2024/25 (verano).",
+   "estilo": {
+    "tipo": "categorizado",
+    "clases": [
+     {
+      "valor": 10,
+      "color": "#0042FF",
+      "etiqueta": "Maíz"
+     },
+     {
+      "valor": 11,
+      "color": "#339820",
+      "etiqueta": "Soja"
+     },
+     {
+      "valor": 12,
+      "color": "#A41DE2",
+      "etiqueta": "Girasol"
+     },
+     {
+      "valor": 13,
+      "color": "#F022DB",
+      "etiqueta": "Poroto"
+     },
+     {
+      "valor": 14,
+      "color": "#FCC1B3",
+      "etiqueta": "Caña de azúcar"
+     },
+     {
+      "valor": 15,
+      "color": "#B7B9BD",
+      "etiqueta": "Algodón"
+     },
+     {
+      "valor": 16,
+      "color": "#FBFF05",
+      "etiqueta": "Maní"
+     },
+     {
+      "valor": 18,
+      "color": "#1E0F6B",
+      "etiqueta": "Sorgo"
+     },
+     {
+      "valor": 19,
+      "color": "#A32102",
+      "etiqueta": "Girasol-CV"
+     },
+     {
+      "valor": 21,
+      "color": "#646B63",
+      "etiqueta": "Barbecho"
+     },
+     {
+      "valor": 22,
+      "color": "#E6F0C2",
+      "etiqueta": "No agrícola"
+     },
+     {
+      "valor": 27,
+      "color": "#B6D1FF",
+      "etiqueta": "Verdeo de Maíz"
+     },
+     {
+      "valor": 28,
+      "color": "#6699FF",
+      "etiqueta": "Verdeo de Sorgo"
+     },
+     {
+      "valor": 31,
+      "color": "#000000",
+      "etiqueta": "Máscara"
+     }
+    ]
+   }
+  },
   {
    "id": "aptitud_residuos_forestales",
    "nombre_visible": "Residuos forestales con gestión sostenible: aptitud SAF",
