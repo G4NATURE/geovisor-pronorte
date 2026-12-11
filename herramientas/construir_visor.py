@@ -687,7 +687,7 @@ ruta_cfg = os.path.join(VISOR, 'config-capas.json')
 cfg = json.load(open(ruta_cfg, encoding='utf-8'))
 nuevo = {
     '_LEEME': cfg.get('_LEEME'),
-    'proyecto': {**cfg['proyecto'], 'titulo': 'Geovisualizador PRONORTE v1.2'},
+    'proyecto': {**cfg['proyecto'], 'titulo': 'Geovisualizador PRONORTE v1.3'},
     'mapas_base': cfg['mapas_base'],
     '_grupos': 'Carpetas del panel, en este orden. Una «/» arma subcarpetas. abierto: false = carpeta plegada al abrir el visor.',
     'grupos': [{'ruta': g, 'abierto': False} for g in GRUPOS],
