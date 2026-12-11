@@ -55,7 +55,7 @@ El visor tiene **46 capas vectoriales** (puntos, líneas y polígonos) y **17 ca
 | Buscar | Escribí en el **buscador** de arriba el nombre de una localidad o de un elemento de las capas prendidas (por ejemplo, un departamento). |
 | Medir | El botón de la **regla** mide distancias (en kilómetros) y superficies (en hectáreas). |
 | Volver al inicio | El botón de la **casa** vuelve a mostrar toda la provincia. |
-| Cambiar el fondo | En **Mapa base**, al final del panel: Argenmap, Argenmap gris, Argenmap topográfico o imágenes satelitales. |
+| Cambiar el fondo | En **Mapa base**, al final del panel: Argenmap, Argenmap gris o Argenmap topográfico, del Instituto Geográfico Nacional. |
 | Usarlo en el celular | El panel se abre y se cierra con el botón ☰ de arriba a la izquierda. La leyenda arranca plegada para dejar más lugar al mapa. |
 
 Algunas capas muy detalladas, como el parcelario rural, se muestran recién al acercar el mapa: el panel avisa desde qué nivel de zoom.

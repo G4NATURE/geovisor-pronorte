@@ -346,6 +346,7 @@ Esa URL es la que corresponde al campo «Enlace» reservado en las fichas de met
 - Cada capa tiene su propio nivel en el mapa (`pane` `capa-N`, z-index 301 en adelante según el orden) y cada capa vectorial su propio lienzo. Los lienzos no reciben clics (`styles.css`): `app.js` busca el elemento tocado en todas las capas encendidas, de arriba hacia abajo, así una capa de encima no tapa la ficha de las de abajo.
 - La leyenda, la ficha y el buscador siguen el mismo orden.
 - Archivos cambiados: `app.js`, `styles.css`, `index.html`, `config-capas.json` (solo el título) y `herramientas/construir_visor.py` (solo el título).
+- Mapa base de imágenes satelitales de Esri quitado (licencia comercial; requiere clave API o cuenta de ArcGIS). Quedan Argenmap, Argenmap gris y Argenmap topográfico (IGN). Cambian `config-capas.json`, `README.md` y este manual.
 
 **Versión 1.2 (11/12/2026):**
 
@@ -395,7 +396,7 @@ Esa URL es la que corresponde al campo «Enlace» reservado en las fichas de met
 - Barra superior blanca. Título: «Geovisualizador PRONORTE v1.0», sin subtítulo.
 - Todas las capas arrancan apagadas.
 - Mapas base del IGN: Argenmap, Argenmap gris y Argenmap topográfico, con las URL oficiales del servicio TMS. La URL del pedido original estaba incompleta; ver `mapas_base` en `config-capas.json`.
-- La cuarta opción es Esri World Imagery.
+- Hasta la v1.3 inclusive hubo una cuarta opción, Esri World Imagery. Se quitó el 11/12/2026 (decisión del usuario): es un producto con licencia comercial de Esri y, fuera del software de Esri, exige una clave API o una cuenta de ArcGIS. Quedan solo los mapas base del IGN.
 - El buscador consulta las capas encendidas y las localidades de la **API Georef** (datos.gob.ar).
 - Por seguridad no se usa el plugin `leaflet-control-geocoder`: en noviembre de 2026 apareció una versión «42.0.0» de origen dudoso.
 
