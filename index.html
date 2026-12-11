@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Geovisualizador PRONORTE v1.2</title>
+  <title>Geovisualizador PRONORTE v1.3</title>
   <!-- Pide a Google y otros buscadores que no indexen el visor (acceso «solo con el enlace»). Borrar esta línea para que aparezca en buscadores. -->
   <meta name="robots" content="noindex, nofollow">
   <meta name="description" content="Geovisualizador de Fundación PRONORTE: capas geográficas para procesos productivos sostenibles en el Norte Grande argentino.">
@@ -48,7 +48,7 @@
     </a>
 
     <h1 class="pn-title">
-      <span id="titulo-proyecto">Geovisualizador PRONORTE v1.2</span>
+      <span id="titulo-proyecto">Geovisualizador PRONORTE v1.3</span>
       <span id="subtitulo-proyecto" class="pn-subtitle"></span>
     </h1>
 
@@ -68,6 +68,12 @@
     <aside id="panel-capas" class="pn-sidebar" aria-label="Panel de capas">
       <section class="pn-section">
         <h2 class="pn-h2">Capas</h2>
+        <!-- CAPAS ENCENDIDAS: app.js las lista acá con flechas para elegir cuál va arriba en el mapa -->
+        <div id="orden-capas" class="pn-order" hidden>
+          <h3 class="pn-order__title">Capas encendidas <span class="pn-order__count"></span></h3>
+          <p class="pn-order__hint">La primera de la lista se dibuja arriba de las demás. Usá las flechas para cambiar el orden.</p>
+          <ol id="orden-lista" class="pn-order__list"></ol>
+        </div>
         <!-- app.js arma aquí las carpetas y capas a partir de config-capas.json -->
         <div id="arbol-capas" class="pn-tree"></div>
       </section>

@@ -2,7 +2,8 @@
 
 Visor web de capas geográficas de Fundación PRONORTE. La página y las capas vectoriales se publican en **GitHub Pages**. Los rásteres (COG), cuando se sumen, irán a **Cloudflare R2**.
 
-> **Estado: versión 1.2 (11/12/2026), con capas vectoriales, rásteres SAF y rásteres del INTA.**
+> **Estado: versión 1.3 (11/12/2026), con capas vectoriales, rásteres SAF, rásteres del INTA y orden de capas elegido por el usuario.**
+> - v1.3: bloque «Capas encendidas» arriba del panel, con flechas para subir o bajar cada capa encendida (también rásteres sobre vectores) y una cruz para apagarla.
 > - v1.2: 6 rásteres del INTA en `datos/` (17,8 MB): cultivos de verano 2024/25 e invierno 2024 (Mapa Nacional de Cultivos) en Industria y servicios → Actividad agropecuaria, y textura del suelo a 0–15, 15–30, 30–60 y 60–100 cm en Geografía física → Edafología.
 > - 11 rásteres COG en `datos/` (102 MB; el mayor, 17,4 MB): 6 mapas de calor (maíz, caña, barbecho, RABD, RABE, RALEG) y 5 de aptitud (área potencial neta, maíz, caña, barbecho y residuos forestales), en PRONORTE → SAF. Todos van en GitHub: ninguno llega a 25 MB, así que por ahora no hace falta R2.
 > - 46 capas de `PRONORTE_v1.1.gpkg` en 53 entradas del panel: Tipos de suelo tiene 5 vistas, una por `.qml`; Hogares, 3; Laborales, 2.
@@ -235,7 +236,7 @@ Los rásteres de los entregables (unos 3,5 GB) van a R2. Si algún día también
 }
 ```
 
-**Orden:** la **primera** capa de la lista se dibuja **abajo** y la **última, arriba** (como en QGIS, pero leyendo de arriba hacia abajo). Los **rásteres van siempre debajo de los vectores**, aunque en la lista estén después: así nunca tapan los clics sobre parcelas o puntos. Entre vectores, conviene poner polígonos, después líneas y al final puntos.
+**Orden inicial:** cuando alguien enciende una capa, entra en el mapa según esta lista: la **primera** se dibuja **abajo** y la **última, arriba**, con los **rásteres debajo de los vectores**. Entre vectores, conviene poner polígonos, después líneas y al final puntos. Después, cada persona puede cambiar el orden con las flechas del bloque «Capas encendidas» del panel (v1.3); ese cambio dura mientras la página está abierta y no modifica este archivo. La ficha informa siempre el elemento vectorial tocado y los rásteres del punto, aunque haya otra capa encima.
 
 **Carpetas:** se declaran en `"grupos"` con barras para las subcarpetas (`"Infraestructura/Energía/Hidrocarburos"`), igual que el árbol de capas de QGIS. `"abierto": false` las muestra plegadas.
 
@@ -336,6 +337,13 @@ Esa URL es la que corresponde al campo «Enlace» reservado en las fichas de met
 ---
 
 ## 10. Decisiones tomadas y pendientes
+
+**Versión 1.3 (11/12/2026):**
+
+- Orden de dibujo elegido por el usuario. Arriba del panel, «Capas encendidas» lista solo las capas prendidas: la primera es la que queda arriba en el mapa. Flechas ↑ ↓ para mover cada capa y ✕ para apagarla. En pantallas táctiles los botones miden 42 px.
+- Cada capa tiene su propio nivel en el mapa (`pane` `capa-N`, z-index 301 en adelante según el orden) y cada capa vectorial su propio lienzo. Los lienzos no reciben clics (`styles.css`): `app.js` busca el elemento tocado en todas las capas encendidas, de arriba hacia abajo, así una capa de encima no tapa la ficha de las de abajo.
+- La leyenda, la ficha y el buscador siguen el mismo orden.
+- Archivos cambiados: `app.js`, `styles.css`, `index.html`, `config-capas.json` (solo el título) y `herramientas/construir_visor.py` (solo el título).
 
 **Versión 1.2 (11/12/2026):**
 

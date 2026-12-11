@@ -1,7 +1,7 @@
 {
  "_LEEME": "Catálogo de capas del geovisualizador PRONORTE. Este es el ÚNICO archivo que hay que tocar para agregar, quitar o cambiar capas, colores y alias. Las claves que empiezan con guion bajo (_) son comentarios: el visor las ignora. Ver README.md, sección 6.",
  "proyecto": {
-  "titulo": "Geovisualizador PRONORTE v1.2",
+  "titulo": "Geovisualizador PRONORTE v1.3",
   "subtitulo": "",
   "_vista_inicial": "Extensión que se muestra al abrir el visor y al tocar el botón de casa. [[latitud sur, longitud oeste], [latitud norte, longitud este]]. Ahora: provincia de Salta.",
   "vista_inicial": [

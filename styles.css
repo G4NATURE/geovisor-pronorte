@@ -160,6 +160,47 @@ body.panel-cerrado .pn-sidebar { margin-left: calc(-1 * var(--ancho-panel)); }
 .pn-switch input:checked + span::after { transform: translateX(16px); }
 .pn-switch input:focus-visible + span { outline: 2px solid var(--pn-magenta); outline-offset: 2px; }
 
+/* Capas encendidas: orden de dibujo elegido por el usuario */
+.pn-order {
+  margin: 0 0 14px; padding: 10px 10px 6px;
+  background: var(--pn-hielo); border-radius: var(--pn-radio-panel);
+}
+.pn-order__title { margin: 0 0 2px; font-family: var(--pn-font-titulos); font-weight: 700; font-size: 14px; color: var(--pn-azul-noche); }
+.pn-order__count { font-weight: 400; color: var(--pn-gris); }
+.pn-order__hint { margin: 0 0 6px; font-size: 12px; line-height: 1.35; color: var(--pn-gris); }
+.pn-order__list { list-style: none; margin: 0; padding: 0; }
+.pn-order__item {
+  display: flex; align-items: center; gap: 4px;
+  padding: 4px 0; border-top: 1px solid rgba(40, 43, 89, .12);
+}
+.pn-order__item:first-child { border-top: 0; }
+.pn-order__name {
+  flex: 1; min-width: 0; font-size: 13.5px; line-height: 1.3; color: var(--pn-tinta);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.pn-order__btn {
+  flex-shrink: 0; width: 34px; height: 34px; padding: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid #C9CDD6; border-radius: 8px; background: var(--pn-blanco); color: var(--pn-azul-noche); cursor: pointer;
+}
+.pn-order__btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.pn-order__btn:hover:not([disabled]) { border-color: var(--pn-turquesa); color: var(--pn-turquesa); }
+.pn-order__btn:focus-visible { outline: 2px solid var(--pn-magenta); outline-offset: 1px; }
+.pn-order__btn[disabled] { opacity: .35; cursor: default; }
+.pn-order__btn--off { margin-left: 2px; color: var(--pn-gris); }
+.pn-order__btn--off:hover { border-color: var(--pn-magenta) !important; color: var(--pn-magenta) !important; }
+/* Pantallas táctiles (celular, tablet): botones más grandes para el dedo */
+@media (pointer: coarse) {
+  .pn-order__btn { width: 42px; height: 42px; }
+  .pn-order__item { gap: 6px; }
+}
+
+/* Los lienzos de las capas vectoriales no reciben clics: app.js busca el
+   elemento tocado en todas las capas (así una capa de arriba no tapa la ficha
+   de las de abajo) */
+.pn-pane-vector canvas { pointer-events: none !important; }
+.leaflet-container.pn-sobre-elemento { cursor: pointer; }
+
 /* Opacidad */
 .pn-layer__opacity { display: flex; align-items: center; gap: 10px; margin: 8px 0 0 48px; font-size: 12px; color: var(--pn-gris); }
 .pn-layer__opacity input[type="range"] { flex: 1 1 auto; width: 100%; min-width: 0; accent-color: var(--pn-turquesa); }

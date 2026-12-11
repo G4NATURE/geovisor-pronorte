@@ -12,6 +12,7 @@
      4. Mapas base
      5. Controles del mapa (zoom, casa, medición, escala, leyenda)
      6. Panel de capas (carpetas, interruptores, opacidad)
+        6 bis. Orden de dibujo elegido por el usuario («Capas encendidas»)
      7. Capas ráster (COG con georaster-layer-for-leaflet)
      8. Capas vectoriales (FlatGeobuf)
      9. Simbología (único, categorizado, graduado, rampa)
@@ -36,7 +37,9 @@
     config: null,
     mapa: null,
     capas: new Map(),        // id -> objeto con la configuración y el estado de cada capa
-    ordenCapas: [],          // ids en orden de dibujo
+    ordenCapas: [],          // ids en el orden de config-capas.json
+    ordenActivo: [],         // ids de las capas encendidas, de ABAJO hacia ARRIBA en el mapa
+    hover: null,             // elemento bajo el puntero
     midiendo: false,         // true mientras se usa la regla de medición
     seleccion: null,         // elemento resaltado
     leyenda: null
@@ -146,6 +149,7 @@
     registrarCapas(estado.config.capas || []);
     construirArbol(estado.config.grupos || []);
     actualizarLeyenda();
+    iniciarListaOrden();
     iniciarBuscador();
     iniciarPanelLateral();
 
@@ -168,12 +172,25 @@
     mapa.fitBounds(p.vista_inicial || [[-28, -69], [-21.8, -53.6]]);
     estado.mapa = mapa;
 
-    // Clic en el mapa (fuera de un vector): consulta los rásteres encendidos
+    // Clic en el mapa. Cada capa vectorial tiene su propio lienzo y los lienzos
+    // no reciben clics (styles.css): acá se busca el elemento tocado en todas las
+    // capas encendidas, de la de arriba a la de abajo, y se suman los rásteres.
     mapa.on('click', e => {
       if (estado.midiendo) return;
-      abrirFicha(e.latlng, null);
+      const toque = elementoEn(e.layerPoint);
+      if (toque) tocarElemento(toque.capa, toque.layer, e.latlng);
+      else abrirFicha(e.latlng, null);
     });
     mapa.on('popupclose', () => quitarResaltado());
+
+    // Resalta el elemento bajo el puntero (solo con mouse) y cambia el cursor
+    let pendiente = null;
+    mapa.on('mousemove', e => {
+      if (pendiente) { pendiente = e; return; }
+      pendiente = e;
+      requestAnimationFrame(() => { const ev = pendiente; pendiente = null; marcarHover(estado.midiendo ? null : elementoEn(ev.layerPoint)); });
+    });
+    mapa.on('mouseout', () => marcarHover(null));
   }
 
   /* ---------------------------------------------------------------------- */
@@ -276,24 +293,20 @@
   /* ---------------------------------------------------------------------- */
   /* 6. PANEL DE CAPAS                                                       */
   /* ---------------------------------------------------------------------- */
-  const PANE_VECTORES = 'vectores';
-
   function registrarCapas(lista) {
-    estado.mapa.createPane(PANE_VECTORES).style.zIndex = '450';
-    // Un solo lienzo para todas las capas vectoriales: así todas reciben clics
-    estado.lienzoVectores = L.canvas({ pane: PANE_VECTORES, tolerance: 4 });
     lista.forEach((cfg, i) => {
       if (!cfg.id || !cfg.url) { console.warn('Capa sin id o url, se omite:', cfg); return; }
-      // Rásteres: cada uno en su propio «pane», en el orden del JSON y siempre
-      // DEBAJO de los vectores. Vectores: todos en un único lienzo compartido
-      // (si cada capa tuviera su lienzo, el de arriba taparía los clics de los demás).
-      let pane = PANE_VECTORES;
-      if (cfg.tipo === 'raster') {
-        pane = `raster-${i}`;
-        estado.mapa.createPane(pane).style.zIndex = String(300 + i);
-      }
+      // Cada capa tiene su propio «pane» (nivel del mapa). Su altura la decide el
+      // orden de «Capas encendidas» (sección 6 bis), que el usuario puede cambiar.
+      const pane = `capa-${i}`;
+      const el = estado.mapa.createPane(pane);
+      el.style.zIndex = '300';
+      if (cfg.tipo !== 'raster') el.classList.add('pn-pane-vector');
       estado.capas.set(cfg.id, {
         cfg, pane,
+        // Orden con que entra al encenderse: rásteres debajo de los vectores y,
+        // entre capas del mismo tipo, el orden de config-capas.json (la última, arriba)
+        rango: (cfg.tipo === 'raster' ? 0 : 10000) + i,
         capaLeaflet: null,      // la capa de Leaflet ya creada
         georaster: null,        // solo rásteres
         cargando: false, cargada: false, error: null,
@@ -378,6 +391,7 @@
     capa.visible = true;
     if (capa.ui.sw) capa.ui.sw.checked = true;
     capa.ui.item?.classList.remove('is-off');
+    sumarAlOrden(capa);
     try {
       if (capa.cfg.tipo === 'raster') await encenderRaster(capa);
       else await encenderVector(capa);
@@ -397,6 +411,7 @@
     if (capa.capaLeaflet) estado.mapa.removeLayer(capa.capaLeaflet);
     capa.abortar?.abort();
     if (capa.cfg.carga === 'por_vista') ponerEstado(capa, '');
+    quitarDelOrden(capa);
     actualizarLeyenda();
   }
 
@@ -404,6 +419,90 @@
     if (!capa.capaLeaflet) return;
     if (capa.cfg.tipo === 'raster') capa.capaLeaflet.setOpacity(capa.opacidad);
     else capa.capaLeaflet.eachLayer(l => aplicarEstiloElemento(capa, l));
+  }
+
+  /* ---------------------------------------------------------------------- */
+  /* 6 bis. ORDEN DE DIBUJO ELEGIDO POR EL USUARIO                           */
+  /* ---------------------------------------------------------------------- */
+  // estado.ordenActivo guarda las capas encendidas de abajo hacia arriba.
+  // El bloque «Capas encendidas» del panel las muestra al revés (la de arriba
+  // del mapa, primero) con flechas para subirlas o bajarlas. El orden elegido
+  // dura mientras la página está abierta: al recargar vuelve al de config-capas.json.
+
+  /** Suma una capa recién encendida en su lugar por defecto. */
+  function sumarAlOrden(capa) {
+    const id = capa.cfg.id;
+    if (estado.ordenActivo.includes(id)) return;
+    const j = estado.ordenActivo.findIndex(o => estado.capas.get(o).rango > capa.rango);
+    if (j === -1) estado.ordenActivo.push(id); else estado.ordenActivo.splice(j, 0, id);
+    aplicarOrden();
+  }
+
+  function quitarDelOrden(capa) {
+    estado.ordenActivo = estado.ordenActivo.filter(id => id !== capa.cfg.id);
+    aplicarOrden();
+  }
+
+  /** Mueve una capa: +1 = un lugar más arriba en el mapa, −1 = más abajo. */
+  function moverCapa(id, paso) {
+    const lista = estado.ordenActivo;
+    const i = lista.indexOf(id), j = i + paso;
+    if (i === -1 || j < 0 || j >= lista.length) return;
+    [lista[i], lista[j]] = [lista[j], lista[i]];
+    aplicarOrden();
+    actualizarLeyenda();
+  }
+
+  /** Pone cada «pane» a la altura que le toca y redibuja la lista del panel. */
+  function aplicarOrden() {
+    estado.ordenActivo.forEach((id, i) => {
+      estado.mapa.getPane(estado.capas.get(id).pane).style.zIndex = String(301 + i);
+    });
+    pintarListaOrden();
+  }
+
+  function pintarListaOrden(enfocar) {
+    const caja = document.getElementById('orden-capas');
+    const lista = document.getElementById('orden-lista');
+    if (!caja || !lista) return;
+    const ids = [...estado.ordenActivo].reverse();   // arriba del mapa = arriba de la lista
+    caja.hidden = ids.length === 0;
+    caja.querySelector('.pn-order__count').textContent = ids.length ? `(${ids.length})` : '';
+    caja.querySelector('.pn-order__hint').hidden = ids.length < 2;
+    lista.innerHTML = ids.map((id, k) => {
+      const c = estado.capas.get(id).cfg;
+      const n = esc(c.nombre_visible || c.id);
+      return `<li class="pn-order__item" data-id="${esc(id)}">
+        <span class="pn-order__name" title="${n}">${n}</span>
+        <button type="button" class="pn-order__btn" data-paso="1" ${k === 0 ? 'disabled' : ''} aria-label="Subir «${n}»" title="Subir">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button>
+        <button type="button" class="pn-order__btn" data-paso="-1" ${k === ids.length - 1 ? 'disabled' : ''} aria-label="Bajar «${n}»" title="Bajar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <button type="button" class="pn-order__btn pn-order__btn--off" data-apagar aria-label="Apagar «${n}»" title="Apagar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </li>`;
+    }).join('');
+    if (enfocar) {
+      // Después de mover, el foco queda en la misma capa (útil con teclado)
+      const li = lista.querySelector(`li[data-id="${CSS.escape(enfocar.id)}"]`);
+      const b = li?.querySelector(`button[data-paso="${enfocar.paso}"]:not([disabled])`) || li?.querySelector('button:not([disabled])');
+      b?.focus();
+    }
+  }
+
+  function iniciarListaOrden() {
+    const lista = document.getElementById('orden-lista');
+    if (!lista) return;
+    lista.addEventListener('click', ev => {
+      const b = ev.target.closest('button');
+      const li = ev.target.closest('li[data-id]');
+      if (!b || !li) return;
+      const capa = estado.capas.get(li.dataset.id);
+      if (b.hasAttribute('data-apagar')) { apagarCapa(capa); return; }
+      const paso = Number(b.dataset.paso);
+      moverCapa(li.dataset.id, paso);
+      pintarListaOrden({ id: li.dataset.id, paso });
+    });
   }
 
   /* ---------------------------------------------------------------------- */
@@ -476,7 +575,9 @@
   async function encenderVector(capa) {
     const mapa = estado.mapa;
     if (!capa.capaLeaflet) {
-      capa.renderer = estado.lienzoVectores;
+      // Un lienzo propio por capa, dentro de su «pane»: así puede ir arriba o
+      // abajo de cualquier otra capa, ráster o vectorial
+      capa.renderer = L.canvas({ pane: capa.pane, tolerance: 4 });
       capa.capaLeaflet = L.geoJSON(null, {
         pane: capa.pane,
         renderer: capa.renderer,
@@ -487,7 +588,6 @@
       });
     }
     capa.capaLeaflet.addTo(mapa);
-    ordenarVectores();
 
     if (capa.cfg.carga === 'por_vista') {
       if (!capa.escuchaVista) {
@@ -500,20 +600,6 @@
     if (capa.cargada || capa.cargando) return;
     await descargarFGB(capa, null);
     capa.cargada = true;
-  }
-
-  /**
-   * En el lienzo compartido, lo último que se agrega queda arriba. Esta función
-   * reacomoda las capas vectoriales encendidas según el orden de config-capas.json
-   * (la última de la lista, arriba), sin importar cuál terminó de cargar primero.
-   */
-  function ordenarVectores() {
-    for (const id of estado.ordenCapas) {
-      const c = estado.capas.get(id);
-      if (c.cfg.tipo !== 'raster' && c.visible && c.capaLeaflet && estado.mapa.hasLayer(c.capaLeaflet)) {
-        c.capaLeaflet.eachLayer(l => l.bringToFront?.());
-      }
-    }
   }
 
   /** Descarga elementos de un FlatGeobuf. rect = null: todo el archivo. */
@@ -545,7 +631,6 @@
         if (lote.length >= 2000) { capa.capaLeaflet.addData(lote.splice(0)); total += 2000; ponerEstado(capa, `Cargando… ${total.toLocaleString(LOCALE)}`); }
       }
       if (lote.length) { total += lote.length; capa.capaLeaflet.addData(lote); }
-      ordenarVectores();
       ponerEstado(capa, total ? '' : 'Sin elementos en esta zona');
       actualizarLeyenda();
     } catch (err) {
@@ -578,20 +663,59 @@
   function prepararElemento(capa, feature, layer) {
     layer._pnFeature = feature;
     if (!capa.geometria) capa.geometria = tipoGeometria(feature.geometry?.type);
-    layer.options.bubblingMouseEvents = false;   // el clic no sigue de largo hacia el mapa
-    layer.on('click', e => {
-      if (estado.midiendo) return;
-      L.DomEvent.stopPropagation(e);
-      resaltar(layer);
-      // Si hay varios puntos en el mismo lugar (p. ej. varias instituciones en
-      // una misma sede), la ficha los muestra a todos
-      const features = capa.geometria === 'punto' ? puntosCoincidentes(capa, layer) : [feature];
-      abrirFicha(e.latlng, { capa, feature, features });
-    });
-    if (layer.setStyle) {
-      layer.on('mouseover', () => { if (estado.seleccion !== layer) layer.setStyle({ stroke: true, weight: (layer.options.weight || 1) + 1.5 }); });
-      layer.on('mouseout', () => { if (estado.seleccion !== layer) aplicarEstiloElemento(capa, layer); });
+    // Los elementos dibujados en lienzo se tocan desde el clic del mapa (elementoEn).
+    // Los rombos son marcadores HTML: reciben el clic directamente.
+    if (layer instanceof L.Marker) {
+      layer.options.bubblingMouseEvents = false;   // el clic no sigue de largo hacia el mapa
+      layer.on('click', e => {
+        if (estado.midiendo) return;
+        L.DomEvent.stopPropagation(e);
+        tocarElemento(capa, layer, e.latlng);
+      });
     }
+  }
+
+  /** Abre la ficha de un elemento tocado y lo resalta. */
+  function tocarElemento(capa, layer, latlng) {
+    resaltar(layer);
+    // Si hay varios puntos en el mismo lugar (p. ej. varias instituciones en
+    // una misma sede), la ficha los muestra a todos
+    const features = capa.geometria === 'punto' ? puntosCoincidentes(capa, layer) : [layer._pnFeature];
+    abrirFicha(latlng, { capa, feature: layer._pnFeature, features });
+  }
+
+  /**
+   * Busca el elemento vectorial que está en un punto de la pantalla, empezando
+   * por la capa de ARRIBA. Usa la misma prueba que Leaflet usa en sus lienzos.
+   */
+  function elementoEn(punto) {
+    for (const id of [...estado.ordenActivo].reverse()) {
+      const capa = estado.capas.get(id);
+      if (capa.cfg.tipo === 'raster' || !capa.renderer || !capa.capaLeaflet || !estado.mapa.hasLayer(capa.capaLeaflet)) continue;
+      let tocado = null;
+      // Recorre de lo dibujado primero a lo último: gana lo que quedó encima
+      for (let o = capa.renderer._drawFirst; o; o = o.next) {
+        const l = o.layer;
+        if (l._pnFeature && l.options.interactive !== false && l._containsPoint?.(punto)) tocado = l;
+      }
+      if (tocado) return { capa, layer: tocado };
+    }
+    return null;
+  }
+
+  /** Engrosa el borde del elemento bajo el puntero y pone el cursor de «mano». */
+  function marcarHover(toque) {
+    const nuevo = toque?.layer || null;
+    const viejo = estado.hover;
+    if (nuevo === viejo) return;
+    if (viejo && viejo !== estado.seleccion) {
+      const c = estado.capas.get(estado.hoverCapa);
+      if (c) aplicarEstiloElemento(c, viejo);
+    }
+    estado.hover = nuevo;
+    estado.hoverCapa = toque?.capa.cfg.id || null;
+    if (nuevo && nuevo !== estado.seleccion && nuevo.setStyle) nuevo.setStyle({ stroke: true, weight: (nuevo.options.weight || 1) + 1.5 });
+    estado.mapa.getContainer().classList.toggle('pn-sobre-elemento', !!nuevo);
   }
 
   /** Devuelve todos los elementos de la capa ubicados exactamente en el mismo punto. */
@@ -626,7 +750,6 @@
     const capa = [...estado.capas.values()].find(c => c.capaLeaflet?.hasLayer?.(l));
     if (capa) aplicarEstiloElemento(capa, l);
     if (l.getElement?.()) l.getElement().style.filter = '';
-    ordenarVectores();   // la parcela resaltada vuelve a su lugar (debajo de los puntos)
   }
 
   /* ---------------------------------------------------------------------- */
@@ -862,9 +985,9 @@
    */
   async function abrirFicha(latlng, toque) {
     const mapa = estado.mapa;
-    const rasteres = estado.ordenCapas.map(id => estado.capas.get(id))
-      .filter(c => c.cfg.tipo === 'raster' && c.visible && c.georaster && c.cfg.consultable !== false)
-      .reverse();
+    // Rásteres consultables encendidos, de arriba hacia abajo (como en el mapa)
+    const rasteres = [...estado.ordenActivo].reverse().map(id => estado.capas.get(id))
+      .filter(c => c.cfg.tipo === 'raster' && c.visible && c.georaster && c.cfg.consultable !== false);
 
     let html = '';
     if (toque) {
@@ -947,7 +1070,8 @@
   function actualizarLeyenda() {
     const cuerpo = estado.leyenda?.getContainer().querySelector('.pn-legend__body');
     if (!cuerpo) return;
-    const visibles = [...estado.ordenCapas].reverse().map(id => estado.capas.get(id)).filter(c => c.visible);
+    // Mismo orden que el mapa: la capa de arriba, primero
+    const visibles = [...estado.ordenActivo].reverse().map(id => estado.capas.get(id)).filter(c => c.visible);
     if (!visibles.length) { cuerpo.innerHTML = '<p class="pn-legend__empty">Encendé una capa para ver su simbología.</p>'; return; }
 
     cuerpo.innerHTML = visibles.map(capa => {
@@ -1021,7 +1145,7 @@
     function buscarEnCapas(q) {
       const nq = normalizar(q);
       const salida = [];
-      for (const id of [...estado.ordenCapas].reverse()) {
+      for (const id of [...estado.ordenActivo].reverse()) {
         const capa = estado.capas.get(id);
         const conf = capa.cfg.busqueda;
         if (!conf || !capa.visible || !capa.capaLeaflet || capa.cfg.tipo === 'raster') continue;
