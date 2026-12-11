@@ -57,6 +57,7 @@ G_SUE = 'Suelos (INTA)'
 G_POB = 'Población (Poblaciones · CONICET)'
 GRUPOS = [
     'PRONORTE', 'PRONORTE/SAF', 'PRONORTE/SAF/Potenciales actores SAF', 'PRONORTE/SAF/Idoneidad de parcelas',
+    'PRONORTE/SAF/Mapas de calor', 'PRONORTE/SAF/Aptitud SAF',
     'PRONORTE/Plan Hídrico Ruta 40', 'PRONORTE/Consorcios tabacaleros',
     'Industria y servicios', 'Industria y servicios/Extracción', 'Industria y servicios/Fabricación y procesamiento',
     'Industria y servicios/Energía', 'Industria y servicios/Estructura asociada',
@@ -595,9 +596,69 @@ for orden_spec, spec in enumerate(CAPAS):
     resumen.append(f"{spec['id']:28s} {geometria:8s} {len(gdf):6d} elem. {peso/1e6:6.2f} MB  estilo={estilo['tipo']}"
                    + (f"  privados fuera: {privados}" if privados else ''))
 
+# ---------------------------------------------------------------------------
+# Rásteres (COG en datos/, generados aparte con convertir_raster_a_cog.py)
+# Orden del panel = orden de esta lista. Se dibujan siempre debajo de los vectores.
+# ---------------------------------------------------------------------------
+import xml.etree.ElementTree as _ET
+G_CAL, G_APT = 'PRONORTE/SAF/Mapas de calor', 'PRONORTE/SAF/Aptitud SAF'
+F_G3 = 'Fundación PRONORTE, Entregable G3 (2025): mapa de calor (densidad kernel). Concentración relativa, sin unidad.'
+F_G7 = 'Fundación PRONORTE, Entregable G7 (2025/26).'
+RASTERES = [
+    # Maíz: archivo correcto recibido el 11/12 a las 06:21 (máx. 552.355, coincide con su .qml: 552.171)
+    dict(id='calor_maiz_2425', nombre='Concentración relativa de maíz 2024/25', grupo=G_CAL, qml='PRONORTE/SAF/2024_2025_maiz.qml', fuente=F_G3),
+    dict(id='calor_cana_2425', nombre='Concentración relativa de caña de azúcar 2024/25', grupo=G_CAL, qml='PRONORTE/SAF/2024_2025_ca#U00f1a.qml', fuente=F_G3),
+    dict(id='calor_barbecho_2425', nombre='Concentración relativa de barbecho 2024/25', grupo=G_CAL, qml='PRONORTE/SAF/2024_2025_barbecho.qml', fuente=F_G3),
+    dict(id='calor_rabd_2425', nombre='Concentración relativa de residuos agroindustriales para biodiésel (RABD) 2024/25', grupo=G_CAL, qml='PRONORTE/SAF/2024_2025_RABD.qml', fuente=F_G3),
+    dict(id='calor_rabe_2425', nombre='Concentración relativa de residuos agroindustriales para bioetanol (RABE) 2024/25', grupo=G_CAL, qml='PRONORTE/SAF/2024_2025_RABE.qml', fuente=F_G3),
+    dict(id='calor_raleg_2425', nombre='Concentración relativa de residuos agroindustriales asociados a legumbres (RALEG) 2024/25', grupo=G_CAL, qml='PRONORTE/SAF/2024_2025_RALEG.qml', fuente=F_G3),
+    dict(id='area_potencial_neta', nombre='Área potencial neta', grupo=G_APT, qml='PRONORTE/SAF/area_potencial_SAF.qml', fuente=F_G7),
+    dict(id='aptitud_maiz_2425', nombre='Maíz 2024/25 apto y no apto SAF', grupo=G_APT, qml='PRONORTE/SAF/aptitud_maiz_20242025.qml', fuente=F_G7,
+         etiquetas={3: 'Maíz probablemente no apto SAF'}),
+    dict(id='aptitud_cana_2425', nombre='Caña de azúcar 2024/25 apta y no apta SAF', grupo=G_APT, qml='PRONORTE/SAF/aptitud_cana_2425.qml', fuente=F_G7),
+    dict(id='aptitud_barbecho_inv24', nombre='Barbecho de invierno 2024 en el área potencial neta', grupo=G_APT,
+         qml='PRONORTE/SAF/aptitud_barbecho_inv24.qml', fuente=F_G7),
+    dict(id='aptitud_residuos_forestales', nombre='Residuos forestales con gestión sostenible: aptitud SAF', grupo=G_APT,
+         qml='PRONORTE/SAF/aptitud_residuos_bosque.qml', fuente=F_G7,
+         etiquetas={4: 'No apta · Área natural protegida (ANP) con bosque nativo'}),
+]
+
+def _num(x):
+    return int(x) if float(x).is_integer() else float(x)
+
+def estilo_raster(ruta, etiquetas=None):
+    r = _ET.parse(ruta).getroot().find('.//rasterrenderer')
+    if r.get('type') == 'paletted':
+        clases = [{'valor': _num(e.get('value')), 'color': e.get('color').upper(),
+                   'etiqueta': (etiquetas or {}).get(int(float(e.get('value'))), e.get('label'))}
+                  for e in r.iter('paletteEntry') if e.get('alpha') != '0']
+        return {'tipo': 'categorizado', 'clases': clases}
+    items = r.find('.//colorrampshader').findall('item')
+    fmt = lambda v: f"{round(float(v)):,}".replace(',', '.')
+    paradas = [{'valor': round(float(i.get('value')), 3), 'color': i.get('color').upper()} for i in items]
+    # Mapas de calor: concentración relativa, sin valores en la leyenda (decisión del usuario, 11/12)
+    paradas[0]['etiqueta'] = 'Baja'
+    paradas[-1]['etiqueta'] = 'Alta'
+    return {'tipo': 'rampa', 'paradas': paradas, 'decimales': 0}
+
+cfg_rasteres = []
+for r in RASTERES:
+    url = f"datos/{r['id']}.tif"
+    assert os.path.exists(os.path.join(VISOR, url)), url
+    assert r['grupo'] in GRUPOS
+    c = {'id': r['id'], 'nombre_visible': r['nombre'], 'grupo': r['grupo'], 'tipo': 'raster', 'url': url,
+         'visible_inicial': False, 'opacidad_inicial': 0.85, 'fuente': r['fuente'],
+         'estilo': estilo_raster(ruta_qml(r['qml']), r.get('etiquetas'))}
+    if r['grupo'] == G_CAL:
+        c['consultable'] = False   # mapas de calor: sin dato al hacer clic (decisión del usuario, 11/12)
+    cfg_rasteres.append(c)
+    resumen.append(f"{r['id']:28s} ráster   {os.path.getsize(os.path.join(VISOR, url))/1e6:6.2f} MB  estilo={c['estilo']['tipo']}")
+
 # Orden de dibujo: polígonos abajo, líneas en el medio, puntos arriba
 cfg_capas.sort(key=lambda c: c['_orden'])
 for c in cfg_capas: c.pop('_orden')
+# Rásteres primero (el panel los muestra en el orden de RASTERES; siempre quedan debajo de los vectores)
+cfg_capas = list(reversed(cfg_rasteres)) + cfg_capas
 
 ruta_cfg = os.path.join(VISOR, 'config-capas.json')
 cfg = json.load(open(ruta_cfg, encoding='utf-8'))
