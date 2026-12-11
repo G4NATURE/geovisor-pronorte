@@ -60,6 +60,7 @@ GRUPOS = [
     'PRONORTE/SAF/Mapas de calor', 'PRONORTE/SAF/Aptitud SAF',
     'PRONORTE/Plan Hídrico Ruta 40', 'PRONORTE/Consorcios tabacaleros',
     'Industria y servicios', 'Industria y servicios/Extracción', 'Industria y servicios/Fabricación y procesamiento',
+    'Industria y servicios/Actividad agropecuaria',
     'Industria y servicios/Energía', 'Industria y servicios/Estructura asociada',
     'Infraestructura social', 'Infraestructura social/Cultura', 'Infraestructura social/Derechos humanos',
     'Transporte', 'Transporte/Ferroviario', 'Transporte/Vial', 'Transporte/Aéreo',
@@ -621,13 +622,35 @@ RASTERES = [
     dict(id='aptitud_residuos_forestales', nombre='Residuos forestales con gestión sostenible: aptitud SAF', grupo=G_APT,
          qml='PRONORTE/SAF/aptitud_residuos_bosque.qml', fuente=F_G7,
          etiquetas={4: 'No apta · Área natural protegida (ANP) con bosque nativo'}),
+    # --- v1.2: INTA (IDERA: 0103 Actividad agropecuaria y 0504 Edafología) ---
+    dict(id='inta_cultivos_verano_2425', nombre='Cultivos de verano 2024/25 (Mapa Nacional de Cultivos)',
+         grupo='Industria y servicios/Actividad agropecuaria', qml='INTA/MNC_ver25.qml', clases_exactas=True,
+         fuente='INTA, Mapa Nacional de Cultivos, campaña 2024/25 (verano).'),
+    dict(id='inta_cultivos_invierno_2024', nombre='Cultivos de invierno 2024 (Mapa Nacional de Cultivos)',
+         grupo='Industria y servicios/Actividad agropecuaria', qml='INTA/MNC_inv24.qml', clases_exactas=True,
+         fuente='INTA, Mapa Nacional de Cultivos, campaña 2024/25 (invierno 2024).'),
+    dict(id='inta_textura_suelo_0_15', nombre='Textura del suelo de 0 a 15 cm', grupo='Geografía física/Edafología',
+         qml='INTA/textura_suelos.qml', fuente='INTA.'),
+    dict(id='inta_textura_suelo_15_30', nombre='Textura del suelo de 15 a 30 cm', grupo='Geografía física/Edafología',
+         qml='INTA/textura_suelos.qml', fuente='INTA.'),
+    dict(id='inta_textura_suelo_30_60', nombre='Textura del suelo de 30 a 60 cm', grupo='Geografía física/Edafología',
+         qml='INTA/textura_suelos.qml', fuente='INTA.'),
+    dict(id='inta_textura_suelo_60_100', nombre='Textura del suelo de 60 a 100 cm', grupo='Geografía física/Edafología',
+         qml='INTA/textura_suelos.qml', fuente='INTA.'),
 ]
 
 def _num(x):
     return int(x) if float(x).is_integer() else float(x)
 
-def estilo_raster(ruta, etiquetas=None):
+def estilo_raster(ruta, etiquetas=None, clases_exactas=False):
     r = _ET.parse(ruta).getroot().find('.//rasterrenderer')
+    if clases_exactas:
+        # Pseudocolor de QGIS usado como tabla de clases (Mapa Nacional de Cultivos): cada valor con su color;
+        # los valores transparentes (0, 255) y los que no figuran no se dibujan.
+        clases = [{'valor': _num(i.get('value')), 'color': i.get('color').upper(),
+                   'etiqueta': (etiquetas or {}).get(int(float(i.get('value'))), i.get('label'))}
+                  for i in r.find('.//colorrampshader').findall('item') if i.get('alpha') != '0']
+        return {'tipo': 'categorizado', 'clases': clases}
     if r.get('type') == 'paletted':
         clases = [{'valor': _num(e.get('value')), 'color': e.get('color').upper(),
                    'etiqueta': (etiquetas or {}).get(int(float(e.get('value'))), e.get('label'))}
@@ -648,7 +671,7 @@ for r in RASTERES:
     assert r['grupo'] in GRUPOS
     c = {'id': r['id'], 'nombre_visible': r['nombre'], 'grupo': r['grupo'], 'tipo': 'raster', 'url': url,
          'visible_inicial': False, 'opacidad_inicial': 0.85, 'fuente': r['fuente'],
-         'estilo': estilo_raster(ruta_qml(r['qml']), r.get('etiquetas'))}
+         'estilo': estilo_raster(ruta_qml(r['qml']), r.get('etiquetas'), r.get('clases_exactas', False))}
     if r['grupo'] == G_CAL:
         c['consultable'] = False   # mapas de calor: sin dato al hacer clic (decisión del usuario, 11/12)
     cfg_rasteres.append(c)
@@ -664,7 +687,7 @@ ruta_cfg = os.path.join(VISOR, 'config-capas.json')
 cfg = json.load(open(ruta_cfg, encoding='utf-8'))
 nuevo = {
     '_LEEME': cfg.get('_LEEME'),
-    'proyecto': {**cfg['proyecto'], 'titulo': 'Geovisualizador PRONORTE v1.1'},
+    'proyecto': {**cfg['proyecto'], 'titulo': 'Geovisualizador PRONORTE v1.2'},
     'mapas_base': cfg['mapas_base'],
     '_grupos': 'Carpetas del panel, en este orden. Una «/» arma subcarpetas. abierto: false = carpeta plegada al abrir el visor.',
     'grupos': [{'ruta': g, 'abierto': False} for g in GRUPOS],
