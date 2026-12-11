@@ -1,6 +1,6 @@
-"""Arma el geovisualizador PRONORTE v1.0 a partir de PRONORTE_v1.0.gpkg y los QML.
+"""Arma el geovisualizador PRONORTE v1.1 a partir de PRONORTE_v1.1.gpkg y los QML.
 
-Uso: python construir_visor.py PRONORTE_v1.0.gpkg CARPETA_DE_ESTILOS CARPETA_DEL_VISOR
+Uso: python construir_visor.py PRONORTE_v1.1.gpkg CARPETA_DE_ESTILOS CARPETA_DEL_VISOR
 - Exporta cada capa publicable a CARPETA_VISOR/datos/<id>.fgb (EPSG:4326, índice espacial).
 - Traduce los QML a la sección «capas» de config-capas.json (conserva proyecto y mapas base).
 """
@@ -55,8 +55,44 @@ G_CAT = 'Catastro'
 G_IND = 'Pueblos indígenas (INAI)'
 G_SUE = 'Suelos (INTA)'
 G_POB = 'Población (Poblaciones · CONICET)'
-GRUPOS = ['PRONORTE', G_ACT, G_TAB, G_PH, 'Industria y energía', G_MIN, G_HC, G_BIO, G_ELE,
-          G_TRA, G_AMB, G_DEM, G_CAT, G_IND, G_SUE, G_POB]
+GRUPOS = [
+    'PRONORTE', 'PRONORTE/SAF', 'PRONORTE/SAF/Potenciales actores SAF', 'PRONORTE/SAF/Idoneidad de parcelas',
+    'PRONORTE/Plan Hídrico Ruta 40', 'PRONORTE/Consorcios tabacaleros',
+    'Industria y servicios', 'Industria y servicios/Extracción', 'Industria y servicios/Fabricación y procesamiento',
+    'Industria y servicios/Energía', 'Industria y servicios/Estructura asociada',
+    'Infraestructura social', 'Infraestructura social/Cultura', 'Infraestructura social/Derechos humanos',
+    'Transporte', 'Transporte/Ferroviario', 'Transporte/Vial', 'Transporte/Aéreo',
+    'Geografía física', 'Geografía física/Edafología', 'Geografía física/Áreas de conservación y manejo sustentable',
+    'Demarcación', 'Demarcación/Fronteras y límites',
+    'Catastro', 'Catastro/Parcelario', 'Catastro/Minero',
+    'Unidades geoestadísticas', 'Unidades geoestadísticas/Divisiones censales', 'Unidades geoestadísticas/Áreas urbanas censales']
+GRUPO_DE = {
+    'actores_forestoindustrial': 'PRONORTE/SAF/Potenciales actores SAF', 'actores_otros': 'PRONORTE/SAF/Potenciales actores SAF',
+    'saf_idoneidad_maiz': 'PRONORTE/SAF/Idoneidad de parcelas', 'saf_idoneidad_cana': 'PRONORTE/SAF/Idoneidad de parcelas',
+    'ph40_obras': 'PRONORTE/Plan Hídrico Ruta 40', 'ph40_canales': 'PRONORTE/Plan Hídrico Ruta 40', 'pozos_agua': 'PRONORTE/Plan Hídrico Ruta 40',
+    'tabaco_areas_riego': 'PRONORTE/Consorcios tabacaleros', 'tabaco_canales_riego': 'PRONORTE/Consorcios tabacaleros',
+    'tabaco_tomas_agua': 'PRONORTE/Consorcios tabacaleros',
+    'depositos_minerales': 'Industria y servicios/Extracción', 'fajas_litogeneticas': 'Industria y servicios/Extracción',
+    'hc_concesiones': 'Industria y servicios/Extracción', 'hc_pozos': 'Industria y servicios/Extracción',
+    'hc_venteos': 'Industria y servicios/Extracción', 'hc_instalaciones': 'Industria y servicios/Extracción',
+    'hc_plantas': 'Industria y servicios/Fabricación y procesamiento', 'biomasa_plantas': 'Industria y servicios/Fabricación y procesamiento',
+    'electricidad_cammesa': 'Industria y servicios/Energía', 'electricidad_edesa': 'Industria y servicios/Energía',
+    'biomasa_wisdom': 'Industria y servicios/Energía',
+    'hc_ductos_upstream': 'Industria y servicios/Estructura asociada', 'hc_ductos_midstream': 'Industria y servicios/Estructura asociada',
+    'lenguas_indigenas': 'Infraestructura social/Cultura', 'inai_comunidades': 'Infraestructura social/Derechos humanos',
+    'red_ferroviaria': 'Transporte/Ferroviario', 'estaciones_ferrocarril': 'Transporte/Ferroviario',
+    'red_vial_nacional': 'Transporte/Vial', 'red_vial_provincial': 'Transporte/Vial', 'vialidad_regiones': 'Transporte/Vial',
+    'transporte_aereo': 'Transporte/Aéreo',
+    'areas_protegidas': 'Geografía física/Áreas de conservación y manejo sustentable',
+    'areas_mab': 'Geografía física/Áreas de conservación y manejo sustentable',
+    'areas_aicas': 'Geografía física/Áreas de conservación y manejo sustentable',
+    'areas_cites': 'Geografía física/Áreas de conservación y manejo sustentable',
+    'otbn_2025': 'Geografía física/Áreas de conservación y manejo sustentable',
+    'otbn_2009': 'Geografía física/Áreas de conservación y manejo sustentable',
+    'departamentos': 'Demarcación/Fronteras y límites', 'municipios': 'Demarcación/Fronteras y límites',
+    'parcelario_rural': 'Catastro/Parcelario', 'salta_forestal_parcelas': 'Catastro/Parcelario', 'parcelario_minero': 'Catastro/Minero',
+    'localidades': 'Unidades geoestadísticas/Áreas urbanas censales',
+}
 
 SUELO = dict(capa='Tipos de suelo', archivo='suelos_inta', grupo=G_SUE,
              campos={'simbc': 'Unidad cartográfica', 'tipo_uc': 'Tipo de unidad', 'orden_sue1': 'Orden del suelo dominante',
@@ -310,9 +346,32 @@ CAPAS = [
          titulo='Radio censal {REDCODE}'),
     dict(LAB, id='desocupacion_total', nombre='Desocupación total (%)', qml='Poblaciones (CONICET)/desocupacion_total.qml',
          indicador='pct_desocupacion', campos=CAMPOS_LAB, titulo='Radio censal {REDCODE}'),
+    dict(id='saf_idoneidad_maiz', capa='SAF - Idoneidad de parcelas para maíz', grupo='',
+         nombre='Idoneidad de parcelas para maíz', qml='PRONORTE/SAF/idoneidad_maiz_SAF.qml',
+         campos={'clase_g7': 'Clase', 'depto_nom': 'Departamento', 'nivel_pol': 'Prioridad',
+                 'pct_maiz_a': ('Cumplimiento (maíz apto SAF)', '%', 1), 'ha_maiz': ('Superficie de maíz 2024/25', 'ha', 1),
+                 'ha_maiz_ap': ('Maíz apto SAF', 'ha', 1), 'ha_maiz_no': ('Maíz no apto SAF', 'ha', 1),
+                 'ha_parcela': ('Superficie de la parcela', 'ha', 1), 'pct_dispon': ('Margen (superficie disponible)', '%', 1),
+                 'categoria': 'Categoría catastral'},
+         titulo='{cat_g7} · {cumplim}', usar=['cat_g7', 'cumplim'],
+         fuente='Fundación PRONORTE, Entregable G7 (2025/26).'),
+    dict(id='saf_idoneidad_cana', capa='SAF - Idoneidad de parcelas para caña de azúcar', grupo='',
+         nombre='Idoneidad de parcelas para caña de azúcar', qml='PRONORTE/SAF/idoneidad_cana_SAF.qml',
+         campos={'cumplim': 'Clase', 'depto_nom': 'Departamento', 'nivel_pol': 'Prioridad',
+                 'pct_cana_a': ('Cumplimiento (caña apta SAF)', '%', 1), 'ha_cana': ('Superficie de caña 2024/25', 'ha', 1),
+                 'ha_cana_ap': ('Caña apta SAF', 'ha', 1), 'ha_cana_no': ('Caña no apta SAF', 'ha', 1),
+                 'ha_cana_pr': ('Caña probablemente no apta SAF', 'ha', 1),
+                 'ha_parcela': ('Superficie de la parcela', 'ha', 1), 'pct_dispon': ('Margen (superficie disponible)', '%', 1)},
+         titulo='{cat_g7} · {cumplim}', usar=['cat_g7'],
+         fuente='Fundación PRONORTE, Entregable G7 (2025/26).'),
     dict(LAB, id='desocupacion_18_29', nombre='Desocupación de 18 a 29 años (%)', qml='Poblaciones (CONICET)/desocupacion_18_29.qml',
          indicador='pct_desocupacion_18_29', campos=CAMPOS_LAB, titulo='Radio censal {REDCODE}'),
 ]
+
+for _s in CAPAS:
+    _s['grupo'] = GRUPO_DE.get(_s['id']) or ('Geografía física/Edafología' if _s['id'].startswith('suelos_')
+                                             else 'Unidades geoestadísticas/Divisiones censales' if _s['archivo' if 'archivo' in _s else 'id'].startswith('poblaciones') else None)
+    assert _s['grupo'] in GRUPOS, _s['id']
 
 # ---------------------------------------------------------------------------
 # Utilidades
@@ -396,6 +455,9 @@ for orden_spec, spec in enumerate(CAPAS):
         if (gdf.geom_type == 'MultiPoint').any():
             # Multipunto de un solo punto → punto (el visor los dibuja y resalta uno por uno)
             gdf = gdf.explode(index_parts=False).reset_index(drop=True)
+        if spec['id'] == 'saf_idoneidad_cana':
+            m = pyogrio.read_dataframe(GPKG, layer='SAF - Idoneidad de parcelas para maíz', read_geometry=False)
+            gdf['depto_nom'] = gdf['departa'].map(dict(zip(m['departa'], m['depto_nom'])))
         if archivo in INDICADORES:
             for nuevo, (num, den) in INDICADORES[archivo].items():
                 n = pd.to_numeric(gdf[num], errors='coerce'); d = pd.to_numeric(gdf[den], errors='coerce')
@@ -411,6 +473,8 @@ for orden_spec, spec in enumerate(CAPAS):
                 for r in e.get('reglas', []):
                     usados |= set(re.findall(r'"([^"]+)"', r['filtro'] or ''))
             if s.get('indicador'): usados.add(s['indicador'])
+            usados |= set(s.get('usar', []))
+            if s.get('estilo_forzado', {}).get('campo'): usados.add(s['estilo_forzado']['campo'])
         quitar = [c for c in gdf.columns if c != 'geometry' and (c in spec.get('excluir', []) or c not in usados)]
         privados = [c for c in spec.get('excluir', []) if c in gdf.columns]
         gdf = gdf.drop(columns=quitar)
@@ -539,10 +603,11 @@ ruta_cfg = os.path.join(VISOR, 'config-capas.json')
 cfg = json.load(open(ruta_cfg, encoding='utf-8'))
 nuevo = {
     '_LEEME': cfg.get('_LEEME'),
-    'proyecto': cfg['proyecto'],
+    'proyecto': {**cfg['proyecto'], 'titulo': 'Geovisualizador PRONORTE v1.1'},
     'mapas_base': cfg['mapas_base'],
     '_grupos': 'Carpetas del panel, en este orden. Una «/» arma subcarpetas. abierto: false = carpeta plegada al abrir el visor.',
     'grupos': [{'ruta': g, 'abierto': False} for g in GRUPOS],
+    '_grupos_fuente': 'PRONORTE primero; después, clases y subclases del Catálogo de Objetos Geográficos de IDERA v2.2 (septiembre de 2025).',
     '_capas': ('Orden de dibujo: la ÚLTIMA capa de la lista queda ARRIBA en el mapa. Este archivo lo genera '
                'herramientas/construir_visor.py a partir del geopaquete y los QML; si lo editás a mano, '
                'guardá una copia antes de volver a generarlo.'),
