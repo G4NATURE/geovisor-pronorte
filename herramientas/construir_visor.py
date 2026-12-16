@@ -1,6 +1,6 @@
-"""Arma el geovisualizador PRONORTE v1.1 a partir de PRONORTE_v1.1.gpkg y los QML.
+"""Arma el geovisualizador PRONORTE a partir de PRONORTE_v1.1.gpkg, G8_SAF_produccion.gpkg y los QML.
 
-Uso: python construir_visor.py PRONORTE_v1.1.gpkg CARPETA_DE_ESTILOS CARPETA_DEL_VISOR
+Uso: python construir_visor.py PRONORTE_v1.1.gpkg CARPETA_DE_ESTILOS CARPETA_DEL_VISOR G8_SAF_produccion.gpkg
 - Exporta cada capa publicable a CARPETA_VISOR/datos/<id>.fgb (EPSG:4326, índice espacial).
 - Traduce los QML a la sección «capas» de config-capas.json (conserva proyecto y mapas base).
 """
@@ -11,6 +11,9 @@ import numpy as np, pandas as pd, pyogrio
 from qml_a_estilo import estilo_desde_qml, filtro_a_python
 
 GPKG, ESTILOS, VISOR = sys.argv[1:4]
+# v1.4: segundo geopaquete, Entregable G8 (litros de SAF por municipio, 3 escenarios)
+GPKG_G8 = sys.argv[4] if len(sys.argv) > 4 else None
+FUENTES_GPKG = {'G8': GPKG_G8}
 DATOS = os.path.join(VISOR, 'datos')
 os.makedirs(DATOS, exist_ok=True)
 
@@ -56,8 +59,10 @@ G_IND = 'Pueblos indígenas (INAI)'
 G_SUE = 'Suelos (INTA)'
 G_POB = 'Población (Poblaciones · CONICET)'
 GRUPOS = [
-    'PRONORTE', 'PRONORTE/SAF', 'PRONORTE/SAF/Potenciales actores SAF', 'PRONORTE/SAF/Idoneidad de parcelas',
-    'PRONORTE/SAF/Mapas de calor', 'PRONORTE/SAF/Aptitud SAF',
+    # v1.4: SAF organizado por biomasa (decisión del usuario, 15/12/2026)
+    'PRONORTE', 'PRONORTE/SAF', 'PRONORTE/SAF/Área potencial neta', 'PRONORTE/SAF/Potenciales actores',
+    'PRONORTE/SAF/Maíz', 'PRONORTE/SAF/Caña de azúcar', 'PRONORTE/SAF/Barbecho',
+    'PRONORTE/SAF/Residuos forestales con gestión sostenible', 'PRONORTE/SAF/Otras biomasas',
     'PRONORTE/Plan Hídrico Ruta 40', 'PRONORTE/Consorcios tabacaleros',
     'Industria y servicios', 'Industria y servicios/Extracción', 'Industria y servicios/Fabricación y procesamiento',
     'Industria y servicios/Actividad agropecuaria',
@@ -69,8 +74,10 @@ GRUPOS = [
     'Catastro', 'Catastro/Parcelario', 'Catastro/Minero',
     'Unidades geoestadísticas', 'Unidades geoestadísticas/Divisiones censales', 'Unidades geoestadísticas/Áreas urbanas censales']
 GRUPO_DE = {
-    'actores_forestoindustrial': 'PRONORTE/SAF/Potenciales actores SAF', 'actores_otros': 'PRONORTE/SAF/Potenciales actores SAF',
-    'saf_idoneidad_maiz': 'PRONORTE/SAF/Idoneidad de parcelas', 'saf_idoneidad_cana': 'PRONORTE/SAF/Idoneidad de parcelas',
+    'actores_forestoindustrial': 'PRONORTE/SAF/Potenciales actores', 'actores_otros': 'PRONORTE/SAF/Potenciales actores',
+    'saf_idoneidad_maiz': 'PRONORTE/SAF/Maíz', 'saf_idoneidad_cana': 'PRONORTE/SAF/Caña de azúcar',
+    'g8_maiz_conv': 'PRONORTE/SAF/Maíz', 'g8_maiz_pes': 'PRONORTE/SAF/Maíz', 'g8_maiz_opt': 'PRONORTE/SAF/Maíz',
+    'g8_cana_conv': 'PRONORTE/SAF/Caña de azúcar', 'g8_cana_pes': 'PRONORTE/SAF/Caña de azúcar', 'g8_cana_opt': 'PRONORTE/SAF/Caña de azúcar',
     'ph40_obras': 'PRONORTE/Plan Hídrico Ruta 40', 'ph40_canales': 'PRONORTE/Plan Hídrico Ruta 40', 'pozos_agua': 'PRONORTE/Plan Hídrico Ruta 40',
     'tabaco_areas_riego': 'PRONORTE/Consorcios tabacaleros', 'tabaco_canales_riego': 'PRONORTE/Consorcios tabacaleros',
     'tabaco_tomas_agua': 'PRONORTE/Consorcios tabacaleros',
@@ -370,6 +377,44 @@ CAPAS = [
          indicador='pct_desocupacion_18_29', campos=CAMPOS_LAB, titulo='Radio censal {REDCODE}'),
 ]
 
+# --- v1.4: Entregable G8, litros de SAF por municipio (3 escenarios por cultivo) -------------
+# Una sola capa por cultivo (g8_maiz_municipio, g8_cana_municipio) y tres vistas, una por escenario:
+# el mapa colorea los litros totales y la ficha muestra los litros por ruta del escenario.
+ESCENARIOS = [('conv', 'convencional'), ('pes', 'pesimista'), ('opt', 'optimista')]
+F_G8_MAIZ = ('Fundación PRONORTE, Entregable G8 (2026, preliminar): litros de SAF por año sobre el maíz apto SAF 2024/25. '
+             'Convencional = rendimiento 2024/25; pesimista y optimista = mínimo y máximo 2020/21–2024/25 (SAGyP). '
+             'Techo referencial con rendimientos de la OACI.')
+F_G8_CANA = ('Fundación PRONORTE, Entregable G8 (2026, preliminar): litros de SAF por año sobre la caña apta SAF 2024/25. '
+             'Convencional = zafra 2025; pesimista y optimista = mínimo y máximo 2021–2025 (Centro Azucarero Argentino). '
+             'Techo referencial con rendimientos de la OACI.')
+for _k, _esc in ESCENARIOS:
+    CAPAS.append(dict(id=f'g8_maiz_{_k}', gpkg='G8', capa='maiz_municipio', archivo='g8_maiz_municipio',
+                      nombre=f'Litros de SAF de maíz por municipio: escenario {_esc}', qml=f'PRONORTE/SAF/G8/maiz_municipio_{_k}_lsaf_total_l.qml',
+                      campos={'departamento': 'Departamento', 'sup_apta_ha': ('Maíz apto SAF 2024/25', 'ha', 0),
+                              f'{_k}_lsaf_grano_l': ('SAF a partir del grano (ATJ)', 'L/año', 0),
+                              f'{_k}_lsaf_rastrojo_l': ('SAF a partir del rastrojo (FT)', 'L/año', 0),
+                              f'{_k}_lsaf_total_l': ('SAF total', 'L/año', 0)},
+                      titulo='{municipio}', usar=['municipio'], fuente=F_G8_MAIZ))
+for _k, _esc in ESCENARIOS:
+    CAPAS.append(dict(id=f'g8_cana_{_k}', gpkg='G8', capa='cana_municipio', archivo='g8_cana_municipio',
+                      nombre=f'Litros de SAF de caña de azúcar por municipio: escenario {_esc}', qml=f'PRONORTE/SAF/G8/cana_municipio_{_k}_lsaf_total_l.qml',
+                      campos={'departamento': 'Departamento', 'sup_apta_ha': ('Caña apta SAF 2024/25', 'ha', 0),
+                              f'{_k}_lsaf_alcohol_l': ('SAF a partir del alcohol de caña (ATJ)', 'L/año', 0),
+                              f'{_k}_lsaf_rac_l': ('SAF a partir de los residuos agrícolas de cosecha (RAC, FT)', 'L/año', 0),
+                              f'{_k}_lsaf_total_l': ('SAF total', 'L/año', 0)},
+                      titulo='{municipio}', usar=['municipio'], fuente=F_G8_CANA))
+
+# Orden dentro de cada carpeta de SAF (el panel lo respeta; no cambia el orden de dibujo)
+ORDEN_PANEL = {
+    'area_potencial_neta': 1,
+    'actores_forestoindustrial': 1, 'actores_otros': 2,
+    'aptitud_maiz_2425': 1, 'saf_idoneidad_maiz': 2, 'calor_maiz_2425': 3, 'g8_maiz_conv': 4, 'g8_maiz_pes': 5, 'g8_maiz_opt': 6,
+    'aptitud_cana_2425': 1, 'saf_idoneidad_cana': 2, 'calor_cana_2425': 3, 'g8_cana_conv': 4, 'g8_cana_pes': 5, 'g8_cana_opt': 6,
+    'calor_barbecho_2425': 1, 'aptitud_barbecho_inv24': 2,
+    'aptitud_residuos_forestales': 1,
+    'calor_rabd_2425': 1, 'calor_rabe_2425': 2, 'calor_raleg_2425': 3,
+}
+
 for _s in CAPAS:
     _s['grupo'] = GRUPO_DE.get(_s['id']) or ('Geografía física/Edafología' if _s['id'].startswith('suelos_')
                                              else 'Unidades geoestadísticas/Divisiones censales' if _s['archivo' if 'archivo' in _s else 'id'].startswith('poblaciones') else None)
@@ -451,7 +496,8 @@ for orden_spec, spec in enumerate(CAPAS):
     archivo = spec.get('archivo') or spec['id']
     url = f'datos/{archivo}.fgb'
     if archivo not in exportados:
-        gdf = pyogrio.read_dataframe(GPKG, layer=spec['capa'])
+        origen = FUENTES_GPKG[spec['gpkg']] if spec.get('gpkg') else GPKG
+        gdf = pyogrio.read_dataframe(origen, layer=spec['capa'])
         gdf = gdf[gdf.geometry.notna() & ~gdf.geometry.is_empty]
         if gdf.crs is None or gdf.crs.to_epsg() != 4326: gdf = gdf.to_crs(4326)
         if (gdf.geom_type == 'MultiPoint').any():
@@ -540,6 +586,9 @@ for orden_spec, spec in enumerate(CAPAS):
                       for r in q['rangos'] if r['visible']]
             estilo = {'tipo': 'graduado', 'campo': q['campo'], 'rangos': rangos,
                       'otros': {'etiqueta': 'Sin dato', 'color': '#BDBDBD'}}
+            # G8: todos los municipios tienen valor (0 = sin producción) → la leyenda no muestra «Sin dato»
+            if spec['id'].startswith('g8_') and all(p.get(q['campo']) is not None for p in props):
+                estilo.pop('otros')
         elif q['tipo'] == 'reglas' and spec.get('indicador'):
             # Reglas de Poblaciones: «indicador < 20», «>= 20 AND < 30»… → rangos sobre el campo calculado
             rangos, sinval = [], None
@@ -592,6 +641,7 @@ for orden_spec, spec in enumerate(CAPAS):
     if spec.get('titulo'): capa_cfg['popup'] = {'titulo': spec['titulo']}
     if spec.get('busqueda'):
         capa_cfg['busqueda'] = {'campos': spec['busqueda'], 'etiqueta': spec.get('titulo') or '{%s}' % spec['busqueda'][0]}
+    if spec['id'] in ORDEN_PANEL: capa_cfg['orden_panel'] = ORDEN_PANEL[spec['id']]
     capa_cfg['_orden'] = ({'poligono': 0, 'linea': 1, 'punto': 2}[geometria], -orden_spec)
     cfg_capas.append(capa_cfg)
     resumen.append(f"{spec['id']:28s} {geometria:8s} {len(gdf):6d} elem. {peso/1e6:6.2f} MB  estilo={estilo['tipo']}"
@@ -602,24 +652,25 @@ for orden_spec, spec in enumerate(CAPAS):
 # Orden del panel = orden de esta lista. Se dibujan siempre debajo de los vectores.
 # ---------------------------------------------------------------------------
 import xml.etree.ElementTree as _ET
-G_CAL, G_APT = 'PRONORTE/SAF/Mapas de calor', 'PRONORTE/SAF/Aptitud SAF'
+G_MAI, G_CAN, G_BAR = 'PRONORTE/SAF/Maíz', 'PRONORTE/SAF/Caña de azúcar', 'PRONORTE/SAF/Barbecho'
+G_APN, G_FOR, G_OTR = 'PRONORTE/SAF/Área potencial neta', 'PRONORTE/SAF/Residuos forestales con gestión sostenible', 'PRONORTE/SAF/Otras biomasas'
 F_G3 = 'Fundación PRONORTE, Entregable G3 (2025): mapa de calor (densidad kernel). Concentración relativa, sin unidad.'
 F_G7 = 'Fundación PRONORTE, Entregable G7 (2025/26).'
 RASTERES = [
     # Maíz: archivo correcto recibido el 11/12 a las 06:21 (máx. 552.355, coincide con su .qml: 552.171)
-    dict(id='calor_maiz_2425', nombre='Concentración relativa de maíz 2024/25', grupo=G_CAL, qml='PRONORTE/SAF/2024_2025_maiz.qml', fuente=F_G3),
-    dict(id='calor_cana_2425', nombre='Concentración relativa de caña de azúcar 2024/25', grupo=G_CAL, qml='PRONORTE/SAF/2024_2025_ca#U00f1a.qml', fuente=F_G3),
-    dict(id='calor_barbecho_2425', nombre='Concentración relativa de barbecho 2024/25', grupo=G_CAL, qml='PRONORTE/SAF/2024_2025_barbecho.qml', fuente=F_G3),
-    dict(id='calor_rabd_2425', nombre='Concentración relativa de residuos agroindustriales para biodiésel (RABD) 2024/25', grupo=G_CAL, qml='PRONORTE/SAF/2024_2025_RABD.qml', fuente=F_G3),
-    dict(id='calor_rabe_2425', nombre='Concentración relativa de residuos agroindustriales para bioetanol (RABE) 2024/25', grupo=G_CAL, qml='PRONORTE/SAF/2024_2025_RABE.qml', fuente=F_G3),
-    dict(id='calor_raleg_2425', nombre='Concentración relativa de residuos agroindustriales asociados a legumbres (RALEG) 2024/25', grupo=G_CAL, qml='PRONORTE/SAF/2024_2025_RALEG.qml', fuente=F_G3),
-    dict(id='area_potencial_neta', nombre='Área potencial neta', grupo=G_APT, qml='PRONORTE/SAF/area_potencial_SAF.qml', fuente=F_G7),
-    dict(id='aptitud_maiz_2425', nombre='Maíz 2024/25 apto y no apto SAF', grupo=G_APT, qml='PRONORTE/SAF/aptitud_maiz_20242025.qml', fuente=F_G7,
+    dict(id='calor_maiz_2425', nombre='Concentración relativa de maíz 2024/25', grupo=G_MAI, qml='PRONORTE/SAF/2024_2025_maiz.qml', fuente=F_G3),
+    dict(id='calor_cana_2425', nombre='Concentración relativa de caña de azúcar 2024/25', grupo=G_CAN, qml='PRONORTE/SAF/2024_2025_ca#U00f1a.qml', fuente=F_G3),
+    dict(id='calor_barbecho_2425', nombre='Concentración relativa de barbecho 2024/25', grupo=G_BAR, qml='PRONORTE/SAF/2024_2025_barbecho.qml', fuente=F_G3),
+    dict(id='calor_rabd_2425', nombre='Concentración relativa de residuos agroindustriales para biodiésel (RABD) 2024/25', grupo=G_OTR, qml='PRONORTE/SAF/2024_2025_RABD.qml', fuente=F_G3),
+    dict(id='calor_rabe_2425', nombre='Concentración relativa de residuos agroindustriales para bioetanol (RABE) 2024/25', grupo=G_OTR, qml='PRONORTE/SAF/2024_2025_RABE.qml', fuente=F_G3),
+    dict(id='calor_raleg_2425', nombre='Concentración relativa de residuos agroindustriales asociados a legumbres (RALEG) 2024/25', grupo=G_OTR, qml='PRONORTE/SAF/2024_2025_RALEG.qml', fuente=F_G3),
+    dict(id='area_potencial_neta', nombre='Área potencial neta', grupo=G_APN, qml='PRONORTE/SAF/area_potencial_SAF.qml', fuente=F_G7),
+    dict(id='aptitud_maiz_2425', nombre='Maíz 2024/25 apto y no apto SAF', grupo=G_MAI, qml='PRONORTE/SAF/aptitud_maiz_20242025.qml', fuente=F_G7,
          etiquetas={3: 'Maíz probablemente no apto SAF'}),
-    dict(id='aptitud_cana_2425', nombre='Caña de azúcar 2024/25 apta y no apta SAF', grupo=G_APT, qml='PRONORTE/SAF/aptitud_cana_2425.qml', fuente=F_G7),
-    dict(id='aptitud_barbecho_inv24', nombre='Barbecho de invierno 2024 en el área potencial neta', grupo=G_APT,
+    dict(id='aptitud_cana_2425', nombre='Caña de azúcar 2024/25 apta y no apta SAF', grupo=G_CAN, qml='PRONORTE/SAF/aptitud_cana_2425.qml', fuente=F_G7),
+    dict(id='aptitud_barbecho_inv24', nombre='Barbecho de invierno 2024 en el área potencial neta', grupo=G_BAR,
          qml='PRONORTE/SAF/aptitud_barbecho_inv24.qml', fuente=F_G7),
-    dict(id='aptitud_residuos_forestales', nombre='Residuos forestales con gestión sostenible: aptitud SAF', grupo=G_APT,
+    dict(id='aptitud_residuos_forestales', nombre='Residuos forestales con gestión sostenible: aptitud SAF', grupo=G_FOR,
          qml='PRONORTE/SAF/aptitud_residuos_bosque.qml', fuente=F_G7,
          etiquetas={4: 'No apta · Área natural protegida (ANP) con bosque nativo'}),
     # --- v1.2: INTA (IDERA: 0103 Actividad agropecuaria y 0504 Edafología) ---
@@ -672,7 +723,8 @@ for r in RASTERES:
     c = {'id': r['id'], 'nombre_visible': r['nombre'], 'grupo': r['grupo'], 'tipo': 'raster', 'url': url,
          'visible_inicial': False, 'opacidad_inicial': 0.85, 'fuente': r['fuente'],
          'estilo': estilo_raster(ruta_qml(r['qml']), r.get('etiquetas'), r.get('clases_exactas', False))}
-    if r['grupo'] == G_CAL:
+    if r['id'] in ORDEN_PANEL: c['orden_panel'] = ORDEN_PANEL[r['id']]
+    if r['id'].startswith('calor_'):
         c['consultable'] = False   # mapas de calor: sin dato al hacer clic (decisión del usuario, 11/12)
     cfg_rasteres.append(c)
     resumen.append(f"{r['id']:28s} ráster   {os.path.getsize(os.path.join(VISOR, url))/1e6:6.2f} MB  estilo={c['estilo']['tipo']}")
@@ -687,7 +739,7 @@ ruta_cfg = os.path.join(VISOR, 'config-capas.json')
 cfg = json.load(open(ruta_cfg, encoding='utf-8'))
 nuevo = {
     '_LEEME': cfg.get('_LEEME'),
-    'proyecto': {**cfg['proyecto'], 'titulo': 'Geovisualizador PRONORTE v1.3'},
+    'proyecto': {**cfg['proyecto'], 'titulo': 'Geovisualizador PRONORTE v1.4'},
     'mapas_base': cfg['mapas_base'],
     '_grupos': 'Carpetas del panel, en este orden. Una «/» arma subcarpetas. abierto: false = carpeta plegada al abrir el visor.',
     'grupos': [{'ruta': g, 'abierto': False} for g in GRUPOS],
