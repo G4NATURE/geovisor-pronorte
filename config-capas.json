@@ -1,7 +1,7 @@
 {
  "_LEEME": "Catálogo de capas del geovisualizador PRONORTE. Este es el ÚNICO archivo que hay que tocar para agregar, quitar o cambiar capas, colores y alias. Las claves que empiezan con guion bajo (_) son comentarios: el visor las ignora. Ver README.md, sección 6.",
  "proyecto": {
-  "titulo": "Geovisualizador PRONORTE v1.3",
+  "titulo": "Geovisualizador PRONORTE v1.4",
   "subtitulo": "",
   "_vista_inicial": "Extensión que se muestra al abrir el visor y al tocar el botón de casa. [[latitud sur, longitud oeste], [latitud norte, longitud este]]. Ahora: provincia de Salta.",
   "vista_inicial": [
@@ -52,19 +52,31 @@
    "abierto": false
   },
   {
-   "ruta": "PRONORTE/SAF/Potenciales actores SAF",
+   "ruta": "PRONORTE/SAF/Área potencial neta",
    "abierto": false
   },
   {
-   "ruta": "PRONORTE/SAF/Idoneidad de parcelas",
+   "ruta": "PRONORTE/SAF/Potenciales actores",
    "abierto": false
   },
   {
-   "ruta": "PRONORTE/SAF/Mapas de calor",
+   "ruta": "PRONORTE/SAF/Maíz",
    "abierto": false
   },
   {
-   "ruta": "PRONORTE/SAF/Aptitud SAF",
+   "ruta": "PRONORTE/SAF/Caña de azúcar",
+   "abierto": false
+  },
+  {
+   "ruta": "PRONORTE/SAF/Barbecho",
+   "abierto": false
+  },
+  {
+   "ruta": "PRONORTE/SAF/Residuos forestales con gestión sostenible",
+   "abierto": false
+  },
+  {
+   "ruta": "PRONORTE/SAF/Otras biomasas",
    "abierto": false
   },
   {
@@ -643,7 +655,7 @@
   {
    "id": "aptitud_residuos_forestales",
    "nombre_visible": "Residuos forestales con gestión sostenible: aptitud SAF",
-   "grupo": "PRONORTE/SAF/Aptitud SAF",
+   "grupo": "PRONORTE/SAF/Residuos forestales con gestión sostenible",
    "tipo": "raster",
    "url": "datos/aptitud_residuos_forestales.tif",
    "visible_inicial": false,
@@ -678,12 +690,13 @@
       "etiqueta": "No apta · Bosque 2007 perdido 2008–2025 (Cat. II y APC)"
      }
     ]
-   }
+   },
+   "orden_panel": 1
   },
   {
    "id": "aptitud_barbecho_inv24",
    "nombre_visible": "Barbecho de invierno 2024 en el área potencial neta",
-   "grupo": "PRONORTE/SAF/Aptitud SAF",
+   "grupo": "PRONORTE/SAF/Barbecho",
    "tipo": "raster",
    "url": "datos/aptitud_barbecho_inv24.tif",
    "visible_inicial": false,
@@ -708,12 +721,13 @@
       "etiqueta": "Barbecho de invierno fuera del área potencial neta"
      }
     ]
-   }
+   },
+   "orden_panel": 2
   },
   {
    "id": "aptitud_cana_2425",
    "nombre_visible": "Caña de azúcar 2024/25 apta y no apta SAF",
-   "grupo": "PRONORTE/SAF/Aptitud SAF",
+   "grupo": "PRONORTE/SAF/Caña de azúcar",
    "tipo": "raster",
    "url": "datos/aptitud_cana_2425.tif",
    "visible_inicial": false,
@@ -738,12 +752,13 @@
       "etiqueta": "Caña no apta SAF (pérdida de vegetación 2008-2025)"
      }
     ]
-   }
+   },
+   "orden_panel": 1
   },
   {
    "id": "aptitud_maiz_2425",
    "nombre_visible": "Maíz 2024/25 apto y no apto SAF",
-   "grupo": "PRONORTE/SAF/Aptitud SAF",
+   "grupo": "PRONORTE/SAF/Maíz",
    "tipo": "raster",
    "url": "datos/aptitud_maiz_2425.tif",
    "visible_inicial": false,
@@ -768,12 +783,13 @@
       "etiqueta": "Maíz probablemente no apto SAF"
      }
     ]
-   }
+   },
+   "orden_panel": 1
   },
   {
    "id": "area_potencial_neta",
    "nombre_visible": "Área potencial neta",
-   "grupo": "PRONORTE/SAF/Aptitud SAF",
+   "grupo": "PRONORTE/SAF/Área potencial neta",
    "tipo": "raster",
    "url": "datos/area_potencial_neta.tif",
    "visible_inicial": false,
@@ -788,12 +804,13 @@
       "etiqueta": "Área potencial neta"
      }
     ]
-   }
+   },
+   "orden_panel": 1
   },
   {
    "id": "calor_raleg_2425",
    "nombre_visible": "Concentración relativa de residuos agroindustriales asociados a legumbres (RALEG) 2024/25",
-   "grupo": "PRONORTE/SAF/Mapas de calor",
+   "grupo": "PRONORTE/SAF/Otras biomasas",
    "tipo": "raster",
    "url": "datos/calor_raleg_2425.tif",
    "visible_inicial": false,
@@ -843,12 +860,13 @@
     ],
     "decimales": 0
    },
+   "orden_panel": 3,
    "consultable": false
   },
   {
    "id": "calor_rabe_2425",
    "nombre_visible": "Concentración relativa de residuos agroindustriales para bioetanol (RABE) 2024/25",
-   "grupo": "PRONORTE/SAF/Mapas de calor",
+   "grupo": "PRONORTE/SAF/Otras biomasas",
    "tipo": "raster",
    "url": "datos/calor_rabe_2425.tif",
    "visible_inicial": false,
@@ -898,12 +916,13 @@
     ],
     "decimales": 0
    },
+   "orden_panel": 2,
    "consultable": false
   },
   {
    "id": "calor_rabd_2425",
    "nombre_visible": "Concentración relativa de residuos agroindustriales para biodiésel (RABD) 2024/25",
-   "grupo": "PRONORTE/SAF/Mapas de calor",
+   "grupo": "PRONORTE/SAF/Otras biomasas",
    "tipo": "raster",
    "url": "datos/calor_rabd_2425.tif",
    "visible_inicial": false,
@@ -937,12 +956,13 @@
     ],
     "decimales": 0
    },
+   "orden_panel": 1,
    "consultable": false
   },
   {
    "id": "calor_barbecho_2425",
    "nombre_visible": "Concentración relativa de barbecho 2024/25",
-   "grupo": "PRONORTE/SAF/Mapas de calor",
+   "grupo": "PRONORTE/SAF/Barbecho",
    "tipo": "raster",
    "url": "datos/calor_barbecho_2425.tif",
    "visible_inicial": false,
@@ -964,12 +984,13 @@
     ],
     "decimales": 0
    },
+   "orden_panel": 1,
    "consultable": false
   },
   {
    "id": "calor_cana_2425",
    "nombre_visible": "Concentración relativa de caña de azúcar 2024/25",
-   "grupo": "PRONORTE/SAF/Mapas de calor",
+   "grupo": "PRONORTE/SAF/Caña de azúcar",
    "tipo": "raster",
    "url": "datos/calor_cana_2425.tif",
    "visible_inicial": false,
@@ -1019,12 +1040,13 @@
     ],
     "decimales": 0
    },
+   "orden_panel": 3,
    "consultable": false
   },
   {
    "id": "calor_maiz_2425",
    "nombre_visible": "Concentración relativa de maíz 2024/25",
-   "grupo": "PRONORTE/SAF/Mapas de calor",
+   "grupo": "PRONORTE/SAF/Maíz",
    "tipo": "raster",
    "url": "datos/calor_maiz_2425.tif",
    "visible_inicial": false,
@@ -1074,7 +1096,638 @@
     ],
     "decimales": 0
    },
+   "orden_panel": 3,
    "consultable": false
+  },
+  {
+   "id": "g8_cana_opt",
+   "nombre_visible": "Litros de SAF de caña de azúcar por municipio: escenario optimista",
+   "grupo": "PRONORTE/SAF/Caña de azúcar",
+   "tipo": "vector",
+   "geometria": "poligono",
+   "url": "datos/g8_cana_municipio.fgb",
+   "visible_inicial": false,
+   "opacidad_inicial": 1,
+   "carga": "completa",
+   "fuente": "Fundación PRONORTE, Entregable G8 (2026, preliminar): litros de SAF por año sobre la caña apta SAF 2024/25. Convencional = zafra 2025; pesimista y optimista = mínimo y máximo 2021–2025 (Centro Azucarero Argentino). Techo referencial con rendimientos de la OACI.",
+   "estilo": {
+    "tipo": "graduado",
+    "campo": "opt_lsaf_total_l",
+    "rangos": [
+     {
+      "min": 0.0,
+      "max": 0.0,
+      "etiqueta": "Sin producción (0 L)",
+      "color_borde": "#9A9A9A",
+      "ancho_borde": 1.1,
+      "sin_relleno": true
+     },
+     {
+      "min": 0.0,
+      "max": 2951327.0,
+      "etiqueta": "Hasta 2,95 M L",
+      "color": "#FCC991",
+      "color_borde": "#646464",
+      "ancho_borde": 1.1,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "min": 2951327.0,
+      "max": 7512678.0,
+      "etiqueta": "2,95 – 7,51 M L",
+      "color": "#FDB048",
+      "color_borde": "#646464",
+      "ancho_borde": 1.1,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "min": 7512678.0,
+      "max": 23241520.0,
+      "etiqueta": "7,51 – 23,2 M L",
+      "color": "#FE9700",
+      "color_borde": "#646464",
+      "ancho_borde": 1.1,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "min": 23241520.0,
+      "max": 47263421.0,
+      "etiqueta": "23,2 – 47,3 M L",
+      "color": "#C57500",
+      "color_borde": "#646464",
+      "ancho_borde": 1.1,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "min": 47263421.0,
+      "max": 55185552.0,
+      "etiqueta": "47,3 – 55,2 M L",
+      "color": "#8C5300",
+      "color_borde": "#646464",
+      "ancho_borde": 1.1,
+      "opacidad_relleno": 1.0
+     }
+    ]
+   },
+   "campos": {
+    "departamento": {
+     "alias": "Departamento",
+     "orden": 1
+    },
+    "sup_apta_ha": {
+     "alias": "Caña apta SAF 2024/25",
+     "orden": 2,
+     "unidad": "ha",
+     "decimales": 0
+    },
+    "opt_lsaf_alcohol_l": {
+     "alias": "SAF a partir del alcohol de caña (ATJ)",
+     "orden": 3,
+     "unidad": "L/año",
+     "decimales": 0
+    },
+    "opt_lsaf_rac_l": {
+     "alias": "SAF a partir de los residuos agrícolas de cosecha (RAC, FT)",
+     "orden": 4,
+     "unidad": "L/año",
+     "decimales": 0
+    },
+    "opt_lsaf_total_l": {
+     "alias": "SAF total",
+     "orden": 5,
+     "unidad": "L/año",
+     "decimales": 0
+    }
+   },
+   "popup": {
+    "titulo": "{municipio}"
+   },
+   "orden_panel": 6
+  },
+  {
+   "id": "g8_cana_pes",
+   "nombre_visible": "Litros de SAF de caña de azúcar por municipio: escenario pesimista",
+   "grupo": "PRONORTE/SAF/Caña de azúcar",
+   "tipo": "vector",
+   "geometria": "poligono",
+   "url": "datos/g8_cana_municipio.fgb",
+   "visible_inicial": false,
+   "opacidad_inicial": 1,
+   "carga": "completa",
+   "fuente": "Fundación PRONORTE, Entregable G8 (2026, preliminar): litros de SAF por año sobre la caña apta SAF 2024/25. Convencional = zafra 2025; pesimista y optimista = mínimo y máximo 2021–2025 (Centro Azucarero Argentino). Techo referencial con rendimientos de la OACI.",
+   "estilo": {
+    "tipo": "graduado",
+    "campo": "pes_lsaf_total_l",
+    "rangos": [
+     {
+      "min": 0.0,
+      "max": 0.0,
+      "etiqueta": "Sin producción (0 L)",
+      "color_borde": "#9A9A9A",
+      "ancho_borde": 1.1,
+      "sin_relleno": true
+     },
+     {
+      "min": 0.0,
+      "max": 2951327.0,
+      "etiqueta": "Hasta 2,95 M L",
+      "color": "#F8AAE5",
+      "color_borde": "#646464",
+      "ancho_borde": 1.1,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "min": 2951327.0,
+      "max": 7512678.0,
+      "etiqueta": "2,95 – 7,51 M L",
+      "color": "#EB67B0",
+      "color_borde": "#646464",
+      "ancho_borde": 1.1,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "min": 7512678.0,
+      "max": 23241520.0,
+      "etiqueta": "7,51 – 23,2 M L",
+      "color": "#DD237B",
+      "color_borde": "#646464",
+      "ancho_borde": 1.1,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "min": 23241520.0,
+      "max": 47263421.0,
+      "etiqueta": "23,2 – 47,3 M L",
+      "color": "#AC1B60",
+      "color_borde": "#646464",
+      "ancho_borde": 1.1,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "min": 47263421.0,
+      "max": 55185552.0,
+      "etiqueta": "47,3 – 55,2 M L",
+      "color": "#7A1344",
+      "color_borde": "#646464",
+      "ancho_borde": 1.1,
+      "opacidad_relleno": 1.0
+     }
+    ]
+   },
+   "campos": {
+    "departamento": {
+     "alias": "Departamento",
+     "orden": 1
+    },
+    "sup_apta_ha": {
+     "alias": "Caña apta SAF 2024/25",
+     "orden": 2,
+     "unidad": "ha",
+     "decimales": 0
+    },
+    "pes_lsaf_alcohol_l": {
+     "alias": "SAF a partir del alcohol de caña (ATJ)",
+     "orden": 3,
+     "unidad": "L/año",
+     "decimales": 0
+    },
+    "pes_lsaf_rac_l": {
+     "alias": "SAF a partir de los residuos agrícolas de cosecha (RAC, FT)",
+     "orden": 4,
+     "unidad": "L/año",
+     "decimales": 0
+    },
+    "pes_lsaf_total_l": {
+     "alias": "SAF total",
+     "orden": 5,
+     "unidad": "L/año",
+     "decimales": 0
+    }
+   },
+   "popup": {
+    "titulo": "{municipio}"
+   },
+   "orden_panel": 5
+  },
+  {
+   "id": "g8_cana_conv",
+   "nombre_visible": "Litros de SAF de caña de azúcar por municipio: escenario convencional",
+   "grupo": "PRONORTE/SAF/Caña de azúcar",
+   "tipo": "vector",
+   "geometria": "poligono",
+   "url": "datos/g8_cana_municipio.fgb",
+   "visible_inicial": false,
+   "opacidad_inicial": 1,
+   "carga": "completa",
+   "fuente": "Fundación PRONORTE, Entregable G8 (2026, preliminar): litros de SAF por año sobre la caña apta SAF 2024/25. Convencional = zafra 2025; pesimista y optimista = mínimo y máximo 2021–2025 (Centro Azucarero Argentino). Techo referencial con rendimientos de la OACI.",
+   "estilo": {
+    "tipo": "graduado",
+    "campo": "conv_lsaf_total_l",
+    "rangos": [
+     {
+      "min": 0.0,
+      "max": 0.0,
+      "etiqueta": "Sin producción (0 L)",
+      "color_borde": "#9A9A9A",
+      "ancho_borde": 1.1,
+      "sin_relleno": true
+     },
+     {
+      "min": 0.0,
+      "max": 2951327.0,
+      "etiqueta": "Hasta 2,95 M L",
+      "color": "#B6E3E7",
+      "color_borde": "#646464",
+      "ancho_borde": 1.1,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "min": 2951327.0,
+      "max": 7512678.0,
+      "etiqueta": "2,95 – 7,51 M L",
+      "color": "#5BC2C4",
+      "color_borde": "#646464",
+      "ancho_borde": 1.1,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "min": 7512678.0,
+      "max": 23241520.0,
+      "etiqueta": "7,51 – 23,2 M L",
+      "color": "#00A1A1",
+      "color_borde": "#646464",
+      "ancho_borde": 1.1,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "min": 23241520.0,
+      "max": 47263421.0,
+      "etiqueta": "23,2 – 47,3 M L",
+      "color": "#007D7D",
+      "color_borde": "#646464",
+      "ancho_borde": 1.1,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "min": 47263421.0,
+      "max": 55185552.0,
+      "etiqueta": "47,3 – 55,2 M L",
+      "color": "#005959",
+      "color_borde": "#646464",
+      "ancho_borde": 1.1,
+      "opacidad_relleno": 1.0
+     }
+    ]
+   },
+   "campos": {
+    "departamento": {
+     "alias": "Departamento",
+     "orden": 1
+    },
+    "sup_apta_ha": {
+     "alias": "Caña apta SAF 2024/25",
+     "orden": 2,
+     "unidad": "ha",
+     "decimales": 0
+    },
+    "conv_lsaf_alcohol_l": {
+     "alias": "SAF a partir del alcohol de caña (ATJ)",
+     "orden": 3,
+     "unidad": "L/año",
+     "decimales": 0
+    },
+    "conv_lsaf_rac_l": {
+     "alias": "SAF a partir de los residuos agrícolas de cosecha (RAC, FT)",
+     "orden": 4,
+     "unidad": "L/año",
+     "decimales": 0
+    },
+    "conv_lsaf_total_l": {
+     "alias": "SAF total",
+     "orden": 5,
+     "unidad": "L/año",
+     "decimales": 0
+    }
+   },
+   "popup": {
+    "titulo": "{municipio}"
+   },
+   "orden_panel": 4
+  },
+  {
+   "id": "g8_maiz_opt",
+   "nombre_visible": "Litros de SAF de maíz por municipio: escenario optimista",
+   "grupo": "PRONORTE/SAF/Maíz",
+   "tipo": "vector",
+   "geometria": "poligono",
+   "url": "datos/g8_maiz_municipio.fgb",
+   "visible_inicial": false,
+   "opacidad_inicial": 1,
+   "carga": "completa",
+   "fuente": "Fundación PRONORTE, Entregable G8 (2026, preliminar): litros de SAF por año sobre el maíz apto SAF 2024/25. Convencional = rendimiento 2024/25; pesimista y optimista = mínimo y máximo 2020/21–2024/25 (SAGyP). Techo referencial con rendimientos de la OACI.",
+   "estilo": {
+    "tipo": "graduado",
+    "campo": "opt_lsaf_total_l",
+    "rangos": [
+     {
+      "min": 0.0,
+      "max": 0.0,
+      "etiqueta": "Sin producción (0 L)",
+      "color_borde": "#9A9A9A",
+      "ancho_borde": 1.1,
+      "sin_relleno": true
+     },
+     {
+      "min": 0.0,
+      "max": 3018171.0,
+      "etiqueta": "Hasta 3,02 M L",
+      "color": "#FCC991",
+      "color_borde": "#646464",
+      "ancho_borde": 1.1,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "min": 3018171.0,
+      "max": 9362234.0,
+      "etiqueta": "3,02 – 9,36 M L",
+      "color": "#FDB048",
+      "color_borde": "#646464",
+      "ancho_borde": 1.1,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "min": 9362234.0,
+      "max": 17296404.0,
+      "etiqueta": "9,36 – 17,3 M L",
+      "color": "#FE9700",
+      "color_borde": "#646464",
+      "ancho_borde": 1.1,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "min": 17296404.0,
+      "max": 62858964.0,
+      "etiqueta": "17,3 – 62,9 M L",
+      "color": "#C57500",
+      "color_borde": "#646464",
+      "ancho_borde": 1.1,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "min": 62858964.0,
+      "max": 96985382.0,
+      "etiqueta": "62,9 – 97,0 M L",
+      "color": "#8C5300",
+      "color_borde": "#646464",
+      "ancho_borde": 1.1,
+      "opacidad_relleno": 1.0
+     }
+    ]
+   },
+   "campos": {
+    "departamento": {
+     "alias": "Departamento",
+     "orden": 1
+    },
+    "sup_apta_ha": {
+     "alias": "Maíz apto SAF 2024/25",
+     "orden": 2,
+     "unidad": "ha",
+     "decimales": 0
+    },
+    "opt_lsaf_grano_l": {
+     "alias": "SAF a partir del grano (ATJ)",
+     "orden": 3,
+     "unidad": "L/año",
+     "decimales": 0
+    },
+    "opt_lsaf_rastrojo_l": {
+     "alias": "SAF a partir del rastrojo (FT)",
+     "orden": 4,
+     "unidad": "L/año",
+     "decimales": 0
+    },
+    "opt_lsaf_total_l": {
+     "alias": "SAF total",
+     "orden": 5,
+     "unidad": "L/año",
+     "decimales": 0
+    }
+   },
+   "popup": {
+    "titulo": "{municipio}"
+   },
+   "orden_panel": 6
+  },
+  {
+   "id": "g8_maiz_pes",
+   "nombre_visible": "Litros de SAF de maíz por municipio: escenario pesimista",
+   "grupo": "PRONORTE/SAF/Maíz",
+   "tipo": "vector",
+   "geometria": "poligono",
+   "url": "datos/g8_maiz_municipio.fgb",
+   "visible_inicial": false,
+   "opacidad_inicial": 1,
+   "carga": "completa",
+   "fuente": "Fundación PRONORTE, Entregable G8 (2026, preliminar): litros de SAF por año sobre el maíz apto SAF 2024/25. Convencional = rendimiento 2024/25; pesimista y optimista = mínimo y máximo 2020/21–2024/25 (SAGyP). Techo referencial con rendimientos de la OACI.",
+   "estilo": {
+    "tipo": "graduado",
+    "campo": "pes_lsaf_total_l",
+    "rangos": [
+     {
+      "min": 0.0,
+      "max": 0.0,
+      "etiqueta": "Sin producción (0 L)",
+      "color_borde": "#9A9A9A",
+      "ancho_borde": 1.1,
+      "sin_relleno": true
+     },
+     {
+      "min": 0.0,
+      "max": 3018171.0,
+      "etiqueta": "Hasta 3,02 M L",
+      "color": "#F8AAE5",
+      "color_borde": "#646464",
+      "ancho_borde": 1.1,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "min": 3018171.0,
+      "max": 9362234.0,
+      "etiqueta": "3,02 – 9,36 M L",
+      "color": "#EB67B0",
+      "color_borde": "#646464",
+      "ancho_borde": 1.1,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "min": 9362234.0,
+      "max": 17296404.0,
+      "etiqueta": "9,36 – 17,3 M L",
+      "color": "#DD237B",
+      "color_borde": "#646464",
+      "ancho_borde": 1.1,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "min": 17296404.0,
+      "max": 62858964.0,
+      "etiqueta": "17,3 – 62,9 M L",
+      "color": "#AC1B60",
+      "color_borde": "#646464",
+      "ancho_borde": 1.1,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "min": 62858964.0,
+      "max": 96985382.0,
+      "etiqueta": "62,9 – 97,0 M L",
+      "color": "#7A1344",
+      "color_borde": "#646464",
+      "ancho_borde": 1.1,
+      "opacidad_relleno": 1.0
+     }
+    ]
+   },
+   "campos": {
+    "departamento": {
+     "alias": "Departamento",
+     "orden": 1
+    },
+    "sup_apta_ha": {
+     "alias": "Maíz apto SAF 2024/25",
+     "orden": 2,
+     "unidad": "ha",
+     "decimales": 0
+    },
+    "pes_lsaf_grano_l": {
+     "alias": "SAF a partir del grano (ATJ)",
+     "orden": 3,
+     "unidad": "L/año",
+     "decimales": 0
+    },
+    "pes_lsaf_rastrojo_l": {
+     "alias": "SAF a partir del rastrojo (FT)",
+     "orden": 4,
+     "unidad": "L/año",
+     "decimales": 0
+    },
+    "pes_lsaf_total_l": {
+     "alias": "SAF total",
+     "orden": 5,
+     "unidad": "L/año",
+     "decimales": 0
+    }
+   },
+   "popup": {
+    "titulo": "{municipio}"
+   },
+   "orden_panel": 5
+  },
+  {
+   "id": "g8_maiz_conv",
+   "nombre_visible": "Litros de SAF de maíz por municipio: escenario convencional",
+   "grupo": "PRONORTE/SAF/Maíz",
+   "tipo": "vector",
+   "geometria": "poligono",
+   "url": "datos/g8_maiz_municipio.fgb",
+   "visible_inicial": false,
+   "opacidad_inicial": 1,
+   "carga": "completa",
+   "fuente": "Fundación PRONORTE, Entregable G8 (2026, preliminar): litros de SAF por año sobre el maíz apto SAF 2024/25. Convencional = rendimiento 2024/25; pesimista y optimista = mínimo y máximo 2020/21–2024/25 (SAGyP). Techo referencial con rendimientos de la OACI.",
+   "estilo": {
+    "tipo": "graduado",
+    "campo": "conv_lsaf_total_l",
+    "rangos": [
+     {
+      "min": 0.0,
+      "max": 0.0,
+      "etiqueta": "Sin producción (0 L)",
+      "color_borde": "#9A9A9A",
+      "ancho_borde": 1.1,
+      "sin_relleno": true
+     },
+     {
+      "min": 0.0,
+      "max": 3018171.0,
+      "etiqueta": "Hasta 3,02 M L",
+      "color": "#B6E3E7",
+      "color_borde": "#646464",
+      "ancho_borde": 1.1,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "min": 3018171.0,
+      "max": 9362234.0,
+      "etiqueta": "3,02 – 9,36 M L",
+      "color": "#5BC2C4",
+      "color_borde": "#646464",
+      "ancho_borde": 1.1,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "min": 9362234.0,
+      "max": 17296404.0,
+      "etiqueta": "9,36 – 17,3 M L",
+      "color": "#00A1A1",
+      "color_borde": "#646464",
+      "ancho_borde": 1.1,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "min": 17296404.0,
+      "max": 62858964.0,
+      "etiqueta": "17,3 – 62,9 M L",
+      "color": "#007D7D",
+      "color_borde": "#646464",
+      "ancho_borde": 1.1,
+      "opacidad_relleno": 1.0
+     },
+     {
+      "min": 62858964.0,
+      "max": 96985382.0,
+      "etiqueta": "62,9 – 97,0 M L",
+      "color": "#005959",
+      "color_borde": "#646464",
+      "ancho_borde": 1.1,
+      "opacidad_relleno": 1.0
+     }
+    ]
+   },
+   "campos": {
+    "departamento": {
+     "alias": "Departamento",
+     "orden": 1
+    },
+    "sup_apta_ha": {
+     "alias": "Maíz apto SAF 2024/25",
+     "orden": 2,
+     "unidad": "ha",
+     "decimales": 0
+    },
+    "conv_lsaf_grano_l": {
+     "alias": "SAF a partir del grano (ATJ)",
+     "orden": 3,
+     "unidad": "L/año",
+     "decimales": 0
+    },
+    "conv_lsaf_rastrojo_l": {
+     "alias": "SAF a partir del rastrojo (FT)",
+     "orden": 4,
+     "unidad": "L/año",
+     "decimales": 0
+    },
+    "conv_lsaf_total_l": {
+     "alias": "SAF total",
+     "orden": 5,
+     "unidad": "L/año",
+     "decimales": 0
+    }
+   },
+   "popup": {
+    "titulo": "{municipio}"
+   },
+   "orden_panel": 4
   },
   {
    "id": "desocupacion_18_29",
@@ -1192,7 +1845,7 @@
   {
    "id": "saf_idoneidad_cana",
    "nombre_visible": "Idoneidad de parcelas para caña de azúcar",
-   "grupo": "PRONORTE/SAF/Idoneidad de parcelas",
+   "grupo": "PRONORTE/SAF/Caña de azúcar",
    "tipo": "vector",
    "geometria": "poligono",
    "url": "datos/saf_idoneidad_cana.fgb",
@@ -1293,12 +1946,13 @@
    },
    "popup": {
     "titulo": "{cat_g7} · {cumplim}"
-   }
+   },
+   "orden_panel": 2
   },
   {
    "id": "saf_idoneidad_maiz",
    "nombre_visible": "Idoneidad de parcelas para maíz",
-   "grupo": "PRONORTE/SAF/Idoneidad de parcelas",
+   "grupo": "PRONORTE/SAF/Maíz",
    "tipo": "vector",
    "geometria": "poligono",
    "url": "datos/saf_idoneidad_maiz.fgb",
@@ -1411,7 +2065,8 @@
    },
    "popup": {
     "titulo": "{cat_g7} · {cumplim}"
-   }
+   },
+   "orden_panel": 2
   },
   {
    "id": "desocupacion_total",
@@ -6539,7 +7194,7 @@
   {
    "id": "actores_otros",
    "nombre_visible": "Otros actores",
-   "grupo": "PRONORTE/SAF/Potenciales actores SAF",
+   "grupo": "PRONORTE/SAF/Potenciales actores",
    "tipo": "vector",
    "geometria": "punto",
    "url": "datos/actores_otros.fgb",
@@ -6653,12 +7308,13 @@
      "sigla"
     ],
     "etiqueta": "{nombre_org}"
-   }
+   },
+   "orden_panel": 2
   },
   {
    "id": "actores_forestoindustrial",
    "nombre_visible": "Sector forestal y forestoindustrial",
-   "grupo": "PRONORTE/SAF/Potenciales actores SAF",
+   "grupo": "PRONORTE/SAF/Potenciales actores",
    "tipo": "vector",
    "geometria": "punto",
    "url": "datos/actores_forestoindustrial.fgb",
@@ -6721,7 +7377,8 @@
      "alias": "Tipo de actor",
      "orden": 1
     }
-   }
+   },
+   "orden_panel": 1
   }
  ],
  "_ejemplos_de_estilo": {

@@ -4,7 +4,8 @@ Guía de mantenimiento del visor: cómo está armado, cómo se agregan, editan y
 
 La página, las capas vectoriales y los rásteres (COG) se publican en **GitHub Pages**, desde la carpeta `datos/`. Un ráster de 25 MB o más tendría que ir a **Cloudflare R2** (secciones 4 y 5).
 
-> **Estado: versión 1.3 (11/12/2026), con capas vectoriales, rásteres SAF, rásteres del INTA y orden de capas elegido por el usuario.**
+> **Estado: versión 1.4 (16/12/2026), con capas vectoriales, rásteres SAF, rásteres del INTA, orden de capas elegido por el usuario y litros de SAF por municipio (Entregable G8).**
+> - v1.4: carpeta PRONORTE → SAF organizada por biomasa y 6 capas nuevas de litros de SAF por municipio (maíz y caña de azúcar, 3 escenarios cada uno), a partir de `G8_SAF_produccion.gpkg`.
 > - v1.3: bloque «Capas encendidas» arriba del panel, con flechas para subir o bajar cada capa encendida (también rásteres sobre vectores) y una cruz para apagarla.
 > - v1.2: 6 rásteres del INTA en `datos/` (17,8 MB): cultivos de verano 2024/25 e invierno 2024 (Mapa Nacional de Cultivos) en Industria y servicios → Actividad agropecuaria, y textura del suelo a 0–15, 15–30, 30–60 y 60–100 cm en Geografía física → Edafología.
 > - 11 rásteres COG en `datos/` (102 MB; el mayor, 17,4 MB): 6 mapas de calor (maíz, caña, barbecho, RABD, RABE, RALEG) y 5 de aptitud (área potencial neta, maíz, caña, barbecho y residuos forestales), en PRONORTE → SAF. Todos van en GitHub: ninguno llega a 25 MB, así que por ahora no hace falta R2.
@@ -339,6 +340,14 @@ Esa URL es la que corresponde al campo «Enlace» reservado en las fichas de met
 ---
 
 ## 10. Decisiones tomadas y pendientes
+
+**Versión 1.4 (16/12/2026):**
+
+- PRONORTE → SAF reorganizado por biomasa (decisión del usuario, 15/12): Área potencial neta; Potenciales actores; Maíz; Caña de azúcar; Barbecho; Residuos forestales con gestión sostenible; Otras biomasas (mapas de calor de RABD, RABE y RALEG). Se eliminaron las carpetas «Idoneidad de parcelas», «Mapas de calor» y «Aptitud SAF».
+- Entregable G8 (`G8_SAF_produccion.gpkg`, preliminar): solo las capas por municipio con escenarios. Dos archivos nuevos en `datos/`: `g8_maiz_municipio.fgb` y `g8_cana_municipio.fgb` (60 municipios, 1,2 MB cada uno). Cada uno se muestra en tres entradas, una por escenario (convencional, pesimista y optimista), coloreadas por los litros de SAF totales con los `.qml` de G8 (rampas turquesa, magenta y naranja; cortes comunes a los tres escenarios). La ficha muestra departamento, superficie apta y los litros por ruta (grano o alcohol por ATJ; rastrojo o RAC por FT) y el total del escenario.
+- `orden_panel` (nuevo, opcional) en `config-capas.json`: número que fija el orden de las capas dentro de su carpeta del panel cuando todas las de la carpeta lo tienen. No cambia el orden de dibujo. Se usa en las carpetas de SAF.
+- `construir_visor.py` lee un segundo geopaquete: `python construir_visor.py PRONORTE_v1.1.gpkg CARPETA_DE_ESTILOS CARPETA_DEL_VISOR G8_SAF_produccion.gpkg`. Los `.qml` de G8 van en `PRONORTE/SAF/G8/` dentro de la carpeta de estilos.
+- Archivos cambiados: `app.js` (orden_panel), `config-capas.json`, `index.html` (título), `README.md`, este manual, `herramientas/construir_visor.py` y los dos `.fgb` nuevos.
 
 **Versión 1.3 (11/12/2026):**
 

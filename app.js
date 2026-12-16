@@ -340,8 +340,23 @@
     }
     grupos.forEach(g => carpeta(g.ruta));   // respeta el orden de 'grupos'
 
-    // En el panel, la capa de ARRIBA del mapa se lista primero (como en QGIS)
+    // En el panel, la capa de ARRIBA del mapa se lista primero (como en QGIS).
+    // Si las capas de una carpeta traen «orden_panel» (1, 2, 3…), se listan en ese orden;
+    // el orden de dibujo al encenderlas no cambia.
+    const porCarpeta = new Map();
     [...estado.ordenCapas].reverse().forEach(id => {
+      const g = estado.capas.get(id).cfg.grupo || '';
+      if (!porCarpeta.has(g)) porCarpeta.set(g, []);
+      porCarpeta.get(g).push(id);
+    });
+    const enPanel = [];
+    porCarpeta.forEach(ids => {
+      if (ids.every(id => estado.capas.get(id).cfg.orden_panel != null)) {
+        ids.sort((a, b) => estado.capas.get(a).cfg.orden_panel - estado.capas.get(b).cfg.orden_panel);
+      }
+      enPanel.push(...ids);
+    });
+    enPanel.forEach(id => {
       const capa = estado.capas.get(id);
       const c = capa.cfg;
       const item = document.createElement('div');
