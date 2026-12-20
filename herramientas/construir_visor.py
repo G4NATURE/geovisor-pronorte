@@ -9,6 +9,10 @@ warnings.filterwarnings('ignore')
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np, pandas as pd, pyogrio
 from qml_a_estilo import estilo_desde_qml, filtro_a_python
+try:   # enlaces a PDF de metadatos: en suspenso (decisión del usuario, 19/12); solo se usan si existe metadatos_pdf.py
+    from metadatos_pdf import POR_ARCHIVO as META_ARCHIVO, POR_ID as META_ID
+except ImportError:
+    META_ARCHIVO, META_ID = {}, {}
 
 GPKG, ESTILOS, VISOR = sys.argv[1:4]
 # v1.4: segundo geopaquete, Entregable G8 (litros de SAF por municipio, 3 escenarios)
@@ -406,7 +410,7 @@ for _k, _esc in ESCENARIOS:
 
 # Orden dentro de cada carpeta de SAF (el panel lo respeta; no cambia el orden de dibujo)
 ORDEN_PANEL = {
-    'area_potencial_neta': 1,
+    'area_potencial_neta': 1, 'perdida_veg_1990_2007': 2, 'perdida_veg_2008_2025': 3,
     'actores_forestoindustrial': 1, 'actores_otros': 2,
     'aptitud_maiz_2425': 1, 'saf_idoneidad_maiz': 2, 'calor_maiz_2425': 3, 'g8_maiz_conv': 4, 'g8_maiz_pes': 5, 'g8_maiz_opt': 6,
     'aptitud_cana_2425': 1, 'saf_idoneidad_cana': 2, 'calor_cana_2425': 3, 'g8_cana_conv': 4, 'g8_cana_pes': 5, 'g8_cana_opt': 6,
@@ -653,6 +657,8 @@ for orden_spec, spec in enumerate(CAPAS):
 # ---------------------------------------------------------------------------
 import xml.etree.ElementTree as _ET
 G_MAI, G_CAN, G_BAR = 'PRONORTE/SAF/Maíz', 'PRONORTE/SAF/Caña de azúcar', 'PRONORTE/SAF/Barbecho'
+F_PERDIDA = ('Fundación PRONORTE, a partir de MapBiomas Argentina – Colección 3 de los Mapas Anuales de Cobertura '
+             'y Uso del Suelo de Argentina (licencia Creative Commons). Ráster de 30 m.')
 G_APN, G_FOR, G_OTR = 'PRONORTE/SAF/Área potencial neta', 'PRONORTE/SAF/Residuos forestales con gestión sostenible', 'PRONORTE/SAF/Otras biomasas'
 F_G3 = 'Fundación PRONORTE, Entregable G3 (2025): mapa de calor (densidad kernel). Concentración relativa, sin unidad.'
 F_G7 = 'Fundación PRONORTE, Entregable G7 (2025/26).'
@@ -665,6 +671,11 @@ RASTERES = [
     dict(id='calor_rabe_2425', nombre='Concentración relativa de residuos agroindustriales para bioetanol (RABE) 2024/25', grupo=G_OTR, qml='PRONORTE/SAF/2024_2025_RABE.qml', fuente=F_G3),
     dict(id='calor_raleg_2425', nombre='Concentración relativa de residuos agroindustriales asociados a legumbres (RALEG) 2024/25', grupo=G_OTR, qml='PRONORTE/SAF/2024_2025_RALEG.qml', fuente=F_G3),
     dict(id='area_potencial_neta', nombre='Área potencial neta', grupo=G_APN, qml='PRONORTE/SAF/area_potencial_SAF.qml', fuente=F_G7),
+    # v1.5 (19/12): pérdida de vegetación, colores elegidos por el usuario (1990–2007 marrón; 2008–2025 negro)
+    dict(id='perdida_veg_2008_2025', nombre='Pérdida de vegetación 2008–2025', grupo=G_APN, fuente=F_PERDIDA,
+         estilo={'tipo': 'categorizado', 'clases': [{'valor': 1, 'color': '#000000', 'etiqueta': 'Área con pérdida de vegetación'}]}),
+    dict(id='perdida_veg_1990_2007', nombre='Pérdida de vegetación 1990–2007', grupo=G_APN, fuente=F_PERDIDA,
+         estilo={'tipo': 'categorizado', 'clases': [{'valor': 1, 'color': '#8B3D15', 'etiqueta': 'Área con pérdida de vegetación'}]}),
     dict(id='aptitud_maiz_2425', nombre='Maíz 2024/25 apto y no apto SAF', grupo=G_MAI, qml='PRONORTE/SAF/aptitud_maiz_20242025.qml', fuente=F_G7,
          etiquetas={3: 'Maíz probablemente no apto SAF'}),
     dict(id='aptitud_cana_2425', nombre='Caña de azúcar 2024/25 apta y no apta SAF', grupo=G_CAN, qml='PRONORTE/SAF/aptitud_cana_2425.qml', fuente=F_G7),
@@ -722,12 +733,21 @@ for r in RASTERES:
     assert r['grupo'] in GRUPOS
     c = {'id': r['id'], 'nombre_visible': r['nombre'], 'grupo': r['grupo'], 'tipo': 'raster', 'url': url,
          'visible_inicial': False, 'opacidad_inicial': 0.85, 'fuente': r['fuente'],
-         'estilo': estilo_raster(ruta_qml(r['qml']), r.get('etiquetas'), r.get('clases_exactas', False))}
+         'estilo': r.get('estilo') or estilo_raster(ruta_qml(r['qml']), r.get('etiquetas'), r.get('clases_exactas', False))}
     if r['id'] in ORDEN_PANEL: c['orden_panel'] = ORDEN_PANEL[r['id']]
     if r['id'].startswith('calor_'):
         c['consultable'] = False   # mapas de calor: sin dato al hacer clic (decisión del usuario, 11/12)
     cfg_rasteres.append(c)
     resumen.append(f"{r['id']:28s} ráster   {os.path.getsize(os.path.join(VISOR, url))/1e6:6.2f} MB  estilo={c['estilo']['tipo']}")
+
+# Enlace a metadatos/metadatos_<ficha>_v1.0.pdf (solo si el PDF está en el visor; hoy no hay carpeta metadatos/)
+sin_meta = []
+for c in (cfg_capas + cfg_rasteres) if META_ARCHIVO else []:
+    ficha = META_ID.get(c['id']) or META_ARCHIVO.get(c['url'].split('/')[-1].rsplit('.', 1)[0])
+    ruta = f'metadatos/metadatos_{ficha}_v1.0.pdf' if ficha else None
+    if ruta and os.path.exists(os.path.join(VISOR, ruta)): c['metadatos_url'] = ruta
+    else: sin_meta.append(c['nombre_visible'])
+if META_ARCHIVO: resumen.append(f'\nSin PDF de metadatos ({len(sin_meta)} entradas): ' + '; '.join(sin_meta))
 
 # Orden de dibujo: polígonos abajo, líneas en el medio, puntos arriba
 cfg_capas.sort(key=lambda c: c['_orden'])
@@ -739,7 +759,7 @@ ruta_cfg = os.path.join(VISOR, 'config-capas.json')
 cfg = json.load(open(ruta_cfg, encoding='utf-8'))
 nuevo = {
     '_LEEME': cfg.get('_LEEME'),
-    'proyecto': {**cfg['proyecto'], 'titulo': 'Geovisualizador PRONORTE v1.4'},
+    'proyecto': {**cfg['proyecto'], 'titulo': 'Geovisualizador PRONORTE v1.5'},
     'mapas_base': cfg['mapas_base'],
     '_grupos': 'Carpetas del panel, en este orden. Una «/» arma subcarpetas. abierto: false = carpeta plegada al abrir el visor.',
     'grupos': [{'ruta': g, 'abierto': False} for g in GRUPOS],
