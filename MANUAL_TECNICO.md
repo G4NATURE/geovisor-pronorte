@@ -4,7 +4,9 @@ Guía de mantenimiento del visor: cómo está armado, cómo se agregan, editan y
 
 La página, las capas vectoriales y los rásteres (COG) se publican en **GitHub Pages**, desde la carpeta `datos/`. Un ráster de 25 MB o más tendría que ir a **Cloudflare R2** (secciones 4 y 5).
 
-> **Estado: versión 1.4 (16/12/2026), con capas vectoriales, rásteres SAF, rásteres del INTA, orden de capas elegido por el usuario y litros de SAF por municipio (Entregable G8).**
+> **Estado: versión 1.5 (19/12/2026): v1.4 + pérdida de vegetación 1990–2007 y 2008–2025 en PRONORTE → SAF → Área potencial neta.**
+>
+> Antes: versión 1.4 (16/12/2026), con capas vectoriales, rásteres SAF, rásteres del INTA, orden de capas elegido por el usuario y litros de SAF por municipio (Entregable G8).**
 > - v1.4: carpeta PRONORTE → SAF organizada por biomasa y 6 capas nuevas de litros de SAF por municipio (maíz y caña de azúcar, 3 escenarios cada uno), a partir de `G8_SAF_produccion.gpkg`.
 > - v1.3: bloque «Capas encendidas» arriba del panel, con flechas para subir o bajar cada capa encendida (también rásteres sobre vectores) y una cruz para apagarla.
 > - v1.2: 6 rásteres del INTA en `datos/` (17,8 MB): cultivos de verano 2024/25 e invierno 2024 (Mapa Nacional de Cultivos) en Industria y servicios → Actividad agropecuaria, y textura del suelo a 0–15, 15–30, 30–60 y 60–100 cm en Geografía física → Edafología.
@@ -340,6 +342,13 @@ Esa URL es la que corresponde al campo «Enlace» reservado en las fichas de met
 ---
 
 ## 10. Decisiones tomadas y pendientes
+
+**Versión 1.5 (19/12/2026):**
+
+- Dos rásteres nuevos en `datos/`, en PRONORTE → SAF → Área potencial neta: `perdida_veg_1990_2007.tif` (3,6 MB, marrón #8B3D15) y `perdida_veg_2008_2025.tif` (4,0 MB, negro #000000), colores elegidos por el usuario. Originales `0_perdida_veg_19902007.tif` y `0_perdida_veg_20082025.tif` (30 m, EPSG:4326, valor 1 = pérdida); COG en EPSG:3857 con vecino más cercano. Superficies verificadas: 1.248.640 ha (1990–2007) y 1.063.628 ha (2008–2025); diferencia con el COG ≤ 0,03 %.
+- Estilo fijo en `construir_visor.py` (clave `estilo` en la entrada del ráster, sin `.qml`), leyenda «Área con pérdida de vegetación». Al encender ambas, 2008–2025 queda encima.
+- Fuente: Fundación PRONORTE, a partir de MapBiomas Argentina – Colección 3 (licencia Creative Commons; citar la colección).
+- Archivos cambiados: `config-capas.json`, `index.html` (título), `README.md`, este manual, `herramientas/construir_visor.py` y los dos `.tif` nuevos.
 
 **Versión 1.4 (16/12/2026):**
 

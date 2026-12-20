@@ -8,7 +8,7 @@
 
 Un mapa web para consultar la información geográfica de los proyectos de Fundación PRONORTE en la provincia de Salta, sin instalar ningún programa.
 
-Versión 1.4 (diciembre de 2026)
+Versión 1.5 (diciembre de 2026)
 
 ---
 
@@ -31,11 +31,11 @@ Está pensado para el equipo de la Fundación, sus socios y cualquier persona qu
 
 ## Qué hay en el mapa
 
-El visor tiene **48 capas vectoriales** (puntos, líneas y polígonos) y **17 capas ráster** (imágenes de clases o de concentración). En el panel de la izquierda están ordenadas en carpetas: primero las de PRONORTE y después las de información de base, agrupadas según el catálogo de la Infraestructura de Datos Espaciales de la República Argentina (IDERA).
+El visor tiene **48 capas vectoriales** (puntos, líneas y polígonos) y **19 capas ráster** (imágenes de clases o de concentración). En el panel de la izquierda están ordenadas en carpetas: primero las de PRONORTE y después las de información de base, agrupadas según el catálogo de la Infraestructura de Datos Espaciales de la República Argentina (IDERA).
 
 | Carpeta | Qué contiene |
 | --- | --- |
-| PRONORTE | Proyecto SAF, organizado por biomasa: área potencial neta, potenciales actores, maíz, caña de azúcar, barbecho, residuos forestales con gestión sostenible y otras biomasas. Para el maíz y la caña de azúcar incluye los litros de SAF por municipio en tres escenarios (convencional, pesimista y optimista). También, Plan Hídrico Ruta 40 y consorcios tabacaleros |
+| PRONORTE | Proyecto SAF, organizado por biomasa: área potencial neta (con la pérdida de vegetación 1990–2007 y 2008–2025), potenciales actores, maíz, caña de azúcar, barbecho, residuos forestales con gestión sostenible y otras biomasas. Para el maíz y la caña de azúcar incluye los litros de SAF por municipio en tres escenarios (convencional, pesimista y optimista). También, Plan Hídrico Ruta 40 y consorcios tabacaleros |
 | Industria y servicios | Minería e hidrocarburos, plantas de biomasa y de hidrocarburos, cultivos de verano e invierno, energía eléctrica y biomasa, ductos |
 | Infraestructura social | Comunidades indígenas y lenguas |
 | Transporte | Rutas, ferrocarril y aeropuertos |

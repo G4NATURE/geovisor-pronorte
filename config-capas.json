@@ -1,7 +1,7 @@
 {
  "_LEEME": "Catálogo de capas del geovisualizador PRONORTE. Este es el ÚNICO archivo que hay que tocar para agregar, quitar o cambiar capas, colores y alias. Las claves que empiezan con guion bajo (_) son comentarios: el visor las ignora. Ver README.md, sección 6.",
  "proyecto": {
-  "titulo": "Geovisualizador PRONORTE v1.4",
+  "titulo": "Geovisualizador PRONORTE v1.5",
   "subtitulo": "",
   "_vista_inicial": "Extensión que se muestra al abrir el visor y al tocar el botón de casa. [[latitud sur, longitud oeste], [latitud norte, longitud este]]. Ahora: provincia de Salta.",
   "vista_inicial": [
@@ -785,6 +785,48 @@
     ]
    },
    "orden_panel": 1
+  },
+  {
+   "id": "perdida_veg_1990_2007",
+   "nombre_visible": "Pérdida de vegetación 1990–2007",
+   "grupo": "PRONORTE/SAF/Área potencial neta",
+   "tipo": "raster",
+   "url": "datos/perdida_veg_1990_2007.tif",
+   "visible_inicial": false,
+   "opacidad_inicial": 0.85,
+   "fuente": "Fundación PRONORTE, a partir de MapBiomas Argentina – Colección 3 de los Mapas Anuales de Cobertura y Uso del Suelo de Argentina (licencia Creative Commons). Ráster de 30 m.",
+   "estilo": {
+    "tipo": "categorizado",
+    "clases": [
+     {
+      "valor": 1,
+      "color": "#8B3D15",
+      "etiqueta": "Área con pérdida de vegetación"
+     }
+    ]
+   },
+   "orden_panel": 2
+  },
+  {
+   "id": "perdida_veg_2008_2025",
+   "nombre_visible": "Pérdida de vegetación 2008–2025",
+   "grupo": "PRONORTE/SAF/Área potencial neta",
+   "tipo": "raster",
+   "url": "datos/perdida_veg_2008_2025.tif",
+   "visible_inicial": false,
+   "opacidad_inicial": 0.85,
+   "fuente": "Fundación PRONORTE, a partir de MapBiomas Argentina – Colección 3 de los Mapas Anuales de Cobertura y Uso del Suelo de Argentina (licencia Creative Commons). Ráster de 30 m.",
+   "estilo": {
+    "tipo": "categorizado",
+    "clases": [
+     {
+      "valor": 1,
+      "color": "#000000",
+      "etiqueta": "Área con pérdida de vegetación"
+     }
+    ]
+   },
+   "orden_panel": 3
   },
   {
    "id": "area_potencial_neta",
