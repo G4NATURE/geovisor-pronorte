@@ -10,7 +10,7 @@
      2. Utilidades (formato de números, colores, avisos)
      3. Arranque: lee config-capas.json y arma el mapa
      4. Mapas base
-     5. Controles del mapa (zoom, casa, medición, escala, leyenda)
+     5. Controles del mapa (zoom por escalas, casa, medición, escala, leyenda)
      6. Panel de capas (carpetas, interruptores, opacidad)
         6 bis. Orden de dibujo elegido por el usuario («Capas encendidas»)
      7. Capas ráster (COG con georaster-layer-for-leaflet)
@@ -33,6 +33,14 @@
   // Buscador de localidades: API Georef del Estado argentino (datos.gob.ar)
   const URL_GEOREF = 'https://apis.datos.gob.ar/georef/api/localidades';
 
+  // Escalas del zoom (v1.6): la escala gráfica mide siempre ANCHO_ESCALA_PX y el zoom salta
+  // entre estos valores (en metros). Se pueden cambiar en config-capas.json → proyecto.escalas_m
+  const ESCALAS_M = [1000000, 500000, 300000, 100000, 90000, 80000, 70000, 60000, 50000, 40000,
+    30000, 20000, 10000, 5000, 3000, 1000, 500, 300, 100, 50];
+  const ESCALA_INICIAL_M = 100000;
+  const ANCHO_ESCALA_PX = 100;
+  const M_POR_PX_Z0 = 156543.03392804097;    // metros por píxel en el ecuador con zoom 0 (Web Mercator)
+
   const estado = {
     config: null,
     mapa: null,
@@ -40,7 +48,10 @@
     ordenCapas: [],          // ids en el orden de config-capas.json
     ordenActivo: [],         // ids de las capas encendidas, de ABAJO hacia ARRIBA en el mapa
     hover: null,             // elemento bajo el puntero
-    midiendo: false,         // true mientras se usa la regla de medición
+    midiendo: false,         // true mientras se usa la herramienta de medición
+    escalas: ESCALAS_M,      // escalas disponibles (m), de la más chica a la más grande en detalle
+    escalaIdx: 0,            // escala actual (índice en estado.escalas)
+    zoomPropio: false,       // true mientras el visor hace un zoom a una escala exacta
     seleccion: null,         // elemento resaltado
     leyenda: null
   };
@@ -161,22 +172,34 @@
   }
 
   function crearMapa(p) {
+    if (Array.isArray(p.escalas_m) && p.escalas_m.length) estado.escalas = p.escalas_m;
+    const E = estado.escalas;
+    const vista = L.latLngBounds(p.vista_inicial || [[-28, -69], [-21.8, -53.6]]);
+    estado.centroInicial = vista.getCenter();
+    estado.escalaInicialIdx = Math.max(0, E.indexOf(p.escala_inicial_m ?? ESCALA_INICIAL_M));
+    const lat0 = estado.centroInicial.lat;
     const mapa = L.map('mapa', {
-      zoomControl: false,                // lo ponemos arriba a la derecha (manual, diap. 17)
+      zoomControl: false,                // control propio con barra de escalas (sección 5)
       preferCanvas: true,                // dibujo más rápido con miles de polígonos
-      minZoom: p.zoom_minimo ?? 3,
-      maxZoom: p.zoom_maximo ?? 18,
+      zoomSnap: 0,                       // zoom libre: el visor lo lleva a la escala exacta
+      scrollWheelZoom: false,            // la rueda la maneja el visor (una escala por paso)
+      doubleClickZoom: false,            // ídem doble clic
+      boxZoom: false,
+      minZoom: zoomDeEscala(E[0], lat0) - 0.3,
+      maxZoom: zoomDeEscala(E[E.length - 1], lat0) + 0.3,
       attributionControl: true
     });
     mapa.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>');
-    mapa.fitBounds(p.vista_inicial || [[-28, -69], [-21.8, -53.6]]);
     estado.mapa = mapa;
+    estado.escalaIdx = estado.escalaInicialIdx;
+    mapa.setView(estado.centroInicial, zoomDeEscala(E[estado.escalaIdx], lat0));
+    iniciarZoomPorEscalas();
 
     // Clic en el mapa. Cada capa vectorial tiene su propio lienzo y los lienzos
     // no reciben clics (styles.css): acá se busca el elemento tocado en todas las
     // capas encendidas, de la de arriba a la de abajo, y se suman los rásteres.
     mapa.on('click', e => {
-      if (estado.midiendo) return;
+      if (estado.midiendo) return;      // la herramienta de medición usa el clic
       const toque = elementoEn(e.layerPoint);
       if (toque) tocarElemento(toque.capa, toque.layer, e.latlng);
       else abrirFicha(e.latlng, null);
@@ -231,8 +254,27 @@
   function crearControles(p) {
     const mapa = estado.mapa;
 
-    // Zoom
-    L.control.zoom({ position: 'topright', zoomInTitle: 'Acercar', zoomOutTitle: 'Alejar' }).addTo(mapa);
+    // Zoom por escalas: + / barra / −
+    const Zoom = L.Control.extend({
+      options: { position: 'topright' },
+      onAdd() {
+        const E = estado.escalas;
+        const div = L.DomUtil.create('div', 'leaflet-bar pn-zoom');
+        div.innerHTML = `<a href="#" class="pn-zoom__mas" role="button" title="Acercar" aria-label="Acercar">+</a>
+          <div class="pn-zoom__barra"><input type="range" min="0" max="${E.length - 1}" step="1" aria-label="Escala del mapa" title="Escala del mapa"></div>
+          <a href="#" class="pn-zoom__menos" role="button" title="Alejar" aria-label="Alejar">−</a>`;
+        const mas = div.querySelector('.pn-zoom__mas'), menos = div.querySelector('.pn-zoom__menos');
+        const barra = div.querySelector('input');
+        L.DomEvent.on(mas, 'click', ev => { L.DomEvent.preventDefault(ev); irAEscala(estado.escalaIdx + 1); });
+        L.DomEvent.on(menos, 'click', ev => { L.DomEvent.preventDefault(ev); irAEscala(estado.escalaIdx - 1); });
+        barra.addEventListener('input', () => irAEscala(Number(barra.value)));
+        estado.uiZoom = { mas, menos, barra };
+        L.DomEvent.disableClickPropagation(div);
+        L.DomEvent.disableScrollPropagation(div);
+        return div;
+      }
+    });
+    new Zoom().addTo(mapa);
 
     // Botón «extensión inicial» (casa)
     const Casa = L.Control.extend({
@@ -242,30 +284,29 @@
         const a = L.DomUtil.create('a', 'pn-home', div);
         a.href = '#'; a.title = 'Volver a la extensión inicial'; a.setAttribute('role', 'button');
         a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/></svg><span class="sr-only">Extensión inicial</span>';
-        L.DomEvent.on(a, 'click', ev => { L.DomEvent.preventDefault(ev); L.DomEvent.stopPropagation(ev); mapa.fitBounds(p.vista_inicial); });
+        L.DomEvent.on(a, 'click', ev => { L.DomEvent.preventDefault(ev); L.DomEvent.stopPropagation(ev); irAEscala(estado.escalaInicialIdx, null, estado.centroInicial); });
         L.DomEvent.disableClickPropagation(div);
         return div;
       }
     });
     new Casa().addTo(mapa);
 
-    // Medición de distancias y áreas (leaflet-measure, versión en castellano)
-    if (L.control.measure) {
-      L.control.measure({
-        position: 'topright',
-        primaryLengthUnit: 'kilometers', secondaryLengthUnit: 'meters',
-        primaryAreaUnit: 'hectares', secondaryAreaUnit: 'sqkilometers',
-        units: { sqkilometers: { factor: 1e-6, display: 'km²', decimals: 2 } },
-        activeColor: COLOR_RESALTADO, completedColor: '#282B59',
-        decPoint: ',', thousandsSep: '.',
-        popupOptions: { className: 'leaflet-measure-resultpopup', autoPanPadding: [10, 10] }
-      }).addTo(mapa);
-      mapa.on('measurestart', () => { estado.midiendo = true; mapa.closePopup(); });
-      mapa.on('measurefinish', () => { setTimeout(() => { estado.midiendo = false; }, 0); });
-    }
+    // Medición de distancias y superficies (herramienta propia, v1.6)
+    crearMedicion();
 
-    // Escala gráfica (solo métrica)
-    L.control.scale({ position: 'bottomleft', imperial: false, maxWidth: 160 }).addTo(mapa);
+    // Escala gráfica: una barra de ANCHO_ESCALA_PX con el valor exacto de la escala actual
+    const Escala = L.Control.extend({
+      options: { position: 'bottomleft' },
+      onAdd() {
+        const div = L.DomUtil.create('div', 'pn-escala');
+        div.innerHTML = '<span class="pn-escala__texto"></span><span class="pn-escala__barra"></span>';
+        estado.uiEscala = { texto: div.firstChild, barra: div.lastChild };
+        return div;
+      }
+    });
+    new Escala().addTo(mapa);
+    mapa.on('zoomend moveend', actualizarEscala);
+    actualizarEscala();
 
     // Leyenda (abajo a la derecha)
     const Leyenda = L.Control.extend({
@@ -288,6 +329,243 @@
       }
     });
     estado.leyenda = new Leyenda().addTo(mapa);
+  }
+
+  /* ---------------------------------------------------------------------- */
+  /* 5 bis. ZOOM POR ESCALAS                                                 */
+  /* ---------------------------------------------------------------------- */
+  // El mapa no usa niveles de zoom enteros: para cada escala de la lista calcula el
+  // zoom exacto con el que ANCHO_ESCALA_PX de pantalla equivalen a esa distancia
+  // en el centro del mapa. Botones, barra, rueda, doble clic, teclado y pellizco
+  // terminan siempre en una de esas escalas.
+
+  function zoomDeEscala(metros, lat) {
+    return Math.log2(M_POR_PX_Z0 * Math.cos(lat * Math.PI / 180) * ANCHO_ESCALA_PX / metros);
+  }
+  function escalaDeZoom(z, lat) {
+    return M_POR_PX_Z0 * Math.cos(lat * Math.PI / 180) * ANCHO_ESCALA_PX / Math.pow(2, z);
+  }
+  function textoEscala(m) {
+    return m >= 1000 ? `${(m / 1000).toLocaleString(LOCALE)} km` : `${m.toLocaleString(LOCALE)} m`;
+  }
+  /** Escala de la lista más parecida a un zoom cualquiera (en proporción, no en metros). */
+  function indiceDeZoom(z) {
+    const m = escalaDeZoom(z, estado.mapa.getCenter().lat);
+    let mejor = 0;
+    estado.escalas.forEach((e, i) => { if (Math.abs(Math.log(e / m)) < Math.abs(Math.log(estado.escalas[mejor] / m))) mejor = i; });
+    return mejor;
+  }
+  /** Lleva el mapa a la escala i (alrededor de un punto o de un centro, si se indican). */
+  function irAEscala(i, alrededor, centro) {
+    const mapa = estado.mapa, E = estado.escalas;
+    i = Math.max(0, Math.min(E.length - 1, i));
+    estado.escalaIdx = i;
+    const lat = (centro || mapa.getCenter()).lat;
+    const z = zoomDeEscala(E[i], lat);
+    const cambia = Math.abs(z - mapa.getZoom()) > 1e-6 || centro;
+    if (cambia) {
+      estado.zoomPropio = true;
+      if (centro) mapa.setView(centro, z);
+      else if (alrededor) mapa.setZoomAround(alrededor, z);
+      else mapa.setZoom(z);
+    }
+    actualizarEscala();
+  }
+  function actualizarEscala() {
+    const mapa = estado.mapa, E = estado.escalas, i = estado.escalaIdx;
+    if (estado.uiEscala) {
+      const ancho = E[i] / escalaDeZoom(mapa.getZoom(), mapa.getCenter().lat) * ANCHO_ESCALA_PX;
+      estado.uiEscala.barra.style.width = `${Math.round(ancho)}px`;
+      estado.uiEscala.texto.textContent = textoEscala(E[i]);
+    }
+    if (estado.uiZoom) {
+      const { mas, menos, barra } = estado.uiZoom;
+      barra.value = String(i);
+      barra.setAttribute('aria-valuetext', textoEscala(E[i]));
+      barra.title = `Escala: ${textoEscala(E[i])}`;
+      mas.classList.toggle('leaflet-disabled', i >= E.length - 1);
+      menos.classList.toggle('leaflet-disabled', i <= 0);
+    }
+  }
+  function iniciarZoomPorEscalas() {
+    const mapa = estado.mapa, cont = mapa.getContainer();
+    // Un pellizco (celular) o cualquier otro zoom libre termina en la escala más cercana
+    mapa.on('zoomend', () => {
+      if (estado.zoomPropio) { estado.zoomPropio = false; actualizarEscala(); return; }
+      const i = indiceDeZoom(mapa.getZoom());
+      if (Math.abs(zoomDeEscala(estado.escalas[i], mapa.getCenter().lat) - mapa.getZoom()) > 0.01) irAEscala(i);
+      else { estado.escalaIdx = i; actualizarEscala(); }
+    });
+    // Rueda del mouse: una escala por movimiento, alrededor del puntero
+    let ultimaRueda = 0;
+    cont.addEventListener('wheel', ev => {
+      if (ev.target.closest('.leaflet-control, .leaflet-popup')) return;
+      ev.preventDefault();
+      const ahora = Date.now();
+      if (ahora - ultimaRueda < 220 || Math.abs(ev.deltaY) < 1) return;
+      ultimaRueda = ahora;
+      irAEscala(estado.escalaIdx + (ev.deltaY < 0 ? 1 : -1), mapa.mouseEventToLatLng(ev));
+    }, { passive: false });
+    // Doble clic: una escala más cerca
+    mapa.on('dblclick', e => { if (!estado.midiendo) irAEscala(estado.escalaIdx + 1, e.latlng); });
+    // Teclado: + y − también pasan de a una escala (Leaflet no hace su propio zoom)
+    if (mapa.keyboard) mapa.keyboard._zoomKeys = {};
+    cont.addEventListener('keydown', ev => {
+      if (ev.target !== cont) return;
+      if (ev.key === '+' || ev.key === '=') { irAEscala(estado.escalaIdx + 1); ev.preventDefault(); }
+      else if (ev.key === '-' || ev.key === '_') { irAEscala(estado.escalaIdx - 1); ev.preventDefault(); }
+    });
+  }
+  /** Para las capas que se cargan al acercar: la escala desde la que se ven. */
+  function escalaMinimaTexto(zoomMinimo) {
+    const m = escalaDeZoom(zoomMinimo, (estado.centroInicial || estado.mapa.getCenter()).lat);
+    const e = estado.escalas.filter(x => x <= m);
+    return textoEscala(e.length ? Math.max(...e) : estado.escalas[estado.escalas.length - 1]);
+  }
+
+  /* ---------------------------------------------------------------------- */
+  /* 5 ter. MEDICIÓN DE DISTANCIAS Y SUPERFICIES                             */
+  /* ---------------------------------------------------------------------- */
+  // Reemplaza a leaflet-measure (en Leaflet 1.9 tomaba mal las coordenadas).
+  // Cálculos geodésicos: distancia por tramos (haversine) y superficie sobre la esfera.
+
+  const COLOR_MEDICION = '#DD237B';
+
+  function formatoDistancia(m) {
+    if (m < 1000) return `${Math.round(m).toLocaleString(LOCALE)} m`;
+    const km = m / 1000;
+    return `${km.toLocaleString(LOCALE, { maximumFractionDigits: km < 100 ? 2 : 1 })} km`;
+  }
+  function formatoSuperficie(m2) {
+    if (m2 < 10000) return `${Math.round(m2).toLocaleString(LOCALE)} m²`;
+    const ha = m2 / 10000;
+    const txtHa = `${ha.toLocaleString(LOCALE, { maximumFractionDigits: ha < 100 ? 2 : 0 })} ha`;
+    return ha >= 100 ? `${txtHa} (${(m2 / 1e6).toLocaleString(LOCALE, { maximumFractionDigits: 2 })} km²)` : txtHa;
+  }
+  function superficieGeodesica(lls) {
+    const R = 6378137, d = Math.PI / 180;
+    let a = 0;
+    for (let i = 0; i < lls.length; i++) {
+      const p1 = lls[i], p2 = lls[(i + 1) % lls.length];
+      a += (p2.lng - p1.lng) * d * (2 + Math.sin(p1.lat * d) + Math.sin(p2.lat * d));
+    }
+    return Math.abs(a * R * R / 2);
+  }
+  function largo(lls, cerrar) {
+    let m = 0;
+    for (let i = 1; i < lls.length; i++) m += lls[i - 1].distanceTo(lls[i]);
+    if (cerrar && lls.length > 2) m += lls[lls.length - 1].distanceTo(lls[0]);
+    return m;
+  }
+
+  function crearMedicion() {
+    const mapa = estado.mapa;
+    mapa.createPane('medicion').style.zIndex = '640';
+    const lienzo = L.svg({ pane: 'medicion' });
+    const grupo = L.layerGroup().addTo(mapa);
+    const med = { modo: 'linea', puntos: [], cursor: null };
+
+    // Botón (regla), debajo de la casa
+    const Boton = L.Control.extend({
+      options: { position: 'topright' },
+      onAdd() {
+        const div = L.DomUtil.create('div', 'leaflet-bar');
+        const a = L.DomUtil.create('a', 'pn-medir-btn', div);
+        a.href = '#'; a.title = 'Medir distancias y superficies'; a.setAttribute('role', 'button'); a.setAttribute('aria-pressed', 'false');
+        a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17 17 3l4 4L7 21z"/><path d="m7 13 2 2M10 10l2 2M13 7l2 2"/></svg><span class="sr-only">Medir</span>';
+        L.DomEvent.on(a, 'click', ev => { L.DomEvent.preventDefault(ev); estado.midiendo ? cerrar() : abrir(); });
+        L.DomEvent.disableClickPropagation(div);
+        med.boton = a;
+        return div;
+      }
+    });
+    new Boton().addTo(mapa);
+
+    // Panel de resultados (arriba a la izquierda del mapa)
+    const Panel = L.Control.extend({
+      options: { position: 'topleft' },
+      onAdd() {
+        const div = L.DomUtil.create('div', 'pn-medir');
+        div.hidden = true;
+        div.innerHTML = `<div class="pn-medir__head"><strong>Medir</strong>
+            <button type="button" class="pn-medir__cerrar" aria-label="Cerrar la medición" title="Cerrar">×</button></div>
+          <div class="pn-medir__modos" role="group" aria-label="Qué medir">
+            <button type="button" data-modo="linea" aria-pressed="true">Distancia</button>
+            <button type="button" data-modo="area" aria-pressed="false">Superficie</button></div>
+          <p class="pn-medir__ayuda"></p>
+          <div class="pn-medir__res" aria-live="polite"></div>
+          <div class="pn-medir__acciones">
+            <button type="button" data-acc="deshacer">Deshacer punto</button>
+            <button type="button" data-acc="borrar">Borrar</button></div>`;
+        div.querySelector('.pn-medir__cerrar').addEventListener('click', cerrar);
+        div.querySelectorAll('[data-modo]').forEach(b => b.addEventListener('click', () => {
+          med.modo = b.dataset.modo;
+          div.querySelectorAll('[data-modo]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+          dibujar();
+        }));
+        div.querySelector('[data-acc="deshacer"]').addEventListener('click', () => { med.puntos.pop(); dibujar(); });
+        div.querySelector('[data-acc="borrar"]').addEventListener('click', () => { med.puntos = []; dibujar(); });
+        L.DomEvent.disableClickPropagation(div);
+        L.DomEvent.disableScrollPropagation(div);
+        med.panel = div;
+        return div;
+      }
+    });
+    new Panel().addTo(mapa);
+
+    function abrir() {
+      estado.midiendo = true;
+      mapa.closePopup();
+      quitarResaltado();
+      med.panel.hidden = false;
+      med.boton.setAttribute('aria-pressed', 'true');
+      med.boton.classList.add('is-activo');
+      mapa.getContainer().classList.add('pn-midiendo');
+      dibujar();
+    }
+    function cerrar() {
+      estado.midiendo = false;
+      med.puntos = []; med.cursor = null;
+      grupo.clearLayers();
+      med.panel.hidden = true;
+      med.boton.setAttribute('aria-pressed', 'false');
+      med.boton.classList.remove('is-activo');
+      mapa.getContainer().classList.remove('pn-midiendo');
+    }
+    function dibujar() {
+      grupo.clearLayers();
+      const pts = med.puntos, area = med.modo === 'area';
+      const conCursor = med.cursor && pts.length ? [...pts, med.cursor] : pts;
+      const estilo = { renderer: lienzo, color: COLOR_MEDICION, weight: 3, interactive: false };
+      if (area && conCursor.length > 2) L.polygon(conCursor, { ...estilo, fillColor: COLOR_MEDICION, fillOpacity: 0.12 }).addTo(grupo);
+      else if (conCursor.length > 1) L.polyline(conCursor, estilo).addTo(grupo);
+      if (med.cursor && pts.length) L.polyline([pts[pts.length - 1], med.cursor], { ...estilo, weight: 2, dashArray: '6 6' }).addTo(grupo);
+      pts.forEach(ll => L.circleMarker(ll, { renderer: lienzo, radius: 5, color: COLOR_MEDICION, weight: 2, fillColor: '#FFFFFF', fillOpacity: 1, interactive: false }).addTo(grupo));
+      // Resultados (solo con los puntos marcados, sin el cursor)
+      const ayuda = med.panel.querySelector('.pn-medir__ayuda'), res = med.panel.querySelector('.pn-medir__res');
+      const minimo = area ? 3 : 2;
+      ayuda.textContent = pts.length < minimo
+        ? `Tocá el mapa para marcar ${area ? 'los vértices de la superficie (al menos 3)' : 'el recorrido (al menos 2 puntos)'}.`
+        : 'Seguí marcando puntos para ampliar la medición.';
+      res.innerHTML = !area
+        ? (pts.length > 1 ? `<span>Distancia</span><strong>${formatoDistancia(largo(pts))}</strong>` : '')
+        : (pts.length > 2 ? `<span>Superficie</span><strong>${formatoSuperficie(superficieGeodesica(pts))}</strong>
+             <span>Perímetro</span><strong>${formatoDistancia(largo(pts, true))}</strong>` : '');
+      med.panel.classList.toggle('tiene-resultado', pts.length >= minimo);
+      med.panel.querySelector('[data-acc="deshacer"]').disabled = !pts.length;
+      med.panel.querySelector('[data-acc="borrar"]').disabled = !pts.length;
+    }
+    mapa.on('click', e => { if (estado.midiendo) { med.puntos.push(e.latlng); dibujar(); } });
+    // Vista previa del próximo tramo: solo con mouse y fuera de los controles (en pantallas táctiles no hay puntero)
+    const tactil = window.matchMedia('(pointer: coarse)').matches;
+    mapa.on('mousemove', e => {
+      if (!estado.midiendo || !med.puntos.length || tactil) return;
+      const sobreControl = e.originalEvent?.target?.closest?.('.leaflet-control');
+      med.cursor = sobreControl ? null : e.latlng;
+      dibujar();
+    });
+    mapa.on('mouseout', () => { if (estado.midiendo && med.cursor) { med.cursor = null; dibujar(); } });
+    document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && estado.midiendo) cerrar(); });
   }
 
   /* ---------------------------------------------------------------------- */
@@ -662,7 +940,7 @@
     if (mapa.getZoom() < zmin) {
       capa.abortar?.abort();
       capa.capaLeaflet.clearLayers();
-      ponerEstado(capa, `Acercate para ver esta capa (zoom ${zmin} o más)`);
+      ponerEstado(capa, `Acercate para ver esta capa (escala de ${escalaMinimaTexto(zmin)} o menos)`);
       return;
     }
     const b = mapa.getBounds().pad(0.15);
@@ -1107,7 +1385,7 @@
         if ((e.tipo === 'categorizado' || e.tipo === 'graduado') && e.otros) lista.push(e.otros);
         items = lista.map(c => `<div class="pn-legend__item">${muestraLeyenda(capa, { ...base, ...c })}<span>${esc(c.etiqueta ?? c.valor)}</span></div>`).join('');
       }
-      const nota = capa.cfg.carga === 'por_vista' && capa.cfg.zoom_minimo ? `<p class="pn-legend__nota">Visible desde el zoom ${capa.cfg.zoom_minimo}</p>` : '';
+      const nota = capa.cfg.carga === 'por_vista' && capa.cfg.zoom_minimo ? `<p class="pn-legend__nota">Visible desde la escala de ${escalaMinimaTexto(capa.cfg.zoom_minimo)}</p>` : '';
       return `<div class="pn-legend__layer"><h4>${esc(capa.cfg.nombre_visible)}</h4>${items}${nota}</div>`;
     }).join('');
   }
@@ -1117,6 +1395,7 @@
   /* ---------------------------------------------------------------------- */
   function iniciarBuscador() {
     const form = document.getElementById('buscador');
+    if (!form) return;   // v1.6: buscador quitado de index.html (se optimizará más adelante)
     const input = document.getElementById('buscador-input');
     const lista = document.getElementById('buscador-resultados');
     let resultados = [];

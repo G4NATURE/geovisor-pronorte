@@ -313,18 +313,53 @@ body.panel-cerrado .pn-sidebar { margin-left: calc(-1 * var(--ancho-panel)); }
 /* Los controles de arriba (zoom, casa, medición) quedan por encima de la leyenda si se superponen */
 .leaflet-top { z-index: 1001; }
 
-/* Herramienta de medición */
-.leaflet-control-measure { border-radius: 10px !important; }
-.leaflet-control-measure .leaflet-control-measure-toggle,
-.leaflet-control-measure .leaflet-control-measure-toggle:hover {
-  width: 40px; height: 40px; border-radius: 10px;
-  /* Ícono de regla propio (Azul noche) en lugar de la imagen original del plugin */
-  background: var(--pn-blanco) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23282B59' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 17 17 3l4 4L7 21z'/%3E%3Cpath d='m7 13 2 2M10 10l2 2M13 7l2 2'/%3E%3C/svg%3E") center / 22px 22px no-repeat !important;
+/* Zoom por escalas (v1.6): + / barra / − */
+.pn-zoom { background: var(--pn-blanco); }
+.pn-zoom__barra { display: flex; justify-content: center; padding: 8px 0; border-bottom: 1px solid var(--pn-gris-claro); }
+.pn-zoom__barra input {
+  writing-mode: vertical-lr; direction: rtl;          /* vertical, con «acercar» arriba */
+  width: 24px; height: 170px; margin: 0; accent-color: var(--pn-turquesa); cursor: pointer;
 }
-.leaflet-control-measure .leaflet-control-measure-toggle:hover { background-color: var(--pn-hielo) !important; }
-.leaflet-control-measure .leaflet-control-measure-interaction { font-family: var(--pn-font-texto); color: var(--pn-tinta); padding: 10px 12px; }
-.leaflet-control-measure h3 { font-family: var(--pn-font-titulos); color: var(--pn-azul-noche); }
-.leaflet-control-measure a, .leaflet-measure-resultpopup a { color: var(--pn-magenta); }
+.pn-zoom a.leaflet-disabled { color: var(--pn-gris-claro) !important; cursor: default; background: var(--pn-blanco); }
+
+/* Escala gráfica (valor exacto de la escala actual) */
+.pn-escala {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+  padding: 4px 8px 5px; background: rgba(255,255,255,.88); border-radius: 6px;
+  font-family: var(--pn-font-texto); font-size: 12px; color: var(--pn-tinta);
+}
+.pn-escala__barra { display: block; height: 7px; border: 2px solid var(--pn-azul-noche); border-top: 0; box-sizing: border-box; }
+
+/* Herramienta de medición (v1.6) */
+.pn-medir-btn svg { width: 20px; height: 20px; vertical-align: middle; margin-top: -3px; fill: none; stroke: var(--pn-azul-noche); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.pn-medir-btn.is-activo { background: var(--pn-hielo) !important; box-shadow: inset 0 0 0 2px var(--pn-magenta); }
+.leaflet-container.pn-midiendo { cursor: crosshair; }
+.pn-medir {
+  width: 270px; max-width: calc(100vw - 90px); padding: 10px 12px 12px;
+  background: var(--pn-blanco); border-radius: var(--pn-radio-panel); box-shadow: var(--pn-sombra);
+  font-family: var(--pn-font-texto); color: var(--pn-tinta);
+}
+.pn-medir[hidden] { display: none; }
+.pn-medir__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.pn-medir__head strong { font-family: var(--pn-font-titulos); font-size: 16px; color: var(--pn-azul-noche); }
+.pn-medir__cerrar { border: 0; background: none; font-size: 22px; line-height: 1; color: var(--pn-azul-noche); cursor: pointer; padding: 2px 6px; }
+.pn-medir__modos { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.pn-medir button[data-modo], .pn-medir__acciones button {
+  min-height: 34px; border: 1px solid #C9CDD6; border-radius: 8px; background: var(--pn-blanco);
+  font: inherit; font-size: 13.5px; color: var(--pn-azul-noche); cursor: pointer;
+}
+.pn-medir button[data-modo][aria-pressed="true"] { background: var(--pn-azul-noche); border-color: var(--pn-azul-noche); color: var(--pn-blanco); }
+.pn-medir__ayuda { margin: 8px 0 4px; font-size: 12.5px; line-height: 1.35; color: var(--pn-gris); }
+.pn-medir__res { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; align-items: baseline; margin: 4px 0 8px; }
+.pn-medir__res span { font-size: 12.5px; color: var(--pn-gris); }
+.pn-medir__res strong { font-size: 15px; color: var(--pn-azul-noche); font-variant-numeric: tabular-nums; }
+.pn-medir__acciones { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.pn-medir__acciones button:disabled { opacity: .4; cursor: default; }
+.pn-medir button:focus-visible { outline: 2px solid var(--pn-magenta); outline-offset: 1px; }
+@media (pointer: coarse) {
+  .pn-medir button[data-modo], .pn-medir__acciones button { min-height: 42px; font-size: 14.5px; }
+  .pn-zoom__barra { display: none; }               /* en pantallas táctiles: + y − y el pellizco */
+}
 
 /* ==========================================================================
    DISEÑO RESPONSIVO
@@ -336,7 +371,7 @@ body.panel-cerrado .pn-sidebar { margin-left: calc(-1 * var(--ancho-panel)); }
 @media (max-width: 900px) {
   :root { --alto-header: 60px; --alto-logo: 32px; --ancho-panel: min(88vw, 340px); }
   .pn-header { gap: 10px; padding: 0 10px; }
-  .pn-title { display: none; }
+  .pn-title { font-size: 16px; }                      /* v1.6: sin buscador, el título vuelve a verse */
   .pn-search { margin-left: auto; width: auto; flex: 1; }
   /* El panel pasa a ser un cajón que se superpone al mapa */
   .pn-sidebar { position: absolute; top: 0; bottom: 0; left: 0; box-shadow: var(--pn-sombra); }
@@ -345,6 +380,15 @@ body.panel-cerrado .pn-sidebar { margin-left: calc(-1 * var(--ancho-panel)); }
 @media (max-width: 560px) {
   .pn-logo--iv { display: none; }           /* en pantallas muy chicas queda solo PRONORTE */
   .pn-legend { max-height: 32vh; }
+  .pn-title { font-size: 14px; }
+  /* Medición compacta en celulares: deja más mapa libre */
+  .pn-medir { width: 230px; padding: 8px 10px 10px; }
+  .pn-medir__head { margin-bottom: 6px; }
+  .pn-medir__head strong { font-size: 15px; }
+  .pn-medir button[data-modo], .pn-medir__acciones button { min-height: 38px; font-size: 13.5px; }
+  .pn-medir__ayuda { margin: 6px 0 2px; font-size: 12px; }
+  .pn-medir.tiene-resultado .pn-medir__ayuda { display: none; }
+  .pn-medir__res strong { font-size: 14px; }
 }
 @media (max-width: 760px) {
   :root { --alto-footer: auto; }

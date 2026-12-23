@@ -4,7 +4,9 @@ Guía de mantenimiento del visor: cómo está armado, cómo se agregan, editan y
 
 La página, las capas vectoriales y los rásteres (COG) se publican en **GitHub Pages**, desde la carpeta `datos/`. Un ráster de 25 MB o más tendría que ir a **Cloudflare R2** (secciones 4 y 5).
 
-> **Estado: versión 1.5 (19/12/2026): v1.4 + pérdida de vegetación 1990–2007 y 2008–2025 en PRONORTE → SAF → Área potencial neta.**
+> **Estado: versión 1.6 (23/12/2026): v1.5 sin buscador, con zoom por escalas fijas y una herramienta de medición propia.**
+>
+> Antes: versión 1.5 (19/12/2026): v1.4 + pérdida de vegetación 1990–2007 y 2008–2025 en PRONORTE → SAF → Área potencial neta.**
 >
 > Antes: versión 1.4 (16/12/2026), con capas vectoriales, rásteres SAF, rásteres del INTA, orden de capas elegido por el usuario y litros de SAF por municipio (Entregable G8).**
 > - v1.4: carpeta PRONORTE → SAF organizada por biomasa y 6 capas nuevas de litros de SAF por municipio (maíz y caña de azúcar, 3 escenarios cada uno), a partir de `G8_SAF_produccion.gpkg`.
@@ -342,6 +344,14 @@ Esa URL es la que corresponde al campo «Enlace» reservado en las fichas de met
 ---
 
 ## 10. Decisiones tomadas y pendientes
+
+**Versión 1.6 (23/12/2026):**
+
+- Buscador quitado de `index.html` (se optimizará más adelante). El código sigue en `app.js` (sección 12) y no se ejecuta si no existe el formulario `id="buscador"`.
+- Zoom por escalas (sección 5 bis de `app.js`): la escala gráfica mide siempre 100 px y el mapa solo se detiene en 1.000, 500, 300, 100, 90, 80, 70, 60, 50, 40, 30, 20, 10, 5, 3 y 1 km, y 500, 300, 100 y 50 m. Para cada escala se calcula el zoom exacto (`zoomSnap: 0`) según la latitud del centro. Arranca en 100 km en el centro de `vista_inicial`; la casa vuelve ahí. Botones + y −, barra vertical (solo con mouse; en pantallas táctiles se oculta), rueda (una escala por movimiento), doble clic, teclas + y −, y pellizco (termina en la escala más cercana). Las escalas se pueden cambiar con `proyecto.escalas_m` y `proyecto.escala_inicial_m` en `config-capas.json`.
+- Las capas que se cargan al acercar indican la escala desde la que se ven («escala de 5 km o menos»), en lugar del número de zoom.
+- Medición: se quitó leaflet-measure 3.1.0, que en Leaflet 1.9 tomaba mal las coordenadas (marcaba puntos a cientos de kilómetros del clic) y se abría solo al pasar el mouse. Nueva herramienta propia (sección 5 ter): modos Distancia y Superficie, deshacer, borrar, cerrar con × o Esc; distancia por tramos (haversine) y superficie geodésica sobre la esfera. Control: diferencia con el elipsoide WGS 84 (pyproj) de 0,1 % en distancia y 0,4 % en superficie.
+- Archivos cambiados: `index.html`, `app.js`, `styles.css`, `config-capas.json` (título), `README.md`, este manual y `herramientas/construir_visor.py` (título).
 
 **Versión 1.5 (19/12/2026):**
 

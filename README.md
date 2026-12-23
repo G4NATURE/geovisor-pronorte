@@ -8,7 +8,7 @@
 
 Un mapa web para consultar la información geográfica de los proyectos de Fundación PRONORTE en la provincia de Salta, sin instalar ningún programa.
 
-Versión 1.5 (diciembre de 2026)
+Versión 1.6 (diciembre de 2026)
 
 ---
 
@@ -52,13 +52,13 @@ El visor tiene **48 capas vectoriales** (puntos, líneas y polígonos) y **19 ca
 | Elegir qué capa va arriba | Las capas prendidas aparecen en **Capas encendidas**, arriba del panel. La primera de la lista se dibuja encima de las demás: movelas con las flechas ↑ ↓ o apagalas con la ✕. |
 | Consultar un lugar | Tocá o hacé clic sobre un elemento del mapa: se abre una **ficha** con sus datos y su fuente. Si hay capas ráster prendidas, la ficha también dice qué valor tienen en ese punto. |
 | Entender los colores | La **leyenda**, abajo a la derecha, muestra la simbología de las capas prendidas. Se pliega con el botón –. |
-| Buscar | Escribí en el **buscador** de arriba el nombre de una localidad o de un elemento de las capas prendidas (por ejemplo, un departamento). |
-| Medir | El botón de la **regla** mide distancias (en kilómetros) y superficies (en hectáreas). |
-| Volver al inicio | El botón de la **casa** vuelve a mostrar toda la provincia. |
+| Acercar o alejar | Con los botones **+** y **−**, la **barra de zoom** (en computadora), la rueda del mouse, el doble clic o pellizcando la pantalla. El mapa pasa por escalas fijas, de 1.000 km a 50 m, y la escala gráfica de abajo a la izquierda muestra la actual. Arranca en 100 km. |
+| Medir | El botón de la **regla** abre el panel de medición: elegí **Distancia** o **Superficie** y tocá el mapa para marcar puntos. Muestra la distancia, o la superficie (ha y km²) y el perímetro. **Deshacer punto** y **Borrar** corrigen; la **×** o la tecla Esc cierran. |
+| Volver al inicio | El botón de la **casa** vuelve a la vista inicial (escala de 100 km). |
 | Cambiar el fondo | En **Mapa base**, al final del panel: Argenmap, Argenmap gris o Argenmap topográfico, del Instituto Geográfico Nacional. |
 | Usarlo en el celular | El panel se abre y se cierra con el botón ☰ de arriba a la izquierda. La leyenda arranca plegada para dejar más lugar al mapa. |
 
-Algunas capas muy detalladas, como el parcelario rural, se muestran recién al acercar el mapa: el panel avisa desde qué nivel de zoom.
+Algunas capas muy detalladas, como el parcelario rural, se muestran recién al acercar el mapa: el panel avisa desde qué escala.
 
 ## Sobre los datos
 

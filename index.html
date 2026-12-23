@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Geovisualizador PRONORTE v1.5</title>
+  <title>Geovisualizador PRONORTE v1.6</title>
   <!-- Pide a Google y otros buscadores que no indexen el visor (acceso «solo con el enlace»). Borrar esta línea para que aparezca en buscadores. -->
   <meta name="robots" content="noindex, nofollow">
   <meta name="description" content="Geovisualizador de Fundación PRONORTE: capas geográficas para procesos productivos sostenibles en el Norte Grande argentino.">
@@ -21,7 +21,6 @@
        LIBRERÍAS (CDN, versiones fijas para que nada cambie solo)
        ============================================================ -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet-measure@3.1.0/dist/leaflet-measure.css">
 
   <!-- Estilos propios con la identidad de PRONORTE -->
   <link rel="stylesheet" href="styles.css">
@@ -48,17 +47,12 @@
     </a>
 
     <h1 class="pn-title">
-      <span id="titulo-proyecto">Geovisualizador PRONORTE v1.5</span>
+      <span id="titulo-proyecto">Geovisualizador PRONORTE v1.6</span>
       <span id="subtitulo-proyecto" class="pn-subtitle"></span>
     </h1>
 
-    <!-- BUSCADOR: busca en las capas cargadas y en localidades (API Georef del Estado argentino) -->
-    <form id="buscador" class="pn-search" role="search" autocomplete="off">
-      <label for="buscador-input" class="sr-only">Buscar</label>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input id="buscador-input" type="search" placeholder="Buscar localidad o elemento…" aria-autocomplete="list" aria-controls="buscador-resultados">
-      <ul id="buscador-resultados" class="pn-search__results" role="listbox" hidden></ul>
-    </form>
+    <!-- BUSCADOR: quitado en la v1.6 (se optimizará más adelante). El código sigue en app.js
+         (sección 12): para volver a usarlo, reponer acá el formulario id="buscador". -->
   </header>
 
   <!-- ==================== CUERPO ==================== -->
@@ -113,7 +107,6 @@
   <!-- Vectores FlatGeobuf -->
   <script src="https://cdn.jsdelivr.net/npm/flatgeobuf@4.7.0/dist/flatgeobuf-geojson.min.js"></script>
   <!-- Medición de distancias y áreas, en castellano -->
-  <script src="https://cdn.jsdelivr.net/npm/leaflet-measure@3.1.0/dist/leaflet-measure.es.js"></script>
 
   <!-- Lógica del visor -->
   <script src="app.js"></script>
