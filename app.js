@@ -463,7 +463,7 @@
     mapa.createPane('medicion').style.zIndex = '640';
     const lienzo = L.svg({ pane: 'medicion' });
     const grupo = L.layerGroup().addTo(mapa);
-    const med = { modo: 'linea', puntos: [], cursor: null };
+    const med = { modo: 'linea', puntos: [], cursor: null, terminada: false };   // terminada: se cerró con doble clic
 
     // Botón (regla), debajo de la casa
     const Boton = L.Control.extend({
@@ -503,8 +503,8 @@
           div.querySelectorAll('[data-modo]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
           dibujar();
         }));
-        div.querySelector('[data-acc="deshacer"]').addEventListener('click', () => { med.puntos.pop(); dibujar(); });
-        div.querySelector('[data-acc="borrar"]').addEventListener('click', () => { med.puntos = []; dibujar(); });
+        div.querySelector('[data-acc="deshacer"]').addEventListener('click', () => { med.puntos.pop(); med.terminada = false; dibujar(); });
+        div.querySelector('[data-acc="borrar"]').addEventListener('click', () => { med.puntos = []; med.terminada = false; dibujar(); });
         L.DomEvent.disableClickPropagation(div);
         L.DomEvent.disableScrollPropagation(div);
         med.panel = div;
@@ -525,7 +525,7 @@
     }
     function cerrar() {
       estado.midiendo = false;
-      med.puntos = []; med.cursor = null;
+      med.puntos = []; med.cursor = null; med.terminada = false;
       grupo.clearLayers();
       med.panel.hidden = true;
       med.boton.setAttribute('aria-pressed', 'false');
@@ -535,6 +535,7 @@
     function dibujar() {
       grupo.clearLayers();
       const pts = med.puntos, area = med.modo === 'area';
+      if (med.terminada) med.cursor = null;
       const conCursor = med.cursor && pts.length ? [...pts, med.cursor] : pts;
       const estilo = { renderer: lienzo, color: COLOR_MEDICION, weight: 3, interactive: false };
       if (area && conCursor.length > 2) L.polygon(conCursor, { ...estilo, fillColor: COLOR_MEDICION, fillOpacity: 0.12 }).addTo(grupo);
@@ -544,22 +545,38 @@
       // Resultados (solo con los puntos marcados, sin el cursor)
       const ayuda = med.panel.querySelector('.pn-medir__ayuda'), res = med.panel.querySelector('.pn-medir__res');
       const minimo = area ? 3 : 2;
-      ayuda.textContent = pts.length < minimo
-        ? `Tocá el mapa para marcar ${area ? 'los vértices de la superficie (al menos 3)' : 'el recorrido (al menos 2 puntos)'}.`
-        : 'Seguí marcando puntos para ampliar la medición.';
+      ayuda.textContent = med.terminada
+        ? 'Medición terminada. Tocá el mapa para empezar otra.'
+        : pts.length < minimo
+          ? `Tocá el mapa para marcar ${area ? 'los vértices de la superficie (al menos 3)' : 'el recorrido (al menos 2 puntos)'}.`
+          : 'Seguí marcando puntos, o hacé doble clic para terminar.';
       res.innerHTML = !area
         ? (pts.length > 1 ? `<span>Distancia</span><strong>${formatoDistancia(largo(pts))}</strong>` : '')
         : (pts.length > 2 ? `<span>Superficie</span><strong>${formatoSuperficie(superficieGeodesica(pts))}</strong>
              <span>Perímetro</span><strong>${formatoDistancia(largo(pts, true))}</strong>` : '');
       med.panel.classList.toggle('tiene-resultado', pts.length >= minimo);
+      med.panel.classList.toggle('terminada', med.terminada);
       med.panel.querySelector('[data-acc="deshacer"]').disabled = !pts.length;
       med.panel.querySelector('[data-acc="borrar"]').disabled = !pts.length;
     }
-    mapa.on('click', e => { if (estado.midiendo) { med.puntos.push(e.latlng); dibujar(); } });
+    mapa.on('click', e => {
+      if (!estado.midiendo) return;
+      if (med.terminada) { med.puntos = []; med.terminada = false; }   // un clic después de terminar empieza otra medición
+      med.puntos.push(e.latlng); dibujar();
+    });
+    // Doble clic: termina la figura en el punto del doble clic. Los dos clics que lo forman
+    // ya marcaron ese punto dos veces; se quita el repetido (a menos de 8 px del anterior).
+    mapa.on('dblclick', e => {
+      if (!estado.midiendo || med.terminada) return;
+      const pts = med.puntos;
+      if (pts.length >= 2 && mapa.latLngToContainerPoint(pts[pts.length - 1]).distanceTo(mapa.latLngToContainerPoint(pts[pts.length - 2])) < 8) pts.pop();
+      if (pts.length >= (med.modo === 'area' ? 3 : 2)) med.terminada = true;
+      dibujar();
+    });
     // Vista previa del próximo tramo: solo con mouse y fuera de los controles (en pantallas táctiles no hay puntero)
     const tactil = window.matchMedia('(pointer: coarse)').matches;
     mapa.on('mousemove', e => {
-      if (!estado.midiendo || !med.puntos.length || tactil) return;
+      if (!estado.midiendo || !med.puntos.length || med.terminada || tactil) return;
       const sobreControl = e.originalEvent?.target?.closest?.('.leaflet-control');
       med.cursor = sobreControl ? null : e.latlng;
       dibujar();
