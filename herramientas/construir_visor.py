@@ -510,6 +510,9 @@ for orden_spec, spec in enumerate(CAPAS):
         if spec['id'] == 'saf_idoneidad_cana':
             m = pyogrio.read_dataframe(GPKG, layer='SAF - Idoneidad de parcelas para maíz', read_geometry=False)
             gdf['depto_nom'] = gdf['departa'].map(dict(zip(m['departa'], m['depto_nom'])))
+        if spec['id'] == 'pozos_agua':
+            # v1.7: el año «200» de un registro es un error de carga → sin dato (decisión de noviembre de 2026)
+            gdf.loc[pd.to_numeric(gdf['Año'], errors='coerce') < 1900, 'Año'] = None
         if archivo in INDICADORES:
             for nuevo, (num, den) in INDICADORES[archivo].items():
                 n = pd.to_numeric(gdf[num], errors='coerce'); d = pd.to_numeric(gdf[den], errors='coerce')
@@ -660,7 +663,7 @@ G_MAI, G_CAN, G_BAR = 'PRONORTE/SAF/Maíz', 'PRONORTE/SAF/Caña de azúcar', 'PR
 F_PERDIDA = ('Fundación PRONORTE, a partir de MapBiomas Argentina – Colección 3 de los Mapas Anuales de Cobertura '
              'y Uso del Suelo de Argentina (licencia Creative Commons). Ráster de 30 m.')
 G_APN, G_FOR, G_OTR = 'PRONORTE/SAF/Área potencial neta', 'PRONORTE/SAF/Residuos forestales con gestión sostenible', 'PRONORTE/SAF/Otras biomasas'
-F_G3 = 'Fundación PRONORTE, Entregable G3 (2025): mapa de calor (densidad kernel). Concentración relativa, sin unidad.'
+F_G3 = 'Fundación PRONORTE, Entregable G3 (2026): mapa de calor (densidad kernel). Concentración relativa, sin unidad.'
 F_G7 = 'Fundación PRONORTE, Entregable G7 (2025/26).'
 RASTERES = [
     # Maíz: archivo correcto recibido el 11/12 a las 06:21 (máx. 552.355, coincide con su .qml: 552.171)
@@ -759,7 +762,7 @@ ruta_cfg = os.path.join(VISOR, 'config-capas.json')
 cfg = json.load(open(ruta_cfg, encoding='utf-8'))
 nuevo = {
     '_LEEME': cfg.get('_LEEME'),
-    'proyecto': {**cfg['proyecto'], 'titulo': 'Geovisualizador PRONORTE v1.6'},
+    'proyecto': {**cfg['proyecto'], 'titulo': 'Geovisualizador PRONORTE v1.7'},
     'mapas_base': cfg['mapas_base'],
     '_grupos': 'Carpetas del panel, en este orden. Una «/» arma subcarpetas. abierto: false = carpeta plegada al abrir el visor.',
     'grupos': [{'ruta': g, 'abierto': False} for g in GRUPOS],
