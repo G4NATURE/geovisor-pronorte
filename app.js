@@ -673,7 +673,7 @@
         </div>
         ${(c.metadatos_url || c.descarga_url) ? `<div class="pn-layer__links">
           ${c.descarga_url ? `<a class="pn-btn pn-btn--primario" href="${esc(c.descarga_url)}" target="_blank" rel="noopener">Descargar datos</a>` : ''}
-          ${c.metadatos_url ? `<a class="pn-btn pn-btn--secundario" href="${esc(c.metadatos_url)}" target="_blank" rel="noopener">Ver metadatos</a>` : ''}
+          ${c.metadatos_url ? `<a class="pn-link-meta" href="${esc(c.metadatos_url)}" target="_blank" rel="noopener" title="Abre la ficha de metadatos (PDF) en una pestaña nueva">Abrir metadatos</a>` : ''}
         </div>` : ''}`;
 
       const sw = item.querySelector('input[type="checkbox"]');

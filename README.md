@@ -8,7 +8,7 @@
 
 Un mapa web para consultar la información geográfica de los proyectos de Fundación PRONORTE en la provincia de Salta, sin instalar ningún programa.
 
-Versión 1.6 (diciembre de 2026)
+Versión 1.7 (diciembre de 2026)
 
 ---
 
@@ -49,6 +49,7 @@ El visor tiene **48 capas vectoriales** (puntos, líneas y polígonos) y **19 ca
 | Para… | Hacé esto |
 | --- | --- |
 | Ver una capa | Abrí su carpeta en el panel y prendé el interruptor. Al lado de cada capa hay un control de **opacidad** para hacerla más o menos transparente. |
+| Ver los metadatos | Debajo de la opacidad, el enlace **Abrir metadatos** abre en otra pestaña la ficha (PDF) de la capa: de dónde vienen los datos, cómo se elaboraron, su fecha y qué significa cada campo. |
 | Elegir qué capa va arriba | Las capas prendidas aparecen en **Capas encendidas**, arriba del panel. La primera de la lista se dibuja encima de las demás: movelas con las flechas ↑ ↓ o apagalas con la ✕. |
 | Consultar un lugar | Tocá o hacé clic sobre un elemento del mapa: se abre una **ficha** con sus datos y su fuente. Si hay capas ráster prendidas, la ficha también dice qué valor tienen en ese punto. |
 | Entender los colores | La **leyenda**, abajo a la derecha, muestra la simbología de las capas prendidas. Se pliega con el botón –. |

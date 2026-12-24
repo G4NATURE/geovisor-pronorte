@@ -4,7 +4,9 @@ Guía de mantenimiento del visor: cómo está armado, cómo se agregan, editan y
 
 La página, las capas vectoriales y los rásteres (COG) se publican en **GitHub Pages**, desde la carpeta `datos/`. Un ráster de 25 MB o más tendría que ir a **Cloudflare R2** (secciones 4 y 5).
 
-> **Estado: versión 1.6 (23/12/2026): v1.5 sin buscador, con zoom por escalas fijas y una herramienta de medición propia.**
+> **Estado: versión 1.7 (23/12/2026): v1.6 con el enlace «Abrir metadatos» en cada capa.**
+>
+> Antes: versión 1.6 (23/12/2026): v1.5 sin buscador, con zoom por escalas fijas y una herramienta de medición propia.**
 >
 > Antes: versión 1.5 (19/12/2026): v1.4 + pérdida de vegetación 1990–2007 y 2008–2025 en PRONORTE → SAF → Área potencial neta.**
 >
@@ -344,6 +346,15 @@ Esa URL es la que corresponde al campo «Enlace» reservado en las fichas de met
 ---
 
 ## 10. Decisiones tomadas y pendientes
+
+**Versión 1.7 (23/12/2026):**
+
+- Enlace «Abrir metadatos» debajo de la opacidad de cada capa (azul #1A5AA6, subrayado; abre el PDF en una pestaña nueva). Reemplaza al botón «Ver metadatos», que no se usaba. Las 78 capas tienen ficha.
+- Carpeta `metadatos/` con 75 fichas PDF (`metadatos_<ficha>_v1.0.pdf`): 46 anteriores y 29 nuevas (capas SAF de los entregables G3, G7 y G8, pérdida de vegetación, INTA, lenguas indígenas y pozos de agua). Algunas fichas sirven a más de una capa (p. ej., Reservas de la Biósfera y sitios Ramsar). La relación capa → ficha está en `herramientas/metadatos_pdf.py`; `construir_visor.py` agrega `metadatos_url` solo si el PDF existe en `metadatos/`.
+- Para actualizar una ficha: subir el PDF nuevo a `metadatos/` con el mismo nombre; no hace falta tocar el visor.
+- Correcciones de datos: en Pozos de agua, el año 200 de un registro (error de carga) pasa a sin dato; en la fuente de los mapas de calor, «Entregable G3 (2026)».
+- Caché: `index.html` llama a `styles.css?v=1.7` y `app.js?v=1.7`.
+- Archivos cambiados: `index.html`, `app.js`, `styles.css`, `config-capas.json`, `datos/pozos_agua.fgb`, `README.md`, este manual, `herramientas/construir_visor.py` y `herramientas/metadatos_pdf.py` (nuevo); carpeta `metadatos/` (nueva).
 
 **Versión 1.6 (23/12/2026):**
 

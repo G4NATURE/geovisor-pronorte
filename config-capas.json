@@ -1,7 +1,7 @@
 {
  "_LEEME": "Catálogo de capas del geovisualizador PRONORTE. Este es el ÚNICO archivo que hay que tocar para agregar, quitar o cambiar capas, colores y alias. Las claves que empiezan con guion bajo (_) son comentarios: el visor las ignora. Ver README.md, sección 6.",
  "proyecto": {
-  "titulo": "Geovisualizador PRONORTE v1.6",
+  "titulo": "Geovisualizador PRONORTE v1.7",
   "subtitulo": "",
   "_vista_inicial": "Extensión que se muestra al abrir el visor y al tocar el botón de casa. [[latitud sur, longitud oeste], [latitud norte, longitud este]]. Ahora: provincia de Salta.",
   "vista_inicial": [
@@ -265,7 +265,8 @@
       "etiqueta": "Misceláneo"
      }
     ]
-   }
+   },
+   "metadatos_url": "metadatos/metadatos_textura_del_suelo_de_60_a_100_cm_v1.0.pdf"
   },
   {
    "id": "inta_textura_suelo_30_60",
@@ -345,7 +346,8 @@
       "etiqueta": "Misceláneo"
      }
     ]
-   }
+   },
+   "metadatos_url": "metadatos/metadatos_textura_del_suelo_de_30_a_60_cm_v1.0.pdf"
   },
   {
    "id": "inta_textura_suelo_15_30",
@@ -425,7 +427,8 @@
       "etiqueta": "Misceláneo"
      }
     ]
-   }
+   },
+   "metadatos_url": "metadatos/metadatos_textura_del_suelo_de_15_a_30_cm_v1.0.pdf"
   },
   {
    "id": "inta_textura_suelo_0_15",
@@ -505,7 +508,8 @@
       "etiqueta": "Misceláneo"
      }
     ]
-   }
+   },
+   "metadatos_url": "metadatos/metadatos_textura_del_suelo_de_0_a_15_cm_v1.0.pdf"
   },
   {
    "id": "inta_cultivos_invierno_2024",
@@ -565,7 +569,8 @@
       "etiqueta": "Papa"
      }
     ]
-   }
+   },
+   "metadatos_url": "metadatos/metadatos_cultivos_de_invierno_2024_mapa_nacional_de_cultivos_v1.0.pdf"
   },
   {
    "id": "inta_cultivos_verano_2425",
@@ -650,7 +655,8 @@
       "etiqueta": "Máscara"
      }
     ]
-   }
+   },
+   "metadatos_url": "metadatos/metadatos_cultivos_de_verano_2024_25_mapa_nacional_de_cultivos_v1.0.pdf"
   },
   {
    "id": "aptitud_residuos_forestales",
@@ -691,7 +697,8 @@
      }
     ]
    },
-   "orden_panel": 1
+   "orden_panel": 1,
+   "metadatos_url": "metadatos/metadatos_residuos_forestales_con_gestion_sostenible_aptitud_saf_v1.0.pdf"
   },
   {
    "id": "aptitud_barbecho_inv24",
@@ -722,7 +729,8 @@
      }
     ]
    },
-   "orden_panel": 2
+   "orden_panel": 2,
+   "metadatos_url": "metadatos/metadatos_barbecho_de_invierno_2024_en_el_area_potencial_neta_v1.0.pdf"
   },
   {
    "id": "aptitud_cana_2425",
@@ -753,7 +761,8 @@
      }
     ]
    },
-   "orden_panel": 1
+   "orden_panel": 1,
+   "metadatos_url": "metadatos/metadatos_cana_de_azucar_2024_25_apta_y_no_apta_saf_v1.0.pdf"
   },
   {
    "id": "aptitud_maiz_2425",
@@ -784,7 +793,8 @@
      }
     ]
    },
-   "orden_panel": 1
+   "orden_panel": 1,
+   "metadatos_url": "metadatos/metadatos_maiz_2024_25_apto_y_no_apto_saf_v1.0.pdf"
   },
   {
    "id": "perdida_veg_1990_2007",
@@ -805,7 +815,8 @@
      }
     ]
    },
-   "orden_panel": 2
+   "orden_panel": 2,
+   "metadatos_url": "metadatos/metadatos_perdida_de_vegetacion_1990_2007_v1.0.pdf"
   },
   {
    "id": "perdida_veg_2008_2025",
@@ -826,7 +837,8 @@
      }
     ]
    },
-   "orden_panel": 3
+   "orden_panel": 3,
+   "metadatos_url": "metadatos/metadatos_perdida_de_vegetacion_2008_2025_v1.0.pdf"
   },
   {
    "id": "area_potencial_neta",
@@ -847,7 +859,8 @@
      }
     ]
    },
-   "orden_panel": 1
+   "orden_panel": 1,
+   "metadatos_url": "metadatos/metadatos_area_potencial_neta_v1.0.pdf"
   },
   {
    "id": "calor_raleg_2425",
@@ -857,7 +870,7 @@
    "url": "datos/calor_raleg_2425.tif",
    "visible_inicial": false,
    "opacidad_inicial": 0.85,
-   "fuente": "Fundación PRONORTE, Entregable G3 (2025): mapa de calor (densidad kernel). Concentración relativa, sin unidad.",
+   "fuente": "Fundación PRONORTE, Entregable G3 (2026): mapa de calor (densidad kernel). Concentración relativa, sin unidad.",
    "estilo": {
     "tipo": "rampa",
     "paradas": [
@@ -903,7 +916,8 @@
     "decimales": 0
    },
    "orden_panel": 3,
-   "consultable": false
+   "consultable": false,
+   "metadatos_url": "metadatos/metadatos_concentracion_relativa_de_raleg_2024_25_v1.0.pdf"
   },
   {
    "id": "calor_rabe_2425",
@@ -913,7 +927,7 @@
    "url": "datos/calor_rabe_2425.tif",
    "visible_inicial": false,
    "opacidad_inicial": 0.85,
-   "fuente": "Fundación PRONORTE, Entregable G3 (2025): mapa de calor (densidad kernel). Concentración relativa, sin unidad.",
+   "fuente": "Fundación PRONORTE, Entregable G3 (2026): mapa de calor (densidad kernel). Concentración relativa, sin unidad.",
    "estilo": {
     "tipo": "rampa",
     "paradas": [
@@ -959,7 +973,8 @@
     "decimales": 0
    },
    "orden_panel": 2,
-   "consultable": false
+   "consultable": false,
+   "metadatos_url": "metadatos/metadatos_concentracion_relativa_de_rabe_2024_25_v1.0.pdf"
   },
   {
    "id": "calor_rabd_2425",
@@ -969,7 +984,7 @@
    "url": "datos/calor_rabd_2425.tif",
    "visible_inicial": false,
    "opacidad_inicial": 0.85,
-   "fuente": "Fundación PRONORTE, Entregable G3 (2025): mapa de calor (densidad kernel). Concentración relativa, sin unidad.",
+   "fuente": "Fundación PRONORTE, Entregable G3 (2026): mapa de calor (densidad kernel). Concentración relativa, sin unidad.",
    "estilo": {
     "tipo": "rampa",
     "paradas": [
@@ -999,7 +1014,8 @@
     "decimales": 0
    },
    "orden_panel": 1,
-   "consultable": false
+   "consultable": false,
+   "metadatos_url": "metadatos/metadatos_concentracion_relativa_de_rabd_2024_25_v1.0.pdf"
   },
   {
    "id": "calor_barbecho_2425",
@@ -1009,7 +1025,7 @@
    "url": "datos/calor_barbecho_2425.tif",
    "visible_inicial": false,
    "opacidad_inicial": 0.85,
-   "fuente": "Fundación PRONORTE, Entregable G3 (2025): mapa de calor (densidad kernel). Concentración relativa, sin unidad.",
+   "fuente": "Fundación PRONORTE, Entregable G3 (2026): mapa de calor (densidad kernel). Concentración relativa, sin unidad.",
    "estilo": {
     "tipo": "rampa",
     "paradas": [
@@ -1027,7 +1043,8 @@
     "decimales": 0
    },
    "orden_panel": 1,
-   "consultable": false
+   "consultable": false,
+   "metadatos_url": "metadatos/metadatos_concentracion_relativa_de_barbecho_2024_25_v1.0.pdf"
   },
   {
    "id": "calor_cana_2425",
@@ -1037,7 +1054,7 @@
    "url": "datos/calor_cana_2425.tif",
    "visible_inicial": false,
    "opacidad_inicial": 0.85,
-   "fuente": "Fundación PRONORTE, Entregable G3 (2025): mapa de calor (densidad kernel). Concentración relativa, sin unidad.",
+   "fuente": "Fundación PRONORTE, Entregable G3 (2026): mapa de calor (densidad kernel). Concentración relativa, sin unidad.",
    "estilo": {
     "tipo": "rampa",
     "paradas": [
@@ -1083,7 +1100,8 @@
     "decimales": 0
    },
    "orden_panel": 3,
-   "consultable": false
+   "consultable": false,
+   "metadatos_url": "metadatos/metadatos_concentracion_relativa_de_cana_de_azucar_2024_25_v1.0.pdf"
   },
   {
    "id": "calor_maiz_2425",
@@ -1093,7 +1111,7 @@
    "url": "datos/calor_maiz_2425.tif",
    "visible_inicial": false,
    "opacidad_inicial": 0.85,
-   "fuente": "Fundación PRONORTE, Entregable G3 (2025): mapa de calor (densidad kernel). Concentración relativa, sin unidad.",
+   "fuente": "Fundación PRONORTE, Entregable G3 (2026): mapa de calor (densidad kernel). Concentración relativa, sin unidad.",
    "estilo": {
     "tipo": "rampa",
     "paradas": [
@@ -1139,7 +1157,8 @@
     "decimales": 0
    },
    "orden_panel": 3,
-   "consultable": false
+   "consultable": false,
+   "metadatos_url": "metadatos/metadatos_concentracion_relativa_de_maiz_2024_25_v1.0.pdf"
   },
   {
    "id": "g8_cana_opt",
@@ -1244,7 +1263,8 @@
    "popup": {
     "titulo": "{municipio}"
    },
-   "orden_panel": 6
+   "orden_panel": 6,
+   "metadatos_url": "metadatos/metadatos_litros_de_saf_de_cana_de_azucar_por_municipio_escenario_optimista_v1.0.pdf"
   },
   {
    "id": "g8_cana_pes",
@@ -1349,7 +1369,8 @@
    "popup": {
     "titulo": "{municipio}"
    },
-   "orden_panel": 5
+   "orden_panel": 5,
+   "metadatos_url": "metadatos/metadatos_litros_de_saf_de_cana_de_azucar_por_municipio_escenario_pesimista_v1.0.pdf"
   },
   {
    "id": "g8_cana_conv",
@@ -1454,7 +1475,8 @@
    "popup": {
     "titulo": "{municipio}"
    },
-   "orden_panel": 4
+   "orden_panel": 4,
+   "metadatos_url": "metadatos/metadatos_litros_de_saf_de_cana_de_azucar_por_municipio_escenario_convencional_v1.0.pdf"
   },
   {
    "id": "g8_maiz_opt",
@@ -1559,7 +1581,8 @@
    "popup": {
     "titulo": "{municipio}"
    },
-   "orden_panel": 6
+   "orden_panel": 6,
+   "metadatos_url": "metadatos/metadatos_litros_de_saf_de_maiz_por_municipio_escenario_optimista_v1.0.pdf"
   },
   {
    "id": "g8_maiz_pes",
@@ -1664,7 +1687,8 @@
    "popup": {
     "titulo": "{municipio}"
    },
-   "orden_panel": 5
+   "orden_panel": 5,
+   "metadatos_url": "metadatos/metadatos_litros_de_saf_de_maiz_por_municipio_escenario_pesimista_v1.0.pdf"
   },
   {
    "id": "g8_maiz_conv",
@@ -1769,7 +1793,8 @@
    "popup": {
     "titulo": "{municipio}"
    },
-   "orden_panel": 4
+   "orden_panel": 4,
+   "metadatos_url": "metadatos/metadatos_litros_de_saf_de_maiz_por_municipio_escenario_convencional_v1.0.pdf"
   },
   {
    "id": "desocupacion_18_29",
@@ -1882,7 +1907,8 @@
    },
    "popup": {
     "titulo": "Radio censal {REDCODE}"
-   }
+   },
+   "metadatos_url": "metadatos/metadatos_indicadores_laborales_v1.0.pdf"
   },
   {
    "id": "saf_idoneidad_cana",
@@ -1989,7 +2015,8 @@
    "popup": {
     "titulo": "{cat_g7} · {cumplim}"
    },
-   "orden_panel": 2
+   "orden_panel": 2,
+   "metadatos_url": "metadatos/metadatos_idoneidad_de_parcelas_para_cana_de_azucar_v1.0.pdf"
   },
   {
    "id": "saf_idoneidad_maiz",
@@ -2108,7 +2135,8 @@
    "popup": {
     "titulo": "{cat_g7} · {cumplim}"
    },
-   "orden_panel": 2
+   "orden_panel": 2,
+   "metadatos_url": "metadatos/metadatos_idoneidad_de_parcelas_para_maiz_v1.0.pdf"
   },
   {
    "id": "desocupacion_total",
@@ -2221,7 +2249,8 @@
    },
    "popup": {
     "titulo": "Radio censal {REDCODE}"
-   }
+   },
+   "metadatos_url": "metadatos/metadatos_indicadores_laborales_v1.0.pdf"
   },
   {
    "id": "hogares_jefe_secundario",
@@ -2320,7 +2349,8 @@
    },
    "popup": {
     "titulo": "Radio censal {REDCODE}"
-   }
+   },
+   "metadatos_url": "metadatos/metadatos_indicadores_de_hogares_v1.0.pdf"
   },
   {
    "id": "hogares_jefa_mujer",
@@ -2419,7 +2449,8 @@
    },
    "popup": {
     "titulo": "Radio censal {REDCODE}"
-   }
+   },
+   "metadatos_url": "metadatos/metadatos_indicadores_de_hogares_v1.0.pdf"
   },
   {
    "id": "hogares_nbi",
@@ -2527,7 +2558,8 @@
    },
    "popup": {
     "titulo": "Radio censal {REDCODE}"
-   }
+   },
+   "metadatos_url": "metadatos/metadatos_indicadores_de_hogares_v1.0.pdf"
   },
   {
    "id": "suelos_erosion",
@@ -2656,7 +2688,8 @@
      "simbc"
     ],
     "etiqueta": "Unidad {simbc}"
-   }
+   },
+   "metadatos_url": "metadatos/metadatos_riesgo_de_erosion_v1.0.pdf"
   },
   {
    "id": "suelos_drenaje",
@@ -2816,7 +2849,8 @@
      "simbc"
     ],
     "etiqueta": "Unidad {simbc}"
-   }
+   },
+   "metadatos_url": "metadatos/metadatos_drenaje_del_suelo_v1.0.pdf"
   },
   {
    "id": "suelos_profundidad",
@@ -2976,7 +3010,8 @@
      "simbc"
     ],
     "etiqueta": "Unidad {simbc}"
-   }
+   },
+   "metadatos_url": "metadatos/metadatos_profundidad_del_suelo_v1.0.pdf"
   },
   {
    "id": "suelos_productividad",
@@ -3160,7 +3195,8 @@
      "simbc"
     ],
     "etiqueta": "Unidad {simbc}"
-   }
+   },
+   "metadatos_url": "metadatos/metadatos_indice_de_productividad_v1.0.pdf"
   },
   {
    "id": "suelos_orden",
@@ -3313,7 +3349,8 @@
      "simbc"
     ],
     "etiqueta": "Unidad {simbc}"
-   }
+   },
+   "metadatos_url": "metadatos/metadatos_tipos_de_suelo_v1.0.pdf"
   },
   {
    "id": "lenguas_indigenas",
@@ -3432,7 +3469,8 @@
    },
    "popup": {
     "titulo": "{LENGUA}"
-   }
+   },
+   "metadatos_url": "metadatos/metadatos_lenguas_indigenas_por_region_v1.0.pdf"
   },
   {
    "id": "salta_forestal_parcelas",
@@ -3465,7 +3503,8 @@
    },
    "popup": {
     "titulo": "Parcela {categoria}"
-   }
+   },
+   "metadatos_url": "metadatos/metadatos_salta_forestal_parcelas_de_influencia_v1.0.pdf"
   },
   {
    "id": "parcelario_rural",
@@ -3534,7 +3573,8 @@
      "vinculacio"
     ],
     "etiqueta": "Parcela {vinculacio}"
-   }
+   },
+   "metadatos_url": "metadatos/metadatos_parcelario_rural_v1.0.pdf"
   },
   {
    "id": "municipios",
@@ -3575,7 +3615,8 @@
      "nombre"
     ],
     "etiqueta": "{nombre}"
-   }
+   },
+   "metadatos_url": "metadatos/metadatos_municipios_de_salta_v1.0.pdf"
   },
   {
    "id": "departamentos",
@@ -3613,7 +3654,8 @@
      "nam"
     ],
     "etiqueta": "{nam}"
-   }
+   },
+   "metadatos_url": "metadatos/metadatos_departamentos_de_salta_v1.0.pdf"
   },
   {
    "id": "otbn_2009",
@@ -3672,7 +3714,8 @@
    },
    "popup": {
     "titulo": "Categoría {cat_cons}"
-   }
+   },
+   "metadatos_url": "metadatos/metadatos_otbn_sinia_2009_v1.0.pdf"
   },
   {
    "id": "otbn_2025",
@@ -3741,7 +3784,8 @@
    },
    "popup": {
     "titulo": "Categoría {Cat_cons}"
-   }
+   },
+   "metadatos_url": "metadatos/metadatos_otbn_gobierno_provincial_2024_v1.0.pdf"
   },
   {
    "id": "areas_cites",
@@ -3787,7 +3831,8 @@
    },
    "popup": {
     "titulo": "{n_comun}"
-   }
+   },
+   "metadatos_url": "metadatos/metadatos_areas_cites_v1.0.pdf"
   },
   {
    "id": "areas_aicas",
@@ -3830,7 +3875,8 @@
      "NATNAME"
     ],
     "etiqueta": "{NATNAME}"
-   }
+   },
+   "metadatos_url": "metadatos/metadatos_areas_aicas_v1.0.pdf"
   },
   {
    "id": "areas_mab",
@@ -3900,7 +3946,8 @@
      "Nombre"
     ],
     "etiqueta": "{Nombre}"
-   }
+   },
+   "metadatos_url": "metadatos/metadatos_reservas_de_biosfera_mab_v1.0.pdf"
   },
   {
    "id": "areas_protegidas",
@@ -4060,7 +4107,8 @@
      "nombre"
     ],
     "etiqueta": "{nombre}"
-   }
+   },
+   "metadatos_url": "metadatos/metadatos_areas_naturales_protegidas_v1.0.pdf"
   },
   {
    "id": "vialidad_regiones",
@@ -4123,7 +4171,8 @@
    },
    "popup": {
     "titulo": "{nam}"
-   }
+   },
+   "metadatos_url": "metadatos/metadatos_direccion_de_vialidad_de_salta_regiones_v1.0.pdf"
   },
   {
    "id": "biomasa_wisdom",
@@ -4242,7 +4291,8 @@
    },
    "popup": {
     "titulo": "Radio censal {radio_censal}"
-   }
+   },
+   "metadatos_url": "metadatos/metadatos_balance_de_biomasa_wisdom_2016_v1.0.pdf"
   },
   {
    "id": "hc_concesiones",
@@ -4332,7 +4382,8 @@
      "areapermisoconcesion"
     ],
     "etiqueta": "{areapermisoconcesion}"
-   }
+   },
+   "metadatos_url": "metadatos/metadatos_upstream_concesiones_de_explotacion_de_hidrocarburos_v1.0.pdf"
   },
   {
    "id": "fajas_litogeneticas",
@@ -4444,7 +4495,8 @@
    },
    "popup": {
     "titulo": "{mineral_roca}"
-   }
+   },
+   "metadatos_url": "metadatos/metadatos_fajas_litogeneticas_v1.0.pdf"
   },
   {
    "id": "parcelario_minero",
@@ -4589,7 +4641,8 @@
      "expediente"
     ],
     "etiqueta": "{tipo} {nombre}"
-   }
+   },
+   "metadatos_url": "metadatos/metadatos_parcelario_minero_v1.0.pdf"
   },
   {
    "id": "tabaco_areas_riego",
@@ -4822,7 +4875,8 @@
      "Consorcio"
     ],
     "etiqueta": "{Consorcio}"
-   }
+   },
+   "metadatos_url": "metadatos/metadatos_consorcios_tabacaleros_areas_de_riego_v1.0.pdf"
   },
   {
    "id": "red_ferroviaria",
@@ -4860,7 +4914,8 @@
    },
    "popup": {
     "titulo": "{nam}"
-   }
+   },
+   "metadatos_url": "metadatos/metadatos_red_ferroviaria_v1.0.pdf"
   },
   {
    "id": "red_vial_provincial",
@@ -4997,7 +5052,8 @@
      "FNA"
     ],
     "etiqueta": "{Name}"
-   }
+   },
+   "metadatos_url": "metadatos/metadatos_red_vial_provincial_v1.0.pdf"
   },
   {
    "id": "red_vial_nacional",
@@ -5057,7 +5113,8 @@
      "rtn"
     ],
     "etiqueta": "Ruta Nacional {rtn}"
-   }
+   },
+   "metadatos_url": "metadatos/metadatos_red_vial_nacional_v1.0.pdf"
   },
   {
    "id": "electricidad_edesa",
@@ -5106,7 +5163,8 @@
    },
    "popup": {
     "titulo": "Línea de {tension_kv}"
-   }
+   },
+   "metadatos_url": "metadatos/metadatos_lineas_de_distribucion_de_electricidad_edesa_v1.0.pdf"
   },
   {
    "id": "electricidad_cammesa",
@@ -5180,7 +5238,8 @@
      "nombre"
     ],
     "etiqueta": "{nombre}"
-   }
+   },
+   "metadatos_url": "metadatos/metadatos_lineas_de_distribucion_de_electricidad_cammesa_v1.0.pdf"
   },
   {
    "id": "hc_ductos_midstream",
@@ -5249,7 +5308,8 @@
    },
    "popup": {
     "titulo": "{Ducto_tramo} {nombregaso}"
-   }
+   },
+   "metadatos_url": "metadatos/metadatos_midstream_y_downstream_ductos_v1.0.pdf"
   },
   {
    "id": "hc_ductos_upstream",
@@ -5345,7 +5405,8 @@
    },
    "popup": {
     "titulo": "{ducto}"
-   }
+   },
+   "metadatos_url": "metadatos/metadatos_upstream_ductos_v1.0.pdf"
   },
   {
    "id": "ph40_canales",
@@ -5450,7 +5511,8 @@
      "nombre"
     ],
     "etiqueta": "{nombre}"
-   }
+   },
+   "metadatos_url": "metadatos/metadatos_plan_hidrico_ruta_40_canales_v1.0.pdf"
   },
   {
    "id": "tabaco_canales_riego",
@@ -5546,7 +5608,8 @@
    },
    "popup": {
     "titulo": "{Nombre}"
-   }
+   },
+   "metadatos_url": "metadatos/metadatos_consorcios_tabacaleros_canales_de_riego_v1.0.pdf"
   },
   {
    "id": "inai_comunidades",
@@ -5894,7 +5957,8 @@
      "COMUNIDA_2"
     ],
     "etiqueta": "{COMUNIDA_1}"
-   }
+   },
+   "metadatos_url": "metadatos/metadatos_comunidades_indigenas_inai_2021_v1.0.pdf"
   },
   {
    "id": "localidades",
@@ -6010,7 +6074,8 @@
      "fna"
     ],
     "etiqueta": "{fna}"
-   }
+   },
+   "metadatos_url": "metadatos/metadatos_localidades_v1.0.pdf"
   },
   {
    "id": "transporte_aereo",
@@ -6069,7 +6134,8 @@
      "fna"
     ],
     "etiqueta": "{fna}"
-   }
+   },
+   "metadatos_url": "metadatos/metadatos_transporte_aereo_v1.0.pdf"
   },
   {
    "id": "estaciones_ferrocarril",
@@ -6111,7 +6177,8 @@
      "fna"
     ],
     "etiqueta": "{fna}"
-   }
+   },
+   "metadatos_url": "metadatos/metadatos_estaciones_de_ferrocarril_v1.0.pdf"
   },
   {
    "id": "biomasa_plantas",
@@ -6220,7 +6287,8 @@
      "establecimiento"
     ],
     "etiqueta": "{tipo_planta}"
-   }
+   },
+   "metadatos_url": "metadatos/metadatos_plantas_refinerias_y_biodigestoras_de_biomasa_v1.0.pdf"
   },
   {
    "id": "hc_venteos",
@@ -6292,7 +6360,8 @@
    },
    "popup": {
     "titulo": "Venteo · {estado_decla}"
-   }
+   },
+   "metadatos_url": "metadatos/metadatos_upstream_venteos_de_gases_v1.0.pdf"
   },
   {
    "id": "hc_pozos",
@@ -6453,7 +6522,8 @@
      "yacimiento"
     ],
     "etiqueta": "Pozo {sigla}"
-   }
+   },
+   "metadatos_url": "metadatos/metadatos_upstream_pozos_de_petroleo_y_gas_v1.0.pdf"
   },
   {
    "id": "hc_instalaciones",
@@ -6546,7 +6616,8 @@
      "nombre"
     ],
     "etiqueta": "{nombre}"
-   }
+   },
+   "metadatos_url": "metadatos/metadatos_upstream_instalaciones_hidrocarburiferas_v1.0.pdf"
   },
   {
    "id": "hc_plantas",
@@ -6642,7 +6713,8 @@
    },
    "popup": {
     "titulo": "{tipo_planta}"
-   }
+   },
+   "metadatos_url": "metadatos/metadatos_plantas_de_hidrocarburos_v1.0.pdf"
   },
   {
    "id": "depositos_minerales",
@@ -6771,7 +6843,8 @@
      "nombre"
     ],
     "etiqueta": "{nombre}"
-   }
+   },
+   "metadatos_url": "metadatos/metadatos_depositos_minerales_industriales_v1.0.pdf"
   },
   {
    "id": "pozos_agua",
@@ -6950,7 +7023,8 @@
      "Expte"
     ],
     "etiqueta": "Pozo · {Uso}"
-   }
+   },
+   "metadatos_url": "metadatos/metadatos_pozos_de_agua_v1.0.pdf"
   },
   {
    "id": "ph40_obras",
@@ -7084,7 +7158,8 @@
      "Nombre"
     ],
     "etiqueta": "{Nombre}"
-   }
+   },
+   "metadatos_url": "metadatos/metadatos_plan_hidrico_ruta_40_obras_v1.0.pdf"
   },
   {
    "id": "tabaco_tomas_agua",
@@ -7231,7 +7306,8 @@
    },
    "popup": {
     "titulo": "{Consorcio}"
-   }
+   },
+   "metadatos_url": "metadatos/metadatos_consorcios_tabacaleros_tomas_de_agua_v1.0.pdf"
   },
   {
    "id": "actores_otros",
@@ -7351,7 +7427,8 @@
     ],
     "etiqueta": "{nombre_org}"
    },
-   "orden_panel": 2
+   "orden_panel": 2,
+   "metadatos_url": "metadatos/metadatos_potenciales_actores_saf_otros_v1.0.pdf"
   },
   {
    "id": "actores_forestoindustrial",
@@ -7420,7 +7497,8 @@
      "orden": 1
     }
    },
-   "orden_panel": 1
+   "orden_panel": 1,
+   "metadatos_url": "metadatos/metadatos_potenciales_actores_saf_sector_forestal_y_forestoindustrial_v1.0.pdf"
   }
  ],
  "_ejemplos_de_estilo": {

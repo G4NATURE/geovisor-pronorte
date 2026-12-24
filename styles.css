@@ -361,6 +361,13 @@ body.panel-cerrado .pn-sidebar { margin-left: calc(-1 * var(--ancho-panel)); }
   .pn-zoom__barra { display: none; }               /* en pantallas táctiles: + y − y el pellizco */
 }
 
+/* Enlace a la ficha de metadatos (v1.7): debajo de la opacidad, en azul */
+.pn-layer__links:has(.pn-link-meta) { margin-top: 4px; }
+.pn-link-meta { display: inline-block; padding: 2px 0; font-size: 13px; color: #1A5AA6; text-decoration: underline; text-underline-offset: 2px; }
+.pn-link-meta:hover { color: #123F75; }
+.pn-link-meta:focus-visible { outline: 2px solid var(--pn-magenta); outline-offset: 2px; border-radius: 2px; }
+@media (pointer: coarse) { .pn-link-meta { font-size: 14px; padding: 8px 0; } }
+
 /* ==========================================================================
    DISEÑO RESPONSIVO
    ========================================================================== */
