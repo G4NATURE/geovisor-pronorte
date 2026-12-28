@@ -512,3 +512,13 @@ body.panel-cerrado .pn-sidebar { margin-left: calc(-1 * var(--ancho-panel)); }
   body:not(.pn-modo-impresion) .leaflet-top, body:not(.pn-modo-impresion) #btn-panel { display: none !important; }
 }
 @media (max-width: 560px) { .pn-impresion__barra { font-size: 12.5px; gap: 10px; } .pn-impresion__volver { font-size: 13px; padding: 6px 12px; } }
+
+/* Nombres de Departamentos y Municipios sobre el mapa (v1.8) */
+.pn-etiqueta { background: none; border: 0; }
+.pn-etiqueta span {
+  position: absolute; left: 0; top: 0; transform: translate(-50%, -50%);
+  white-space: nowrap; text-align: center; pointer-events: none; font-family: var(--pn-font-texto); line-height: 1.1;
+  text-shadow: 0 0 2px #FFFFFF, 0 0 2px #FFFFFF, 0 0 3px #FFFFFF, 0 0 4px #FFFFFF;
+}
+.pn-etiqueta--departamentos span { font-size: 8pt;   /* antes 12 px = 9 pt */ font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--pn-azul-noche); }
+.pn-etiqueta--municipios span { font-size: 7.6pt;   /* antes 11,5 px = 8,6 pt */ font-weight: 600; font-style: italic; color: #4A4F52; }

@@ -194,6 +194,7 @@
     estado.escalaIdx = estado.escalaInicialIdx;
     mapa.setView(estado.centroInicial, zoomDeEscala(E[estado.escalaIdx], lat0));
     iniciarZoomPorEscalas();
+    mapa.on('zoomend', () => actualizarEtiquetas());   // nombres de Departamentos y Municipios (sección 6 ter)
 
     // Clic en el mapa. Cada capa vectorial tiene su propio lienzo y los lienzos
     // no reciben clics (styles.css): acá se busca el elemento tocado en todas las
@@ -905,6 +906,7 @@
       if (!desdeInicio) aviso(`No se pudo cargar «${capa.cfg.nombre_visible}».`, true);
     }
     actualizarLeyenda();
+    actualizarEtiquetas();
   }
 
   function apagarCapa(capa) {
@@ -916,12 +918,145 @@
     if (capa.cfg.carga === 'por_vista') ponerEstado(capa, '');
     quitarDelOrden(capa);
     actualizarLeyenda();
+    actualizarEtiquetas();
   }
 
   function aplicarOpacidad(capa) {
     if (!capa.capaLeaflet) return;
     if (capa.cfg.tipo === 'raster') capa.capaLeaflet.setOpacity(capa.opacidad);
     else capa.capaLeaflet.eachLayer(l => aplicarEstiloElemento(capa, l));
+  }
+
+  /* ---------------------------------------------------------------------- */
+  /* 6 ter. ETIQUETAS CON EL NOMBRE DE CADA POLÍGONO (v1.8)                  */
+  /* ---------------------------------------------------------------------- */
+  // Las capas con "etiqueta": { "campo": …, "escala_maxima_m": … } en config-capas.json
+  // (Departamentos y Municipios) muestran el nombre de cada polígono desde esa escala
+  // hacia adentro (100 km, 90 km, 80 km…). El nombre va en el «polo de inaccesibilidad»
+  // del polígono más grande de cada elemento: el punto interior más alejado del borde,
+  // que siempre cae adentro (el centroide puede caer afuera en polígonos con entrantes).
+  // Si dos nombres se pisan, se oculta el del polígono más chico; Departamentos tiene
+  // prioridad sobre Municipios.
+
+  /** Polo de inaccesibilidad (algoritmo «polylabel» de Mapbox, licencia ISC). anillos: [[[x, y], …], …] */
+  function poloInaccesibilidad(anillos, precision) {
+    let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+    for (const [x, y] of anillos[0]) { minX = Math.min(minX, x); minY = Math.min(minY, y); maxX = Math.max(maxX, x); maxY = Math.max(maxY, y); }
+    const ancho = maxX - minX, alto = maxY - minY, lado = Math.min(ancho, alto);
+    if (lado === 0) return [minX, minY];
+    const distancia = (x, y) => {                      // positiva adentro, negativa afuera
+      let adentro = false, min = Infinity;
+      for (const anillo of anillos) {
+        for (let i = 0, n = anillo.length, j = n - 1; i < n; j = i++) {
+          const a = anillo[i], b = anillo[j];
+          if ((a[1] > y) !== (b[1] > y) && x < (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0]) adentro = !adentro;
+          let px = b[0], py = b[1], dx = a[0] - px, dy = a[1] - py;
+          if (dx || dy) {
+            const t = ((x - px) * dx + (y - py) * dy) / (dx * dx + dy * dy);
+            if (t > 1) { px = a[0]; py = a[1]; } else if (t > 0) { px += dx * t; py += dy * t; }
+          }
+          dx = x - px; dy = y - py; min = Math.min(min, dx * dx + dy * dy);
+        }
+      }
+      return (adentro ? 1 : -1) * Math.sqrt(min);
+    };
+    const celda = (x, y, h) => { const d = distancia(x, y); return { x, y, h, d, max: d + h * Math.SQRT2 }; };
+    const cola = [];
+    let h = lado / 2;
+    for (let x = minX; x < maxX; x += lado) for (let y = minY; y < maxY; y += lado) cola.push(celda(x + h, y + h, h));
+    let mejor = celda(minX + ancho / 2, minY + alto / 2, 0);
+    for (let i = 0; cola.length && i < 5000; i++) {
+      cola.sort((a, b) => a.max - b.max);
+      const c = cola.pop();
+      if (c.d > mejor.d) mejor = c;
+      if (c.max - mejor.d <= precision) continue;
+      h = c.h / 2;
+      cola.push(celda(c.x - h, c.y - h, h), celda(c.x + h, c.y - h, h), celda(c.x - h, c.y + h, h), celda(c.x + h, c.y + h, h));
+    }
+    return [mejor.x, mejor.y];
+  }
+
+  /** Superficie aproximada de un anillo (en grados², solo para comparar). */
+  function areaAnillo(anillo) {
+    let a = 0;
+    for (let i = 0, n = anillo.length, j = n - 1; i < n; j = i++) a += (anillo[j][0] + anillo[i][0]) * (anillo[j][1] - anillo[i][1]);
+    return Math.abs(a / 2);
+  }
+
+  /** Nombres de más de 10 caracteres en 2 renglones parejos (o 3, si en 2 algún renglón pasa de 14),
+      cortando entre palabras: «Rosario de la Frontera» → «Rosario de» / «la Frontera». */
+  function renglonesEtiqueta(nombre, maximo = 10) {
+    const palabras = nombre.trim().split(/\s+/);
+    if (nombre.length <= maximo || palabras.length < 2) return [nombre];
+    const largo = arr => arr.join(' ').length;
+    let mejor2 = null;
+    for (let i = 1; i < palabras.length; i++) {
+      const r = [palabras.slice(0, i), palabras.slice(i)];
+      const peor = Math.max(...r.map(largo));
+      if (!mejor2 || peor < mejor2.peor) mejor2 = { r, peor };
+    }
+    let mejor = mejor2;
+    if (mejor2.peor > 14 && palabras.length >= 3) {
+      for (let i = 1; i < palabras.length - 1; i++) for (let j = i + 1; j < palabras.length; j++) {
+        const r = [palabras.slice(0, i), palabras.slice(i, j), palabras.slice(j)];
+        const peor = Math.max(...r.map(largo));
+        if (peor < mejor.peor) mejor = { r, peor };
+      }
+    }
+    return mejor.r.map(x => x.join(' '));
+  }
+
+  /** Arma las etiquetas de una capa (una vez, cuando terminó de cargarse). */
+  function crearEtiquetas(capa) {
+    const conf = capa.cfg.etiqueta;
+    if (!conf || capa.etiquetas || !capa.capaLeaflet) return;
+    const mapa = estado.mapa;
+    if (!mapa.getPane('etiquetas')) {
+      const p = mapa.createPane('etiquetas');
+      p.style.zIndex = '630';                          // arriba de las capas, abajo de la medición
+      p.style.pointerEvents = 'none';
+    }
+    capa.etiquetas = L.layerGroup();
+    capa.capaLeaflet.eachLayer(l => {
+      const f = l._pnFeature, g = f?.geometry;
+      const nombre = f?.properties?.[conf.campo];
+      if (!g || esVacio(nombre)) return;
+      const poligonos = g.type === 'Polygon' ? [g.coordinates] : g.type === 'MultiPolygon' ? g.coordinates : [];
+      if (!poligonos.length) return;
+      const mayor = poligonos.reduce((a, b) => (areaAnillo(b[0]) > areaAnillo(a[0]) ? b : a));
+      const [lng, lat] = poloInaccesibilidad(mayor, 0.002);
+      const m = L.marker([lat, lng], {
+        pane: 'etiquetas', interactive: false, keyboard: false,
+        icon: L.divIcon({ className: `pn-etiqueta pn-etiqueta--${capa.cfg.id}`, html: `<span>${renglonesEtiqueta(String(nombre)).map(esc).join('<br>')}</span>`, iconSize: null })
+      });
+      m._pnArea = areaAnillo(mayor[0]);
+      capa.etiquetas.addLayer(m);
+    });
+  }
+
+  /** Muestra u oculta las etiquetas según las capas encendidas y la escala, y evita que se pisen. */
+  function actualizarEtiquetas() {
+    const mapa = estado.mapa, escala = estado.escalas[estado.escalaIdx];
+    const prioridad = ['departamentos', 'municipios'];
+    const capas = [...estado.capas.values()].filter(c => c.etiquetas)
+      .sort((a, b) => (prioridad.indexOf(a.cfg.id) + 1 || 99) - (prioridad.indexOf(b.cfg.id) + 1 || 99));
+    const visibles = [];
+    for (const capa of capas) {
+      const mostrar = capa.visible && escala <= (capa.cfg.etiqueta.escala_maxima_m ?? 100000);
+      if (!mostrar) { if (mapa.hasLayer(capa.etiquetas)) mapa.removeLayer(capa.etiquetas); continue; }
+      if (!mapa.hasLayer(capa.etiquetas)) capa.etiquetas.addTo(mapa);
+      visibles.push(...capa.etiquetas.getLayers().sort((a, b) => b._pnArea - a._pnArea));
+    }
+    // Nombres que se pisan: queda el primero (capa con prioridad y polígono más grande)
+    const ocupados = [];
+    for (const m of visibles) {
+      const el = m.getElement()?.firstElementChild;
+      if (!el) continue;
+      el.style.visibility = '';
+      const r = el.getBoundingClientRect();
+      const pisa = ocupados.some(o => r.left < o.right + 4 && r.right > o.left - 4 && r.top < o.bottom + 3 && r.bottom > o.top - 3);
+      if (pisa) el.style.visibility = 'hidden'; else ocupados.push(r);
+    }
   }
 
   /* ---------------------------------------------------------------------- */
@@ -1103,6 +1238,7 @@
     if (capa.cargada || capa.cargando) return;
     await descargarFGB(capa, null);
     capa.cargada = true;
+    crearEtiquetas(capa);
   }
 
   /** Descarga elementos de un FlatGeobuf. rect = null: todo el archivo. */

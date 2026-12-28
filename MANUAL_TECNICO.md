@@ -4,7 +4,7 @@ Guía de mantenimiento del visor: cómo está armado, cómo se agregan, editan y
 
 La página, las capas vectoriales y los rásteres (COG) se publican en **GitHub Pages**, desde la carpeta `datos/`. Un ráster de 25 MB o más tendría que ir a **Cloudflare R2** (secciones 4 y 5).
 
-> **Estado: versión 1.8 (28/12/2026): v1.7 con el botón «Imprimir» (hoja A4 horizontal con escala numérica y leyenda).**
+> **Estado: versión 1.8 (28/12/2026): v1.7 con el botón «Imprimir» (hoja A4 horizontal con escala numérica y leyenda) y los nombres de Departamentos y Municipios sobre el mapa desde 100 km.**
 >
 > Antes: versión 1.7 (23/12/2026): v1.6 con el enlace «Abrir metadatos» en cada capa.**
 >
@@ -355,8 +355,9 @@ Esa URL es la que corresponde al campo «Enlace» reservado en las fichas de met
 - Escala: el mapa pasa a la hoja con el mismo zoom y el mismo centro, así que en el papel queda a la misma escala que en pantalla (un píxel CSS = 1/96 de pulgada impresa). X = metros por píxel en el centro del mapa ÷ 0,0254/96, redondeado a 3 cifras: la escala de 100 km del visor es 1 : 3.780.000. Vale si se imprime al 100 % (lo predeterminado con la hoja A4). Como la hoja es fija, puede mostrar un poco menos (pantallas grandes) o un poco más (celulares) que la pantalla, siempre con el mismo centro.
 - Después llama a la impresión del navegador y, al cerrarla, el mapa vuelve a su lugar (también con «Volver al mapa» o Esc). Espera hasta 20 s a que carguen mosaicos, rásteres y vectores.
 - CSS de impresión: `@page { size: A4 landscape; margin: 0 }` (Chrome no agrega fecha ni dirección en los bordes) y colores exactos. Con Ctrl+P sin el botón, al menos se ocultan los botones del mapa.
-- Caché: `index.html` llama a `styles.css?v=1.8` y `app.js?v=1.8`.
-- Archivos cambiados: `index.html`, `app.js`, `styles.css`, `config-capas.json` (título), `README.md`, este manual y `herramientas/construir_visor.py` (título).
+- Nombres sobre el mapa (sección 6 ter de `app.js`, 28/12/2026): con Departamentos o Municipios encendidos se ve el nombre de cada polígono desde la escala de 100 km hacia adentro (100, 90, 80 km…); a 300 km o más, no. Se configura en `config-capas.json` con `"etiqueta": { "campo": "nam" | "nombre", "escala_maxima_m": 100000 }` (lo escribe `construir_visor.py`, parámetro `etiqueta=` de cada capa). El nombre va en el polo de inaccesibilidad (algoritmo polylabel) del polígono más grande de cada elemento, que siempre cae adentro. Departamentos: mayúsculas, negrita, Azul noche, 8 pt; Municipios: cursiva gris, 7,6 pt (un punto menos que la primera prueba, a pedido del usuario). Los nombres de más de 10 caracteres van en 2 renglones parejos, cortados entre palabras (3 si en 2 algún renglón pasa de 14 caracteres): «Rosario de / la Frontera». Si dos nombres se pisan, se oculta el del polígono más chico, con prioridad para Departamentos; al acercar aparecen todos. Salen también en la hoja impresa.
+- Caché: `index.html` llama a `styles.css?v=1.8.2` y `app.js?v=1.8.2` (la 1.8 y la 1.8.1 ya podían estar publicadas).
+- Archivos cambiados: `index.html`, `app.js`, `styles.css`, `config-capas.json` (título y `etiqueta` en Departamentos y Municipios), `README.md`, este manual y `herramientas/construir_visor.py` (título y etiquetas).
 
 **Versión 1.7 (23/12/2026):**
 

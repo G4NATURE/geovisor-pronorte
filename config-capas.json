@@ -3616,7 +3616,11 @@
     ],
     "etiqueta": "{nombre}"
    },
-   "metadatos_url": "metadatos/metadatos_municipios_de_salta_v1.0.pdf"
+   "metadatos_url": "metadatos/metadatos_municipios_de_salta_v1.0.pdf",
+   "etiqueta": {
+    "campo": "nombre",
+    "escala_maxima_m": 100000
+   }
   },
   {
    "id": "departamentos",
@@ -3655,7 +3659,11 @@
     ],
     "etiqueta": "{nam}"
    },
-   "metadatos_url": "metadatos/metadatos_departamentos_de_salta_v1.0.pdf"
+   "metadatos_url": "metadatos/metadatos_departamentos_de_salta_v1.0.pdf",
+   "etiqueta": {
+    "campo": "nam",
+    "escala_maxima_m": 100000
+   }
   },
   {
    "id": "otbn_2009",
