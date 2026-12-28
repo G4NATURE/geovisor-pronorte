@@ -8,7 +8,7 @@
 
 Un mapa web para consultar la información geográfica de los proyectos de Fundación PRONORTE en la provincia de Salta, sin instalar ningún programa.
 
-Versión 1.7 (diciembre de 2026)
+Versión 1.8 (diciembre de 2026)
 
 ---
 
@@ -55,6 +55,7 @@ El visor tiene **48 capas vectoriales** (puntos, líneas y polígonos) y **19 ca
 | Entender los colores | La **leyenda**, abajo a la derecha, muestra la simbología de las capas prendidas. Se pliega con el botón –. |
 | Acercar o alejar | Con los botones **+** y **−**, la **barra de zoom** (en computadora), la rueda del mouse, el doble clic o pellizcando la pantalla. El mapa pasa por escalas fijas, de 1.000 km a 50 m, y la escala gráfica de abajo a la izquierda muestra la actual. Arranca en 100 km. |
 | Medir | El botón de la **regla** abre el panel de medición: elegí **Distancia** o **Superficie** y tocá el mapa para marcar puntos; con un **doble clic** (o doble toque) en el último punto la figura queda terminada, y un clic nuevo empieza otra medición. Muestra la distancia, o la superficie (ha y km²) y el perímetro. **Deshacer punto** y **Borrar** corrigen; la **×** o la tecla Esc cierran. |
+| Imprimir | El botón de la **impresora**, debajo de la regla, pide un título y arma una hoja **A4 horizontal**: logos, título y fecha; el mapa a la misma escala en que se está viendo, con su **escala numérica** (p. ej., «Escala 1 : 3.780.000»); la **leyenda** de las capas encendidas; el mapa base (Argenmap, Instituto Geográfico Nacional) y el banner de colaboradores. Después se abre la ventana de impresión del navegador: elegí la impresora o **Guardar como PDF**, con la escala al 100 %. Al cerrarla, el mapa vuelve a la normalidad (también con **Volver al mapa** o Esc). |
 | Volver al inicio | El botón de la **casa** vuelve a la vista inicial (escala de 100 km). |
 | Cambiar el fondo | En **Mapa base**, al final del panel: Argenmap, Argenmap gris o Argenmap topográfico, del Instituto Geográfico Nacional. |
 | Usarlo en el celular | El panel se abre y se cierra con el botón ☰ de arriba a la izquierda. La leyenda arranca plegada para dejar más lugar al mapa. |

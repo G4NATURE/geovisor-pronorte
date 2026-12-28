@@ -294,6 +294,9 @@
     // Medición de distancias y superficies (herramienta propia, v1.6)
     crearMedicion();
 
+    // Impresión en hoja A4 horizontal (v1.8)
+    crearImpresion();
+
     // Escala gráfica: una barra de ANCHO_ESCALA_PX con el valor exacto de la escala actual
     const Escala = L.Control.extend({
       options: { position: 'bottomleft' },
@@ -391,6 +394,7 @@
     const mapa = estado.mapa, cont = mapa.getContainer();
     // Un pellizco (celular) o cualquier otro zoom libre termina en la escala más cercana
     mapa.on('zoomend', () => {
+      if (estado.imprimiendo) return;    // la hoja de impresión no cambia la escala
       if (estado.zoomPropio) { estado.zoomPropio = false; actualizarEscala(); return; }
       const i = indiceDeZoom(mapa.getZoom());
       if (Math.abs(zoomDeEscala(estado.escalas[i], mapa.getCenter().lat) - mapa.getZoom()) > 0.01) irAEscala(i);
@@ -583,6 +587,195 @@
     });
     mapa.on('mouseout', () => { if (estado.midiendo && med.cursor) { med.cursor = null; dibujar(); } });
     document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && estado.midiendo) cerrar(); });
+  }
+
+  /* ---------------------------------------------------------------------- */
+  /* 5 ter. IMPRESIÓN (v1.8)                                                 */
+  /* ---------------------------------------------------------------------- */
+  // Botón con una impresora debajo de la regla. Pide un título y arma una hoja
+  // A4 horizontal: logos, título y fecha; el mapa a la misma escala que en
+  // pantalla, con su escala numérica (1 : X); la leyenda de las capas
+  // encendidas; el mapa base (Argenmap, IGN) y el banner de colaboradores.
+  // Después abre la ventana de impresión del navegador; al cerrarla, el mapa
+  // vuelve a su lugar.
+  const TITULO_IMPRESION = 'Geovisualizador PRONORTE';
+  const M_POR_PX_CSS = 0.0254 / 96;           // un píxel CSS mide 1/96 de pulgada en el papel
+  const TEXTO_MAPA_BASE = 'Mapa base: Argenmap, Instituto Geográfico Nacional';
+
+  /** Escala numérica de la vista actual, redondeada a 3 cifras (1 : 3.779.528 → 1 : 3.780.000). */
+  function escalaNumerica() {
+    const mapa = estado.mapa;
+    const mPorPx = M_POR_PX_Z0 * Math.cos(mapa.getCenter().lat * Math.PI / 180) / Math.pow(2, mapa.getZoom());
+    const x = mPorPx / M_POR_PX_CSS;
+    const paso = Math.pow(10, Math.max(0, Math.floor(Math.log10(x)) - 2));
+    return Math.round(x / paso) * paso;
+  }
+
+  function crearImpresion() {
+    const mapa = estado.mapa;
+    const imp = { activo: false, listo: false };
+
+    // Botón (impresora), debajo de la regla
+    const Boton = L.Control.extend({
+      options: { position: 'topright' },
+      onAdd() {
+        const div = L.DomUtil.create('div', 'leaflet-bar');
+        const a = L.DomUtil.create('a', 'pn-imprimir-btn', div);
+        a.href = '#'; a.title = 'Imprimir el mapa'; a.setAttribute('role', 'button');
+        a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg><span class="sr-only">Imprimir</span>';
+        L.DomEvent.on(a, 'click', ev => { L.DomEvent.preventDefault(ev); L.DomEvent.stopPropagation(ev); abrirDialogo(); });
+        L.DomEvent.disableClickPropagation(div);
+        return div;
+      }
+    });
+    new Boton().addTo(mapa);
+
+    // Ventana para escribir el título
+    const dlg = document.createElement('dialog');
+    dlg.className = 'pn-dialogo';
+    dlg.innerHTML = `<form>
+        <h2>Imprimir el mapa</h2>
+        <p>Se arma una hoja A4 horizontal con el mapa a la escala en que lo estás viendo, la escala numérica y la leyenda de las capas encendidas.</p>
+        <label for="imp-titulo">Título del mapa</label>
+        <input id="imp-titulo" type="text" maxlength="90" autocomplete="off" placeholder="${TITULO_IMPRESION}">
+        <p class="pn-dialogo__nota">Si lo dejás vacío, dice «${TITULO_IMPRESION}». En la ventana de impresión elegí tu impresora o «Guardar como PDF», con la escala al 100 % (predeterminada) para que la escala 1 : X sea la real.</p>
+        <div class="pn-dialogo__acciones">
+          <button type="button" class="pn-dialogo__sec" data-acc="cancelar">Cancelar</button>
+          <button type="submit" class="pn-dialogo__pri">Imprimir</button>
+        </div>
+      </form>`;
+    document.body.appendChild(dlg);
+    const campo = dlg.querySelector('input');
+    dlg.querySelector('[data-acc="cancelar"]').addEventListener('click', () => dlg.close());
+    dlg.querySelector('form').addEventListener('submit', ev => {
+      ev.preventDefault();
+      dlg.close();
+      prepararHoja(campo.value.trim() || TITULO_IMPRESION);
+    });
+    function abrirDialogo() {
+      if (imp.activo) return;
+      if (typeof dlg.showModal === 'function') { dlg.showModal(); campo.select(); }
+      else prepararHoja(TITULO_IMPRESION);               // navegadores muy viejos: sin ventana
+    }
+
+    // Hoja de impresión (se arma una sola vez y se reutiliza)
+    const cont = document.createElement('div');
+    cont.id = 'pn-impresion'; cont.className = 'pn-impresion'; cont.hidden = true;
+    cont.innerHTML = `
+      <div class="pn-impresion__barra"><span class="pn-impresion__estado">Preparando la hoja…</span>
+        <button type="button" class="pn-impresion__volver">Volver al mapa</button></div>
+      <div class="pn-hoja">
+        <header class="pn-hoja__cab">
+          <div class="pn-hoja__logos"><img src="assets/logo-pronorte.png" alt="Fundación PRONORTE"><img src="assets/logo-impacto-verde.png" alt="Impacto Verde"></div>
+          <h1 class="pn-hoja__titulo"></h1>
+          <div class="pn-hoja__fecha"></div>
+        </header>
+        <div class="pn-hoja__cuerpo">
+          <div class="pn-hoja__columna-mapa">
+            <div class="pn-hoja__ventana"></div>
+            <div class="pn-hoja__datos"><span class="pn-hoja__escala"></span><span>${TEXTO_MAPA_BASE}</span></div>
+          </div>
+          <aside class="pn-hoja__ley"><h2>Leyenda</h2><div class="pn-hoja__leyenda"><div class="pn-hoja__leyenda-in"></div></div></aside>
+        </div>
+        <footer class="pn-hoja__pie"><span class="pn-hoja__colab">Colaboran:</span>
+          <img src="assets/banner-colaboradores.png" alt="Fundación Gran Chaco, Pata Pila, Fundación Avina, PRONORTE, ACDI, Fundación ProYungas, Global Gateway, Euroclima, Unión Europea y Redes Chaco"></footer>
+      </div>`;
+    document.body.appendChild(cont);
+    const hoja = cont.querySelector('.pn-hoja');
+    const ventana = hoja.querySelector('.pn-hoja__ventana');
+    const textoEstado = cont.querySelector('.pn-impresion__estado');
+    cont.querySelector('.pn-impresion__volver').addEventListener('click', restaurar);
+    window.addEventListener('afterprint', () => { if (imp.listo) restaurar(); });
+    window.addEventListener('resize', () => { if (imp.activo) vistaPrevia(); });
+    document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && imp.activo) restaurar(); });
+
+    /** En pantalla, la hoja se muestra achicada y centrada mientras se prepara. */
+    function vistaPrevia() {
+      const w = hoja.offsetWidth, h = hoja.offsetHeight;
+      const s = Math.min((window.innerWidth - 32) / w, (window.innerHeight - 72) / h, 1);
+      hoja.style.transform = `scale(${s})`;
+      hoja.style.left = `${(window.innerWidth - w * s) / 2}px`;
+      hoja.style.top = `${56 + (window.innerHeight - 56 - h * s) / 2}px`;
+    }
+
+    async function prepararHoja(titulo) {
+      if (imp.activo) return;
+      imp.activo = true; imp.listo = false;
+      const mc = mapa.getContainer();
+      imp.lugar = { padre: mc.parentNode, sig: mc.nextSibling, estilo: mc.getAttribute('style') || '' };
+      imp.centro = mapa.getCenter(); imp.zoom = mapa.getZoom();
+      mapa.closePopup(); quitarResaltado();
+      estado.imprimiendo = true;
+
+      hoja.querySelector('.pn-hoja__titulo').textContent = titulo;
+      hoja.querySelector('.pn-hoja__fecha').textContent = new Date().toLocaleDateString(LOCALE, { day: 'numeric', month: 'long', year: 'numeric' });
+      textoEstado.textContent = 'Preparando la hoja…';
+      cont.hidden = false;
+      document.body.classList.add('pn-modo-impresion');
+      vistaPrevia();
+
+      // El mapa pasa a la hoja con el mismo zoom y el mismo centro: en el papel queda a la
+      // misma escala que en pantalla (un píxel de pantalla = 1/96 de pulgada impresa).
+      ventana.appendChild(mc);
+      mc.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;';
+      mapa.invalidateSize({ pan: false });
+      mapa.setView(imp.centro, imp.zoom, { animate: false });
+
+      hoja.querySelector('.pn-hoja__escala').textContent = `Escala 1 : ${escalaNumerica().toLocaleString(LOCALE)}`;
+      dibujarLeyenda();
+
+      textoEstado.textContent = 'Cargando el mapa…';
+      await esperarCarga();
+      if (!imp.activo) return;                 // se canceló mientras cargaba
+      dibujarLeyenda();                        // por si la leyenda cambió al terminar de cargar
+      textoEstado.textContent = 'Listo. Si no se abrió la ventana de impresión, usá «Imprimir» del navegador.';
+      imp.listo = true;
+      window.print();
+    }
+
+    function restaurar() {
+      if (!imp.activo) return;
+      imp.activo = false; imp.listo = false;
+      const mc = mapa.getContainer();
+      imp.lugar.padre.insertBefore(mc, imp.lugar.sig);
+      mc.setAttribute('style', imp.lugar.estilo);
+      cont.hidden = true;
+      document.body.classList.remove('pn-modo-impresion');
+      estado.imprimiendo = false;
+      mapa.invalidateSize({ pan: false });
+      mapa.setView(imp.centro, imp.zoom, { animate: false });
+    }
+
+    /** Espera a que terminen de bajar los mosaicos, rásteres y vectores (máximo 20 s). */
+    async function esperarCarga() {
+      const fin = Date.now() + 20000;
+      let quietos = 0;
+      await new Promise(r => setTimeout(r, 400));
+      while (Date.now() < fin && imp.activo) {
+        const ocupado = Object.values(mapa._layers).some(l => l instanceof L.GridLayer && l.isLoading())
+          || [...estado.capas.values()].some(c => c.visible && c.cargando)
+          || [...hoja.querySelectorAll('img')].some(i => !i.complete);
+        quietos = ocupado ? 0 : quietos + 1;
+        if (quietos >= 3) break;
+        await new Promise(r => setTimeout(r, 250));
+      }
+      if (document.fonts?.ready) await document.fonts.ready;
+    }
+
+    /** Copia la leyenda del visor (capas encendidas) y achica la letra hasta que entre. */
+    function dibujarLeyenda() {
+      const caja = hoja.querySelector('.pn-hoja__leyenda'), dentro = caja.firstElementChild;
+      const origen = estado.leyenda?.getContainer().querySelector('.pn-legend__body');
+      const hayCapas = [...estado.capas.values()].some(c => c.visible);
+      dentro.innerHTML = hayCapas && origen ? origen.innerHTML : '<p class="pn-legend__empty">Sin capas encendidas.</p>';
+      for (const columnas of [1, 2]) {
+        dentro.style.columnCount = String(columnas);
+        for (let pt = 9; pt >= 5.5; pt -= 0.5) {
+          dentro.style.fontSize = `${pt}pt`;
+          if (dentro.offsetHeight <= caja.clientHeight) return;
+        }
+      }
+    }
   }
 
   /* ---------------------------------------------------------------------- */

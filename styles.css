@@ -412,3 +412,103 @@ body.panel-cerrado .pn-sidebar { margin-left: calc(-1 * var(--ancho-panel)); }
 .pn-legend__nota { margin: 4px 0 0; font-size: 11px; color: var(--pn-gris); font-style: italic; }
 .pn-popup__fuente { margin: 8px 0 0; font-size: 11px; color: var(--pn-gris); }
 .pn-popup { max-height: 55vh; overflow-y: auto; }
+
+/* ==========================================================================
+   IMPRESIÓN (v1.8): botón, ventana del título y hoja A4 horizontal
+   ========================================================================== */
+.pn-imprimir-btn svg { width: 20px; height: 20px; vertical-align: middle; margin-top: -3px; fill: none; stroke: var(--pn-azul-noche); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Ventana para escribir el título */
+.pn-dialogo {
+  width: min(460px, calc(100vw - 32px)); border: 0; border-radius: var(--pn-radio-panel);
+  padding: 22px 24px 18px; box-shadow: 0 10px 40px rgba(31, 33, 51, .3);
+  font-family: var(--pn-font-texto); color: var(--pn-tinta);
+}
+.pn-dialogo::backdrop { background: rgba(31, 33, 51, .45); }
+.pn-dialogo h2 { margin: 0 0 8px; font-family: var(--pn-font-titulos); font-size: 20px; color: var(--pn-azul-noche); }
+.pn-dialogo p { margin: 0 0 14px; font-size: 14px; line-height: 1.4; }
+.pn-dialogo label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 6px; }
+.pn-dialogo input {
+  width: 100%; font: inherit; font-size: 16px; padding: 9px 12px;
+  border: 1px solid #B9BDC9; border-radius: 8px; margin-bottom: 8px;
+}
+.pn-dialogo input:focus { outline: 2px solid var(--pn-turquesa); border-color: var(--pn-turquesa); }
+.pn-dialogo .pn-dialogo__nota { font-size: 12.5px; color: var(--pn-gris); }
+.pn-dialogo__acciones { display: flex; justify-content: flex-end; gap: 10px; }
+.pn-dialogo__acciones button {
+  font-family: var(--pn-font-botones); font-weight: 600; font-size: 15px;
+  padding: 9px 20px; border-radius: var(--pn-radio-boton); cursor: pointer;
+}
+.pn-dialogo__pri { background: var(--pn-naranja); color: var(--pn-azul-noche); border: 0; }
+.pn-dialogo__pri:hover { background: var(--pn-naranja-hover); }
+.pn-dialogo__sec { background: var(--pn-blanco); color: var(--pn-azul-noche); border: 1px solid var(--pn-azul-noche); }
+
+/* Vista previa en pantalla mientras se prepara la hoja */
+.pn-impresion { position: fixed; inset: 0; z-index: 3000; background: #565A6B; overflow: hidden; }
+.pn-impresion[hidden] { display: none; }
+.pn-impresion__barra {
+  position: absolute; top: 0; left: 0; right: 0; height: 56px; padding: 0 16px;
+  display: flex; align-items: center; justify-content: center; gap: 16px;
+  color: #FFFFFF; font: 600 15px var(--pn-font-texto); text-align: center;
+}
+.pn-impresion__volver {
+  font: 600 14px var(--pn-font-botones); padding: 7px 16px; border-radius: var(--pn-radio-boton);
+  border: 1px solid #FFFFFF; background: transparent; color: #FFFFFF; cursor: pointer; white-space: nowrap;
+}
+
+/* La hoja: A4 horizontal (297 × 210 mm) */
+.pn-hoja {
+  position: absolute; left: 0; top: 0; width: 297mm; height: 209mm;
+  transform-origin: 0 0; background: #FFFFFF; box-shadow: 0 6px 28px rgba(0, 0, 0, .35);
+  display: flex; flex-direction: column; gap: 3mm; padding: 7mm 8mm 5.5mm;
+  font-family: var(--pn-font-texto); color: var(--pn-tinta); overflow: hidden; pointer-events: none;
+}
+.pn-hoja__cab { display: grid; grid-template-columns: 56mm 1fr 56mm; align-items: center; gap: 4mm; }
+.pn-hoja__logos { display: flex; align-items: center; gap: 3mm; }
+.pn-hoja__logos img { height: 10mm; width: auto; }
+.pn-hoja__titulo {
+  margin: 0; text-align: center; font-family: var(--pn-font-titulos); font-weight: 700;
+  font-size: 16pt; line-height: 1.15; color: var(--pn-azul-noche);
+}
+.pn-hoja__fecha { text-align: right; font-size: 8.5pt; color: var(--pn-gris); }
+.pn-hoja__cuerpo { flex: 1; min-height: 0; display: flex; gap: 4mm; }
+.pn-hoja__columna-mapa { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1.5mm; }
+.pn-hoja__ventana { position: relative; flex: 1; min-height: 0; overflow: hidden; background: #F4F6F6; border: .3mm solid var(--pn-azul-noche); }
+.pn-hoja__ventana .leaflet-control-container { display: none; }
+.pn-hoja__datos { display: flex; justify-content: space-between; gap: 4mm; font-size: 8pt; color: var(--pn-gris); }
+.pn-hoja__escala { font-weight: 700; color: var(--pn-tinta); }
+.pn-hoja__ley {
+  width: 62mm; flex-shrink: 0; display: flex; flex-direction: column;
+  border: .25mm solid #C9CCD6; border-radius: 2mm; padding: 3mm;
+}
+.pn-hoja__ley h2 { margin: 0 0 1.5mm; font-family: var(--pn-font-titulos); font-size: 11pt; color: var(--pn-azul-noche); }
+.pn-hoja__leyenda { flex: 1; min-height: 0; overflow: hidden; }
+.pn-hoja__leyenda-in { font-size: 9pt; column-gap: 3mm; }
+.pn-hoja__leyenda-in .pn-legend__layer { margin: 0 0 .6em; break-inside: avoid; }
+.pn-hoja__leyenda-in .pn-legend__layer h4 { font-size: .95em; margin: 0 0 .3em; }
+.pn-hoja__leyenda-in .pn-legend__item { font-size: 1em; gap: .6em; margin: .25em 0; break-inside: avoid; }
+.pn-hoja__leyenda-in .pn-legend__sym { width: 1.6em; height: 1.1em; }
+.pn-hoja__leyenda-in .pn-legend__sym--line { height: 0; }
+.pn-hoja__leyenda-in .pn-legend__sym--rombo { width: .9em; height: .9em; }
+.pn-hoja__leyenda-in .pn-legend__sym--ramp { width: 100%; height: 1em; }
+.pn-hoja__leyenda-in .pn-legend__pt { width: 1.6em; height: 1.4em; }
+.pn-hoja__leyenda-in .pn-legend__ramp-labels { font-size: .85em; }
+.pn-hoja__leyenda-in .pn-legend__nota { display: none; }
+.pn-hoja__leyenda-in .pn-legend__empty { font-size: 1em; margin: 0; }
+.pn-hoja__pie { display: flex; align-items: center; justify-content: center; gap: 3mm; font-size: 7.5pt; color: var(--pn-gris); }
+.pn-hoja__colab { font-weight: 600; white-space: nowrap; }
+.pn-hoja__pie img { height: 9mm; width: auto; }
+
+@media print {
+  @page { size: A4 landscape; margin: 0; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  /* Impresión con el botón: solo la hoja */
+  body.pn-modo-impresion { display: block; height: auto; overflow: visible; background: #FFFFFF; }
+  body.pn-modo-impresion > *:not(#pn-impresion) { display: none !important; }
+  body.pn-modo-impresion .pn-impresion { position: static; background: none; overflow: visible; }
+  body.pn-modo-impresion .pn-impresion__barra { display: none; }
+  body.pn-modo-impresion .pn-hoja { position: relative; left: 0 !important; top: 0 !important; transform: none !important; box-shadow: none; }
+  /* Impresión con Ctrl+P sin el botón: al menos sin botones ni menú */
+  body:not(.pn-modo-impresion) .leaflet-top, body:not(.pn-modo-impresion) #btn-panel { display: none !important; }
+}
+@media (max-width: 560px) { .pn-impresion__barra { font-size: 12.5px; gap: 10px; } .pn-impresion__volver { font-size: 13px; padding: 6px 12px; } }
