@@ -3619,6 +3619,7 @@
    "metadatos_url": "metadatos/metadatos_municipios_de_salta_v1.0.pdf",
    "etiqueta": {
     "campo": "nombre",
+    "prefijo": "Municipio de ",
     "escala_maxima_m": 100000
    }
   },

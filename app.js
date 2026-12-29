@@ -930,8 +930,9 @@
   /* ---------------------------------------------------------------------- */
   /* 6 ter. ETIQUETAS CON EL NOMBRE DE CADA POLÍGONO (v1.8)                  */
   /* ---------------------------------------------------------------------- */
-  // Las capas con "etiqueta": { "campo": …, "escala_maxima_m": … } en config-capas.json
-  // (Departamentos y Municipios) muestran el nombre de cada polígono desde esa escala
+  // Las capas con "etiqueta": { "campo": …, "escala_maxima_m": …, "prefijo": … } en config-capas.json
+  // (Departamentos y Municipios) muestran el nombre de cada polígono (con el prefijo, si lo
+  // tiene: «Municipio de …») desde esa escala
   // hacia adentro (100 km, 90 km, 80 km…). El nombre va en el «polo de inaccesibilidad»
   // del polígono más grande de cada elemento: el punto interior más alejado del borde,
   // que siempre cae adentro (el centroide puede caer afuera en polígonos con entrantes).
@@ -983,27 +984,72 @@
     return Math.abs(a / 2);
   }
 
-  /** Nombres de más de 10 caracteres en 2 renglones parejos (o 3, si en 2 algún renglón pasa de 14),
-      cortando entre palabras: «Rosario de la Frontera» → «Rosario de» / «la Frontera». */
-  function renglonesEtiqueta(nombre, maximo = 10) {
+  const ARTICULOS = new Set(['el', 'la', 'las', 'los']);
+
+  /** Parte un nombre en renglones parejos, siempre entre palabras y nunca después de un artículo
+      (el artículo queda con la palabra que sigue: «El Quebrachal», «La Candelaria»).
+      maximo: hasta ese largo no se parte. maxRenglones: 2 o 3 (3 solo si en 2 algún renglón pasa de 14).
+      «Rosario de la Frontera» → «Rosario de» / «la Frontera». */
+  function renglonesEtiqueta(nombre, maximo = 10, maxRenglones = 3) {
     const palabras = nombre.trim().split(/\s+/);
     if (nombre.length <= maximo || palabras.length < 2) return [nombre];
+    const corte = i => !ARTICULOS.has(palabras[i - 1].toLowerCase());   // ¿se puede cortar antes de la palabra i?
     const largo = arr => arr.join(' ').length;
-    let mejor2 = null;
+    let mejor = null;
     for (let i = 1; i < palabras.length; i++) {
+      if (!corte(i)) continue;
       const r = [palabras.slice(0, i), palabras.slice(i)];
       const peor = Math.max(...r.map(largo));
-      if (!mejor2 || peor < mejor2.peor) mejor2 = { r, peor };
+      if (!mejor || peor < mejor.peor) mejor = { r, peor };
     }
-    let mejor = mejor2;
-    if (mejor2.peor > 14 && palabras.length >= 3) {
+    if (!mejor) return [nombre];                       // solo se podría cortar después de un artículo
+    if (maxRenglones >= 3 && mejor.peor > 14 && palabras.length >= 3) {
       for (let i = 1; i < palabras.length - 1; i++) for (let j = i + 1; j < palabras.length; j++) {
+        if (!corte(i) || !corte(j)) continue;
         const r = [palabras.slice(0, i), palabras.slice(i, j), palabras.slice(j)];
         const peor = Math.max(...r.map(largo));
         if (peor < mejor.peor) mejor = { r, peor };
       }
     }
     return mejor.r.map(x => x.join(' '));
+  }
+
+  /** ¿Entra un renglón de «ancho» píxeles, centrado en (x, y), dentro del polígono? */
+  const medidor = document.createElement('canvas').getContext('2d');
+  function entraEnPoligono(poligono, x, y, ancho) {
+    const mapa = estado.mapa;
+    const ll = mapa.containerPointToLatLng([x, y]);
+    const cortes = [];
+    for (const anillo of poligono) {
+      for (let i = 0, n = anillo.length, j = n - 1; i < n; j = i++) {
+        const [x1, y1] = anillo[j], [x2, y2] = anillo[i];
+        if ((y1 > ll.lat) !== (y2 > ll.lat)) cortes.push(x1 + (ll.lat - y1) * (x2 - x1) / (y2 - y1));
+      }
+    }
+    cortes.sort((a, b) => a - b);
+    for (let k = 0; k + 1 < cortes.length; k += 2) {
+      if (ll.lng < cortes[k] || ll.lng > cortes[k + 1]) continue;
+      const izq = mapa.latLngToContainerPoint([ll.lat, cortes[k]]).x, der = mapa.latLngToContainerPoint([ll.lat, cortes[k + 1]]).x;
+      return Math.min(x - izq, der - x) * 2 >= ancho + 6;   // 3 px de aire a cada lado
+    }
+    return false;
+  }
+
+  /** Municipios: «Municipio de» en el primer renglón y el nombre entero en el segundo si entra
+      en el polígono a la escala actual; si no, el nombre se corta y sigue en un tercer renglón. */
+  function renglonesConPrefijo(m) {
+    const el = m.getElement()?.firstElementChild;
+    const nombre = m._pnNombre;
+    if (!el) return [m._pnPrefijo, nombre];
+    const cs = getComputedStyle(el);
+    medidor.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    const ancho = medidor.measureText(nombre).width;
+    const alto = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.1;
+    const p = estado.mapa.latLngToContainerPoint(m.getLatLng());
+    // El segundo renglón queda medio renglón debajo del punto de la etiqueta (dos renglones centrados)
+    const y2 = p.y + alto / 2;
+    const entra = [y2 - alto * 0.4, y2, y2 + alto * 0.4].every(y => entraEnPoligono(m._pnPoligono, p.x, y, ancho));
+    return entra ? [m._pnPrefijo, nombre] : [m._pnPrefijo, ...renglonesEtiqueta(nombre, 0, 2)];
   }
 
   /** Arma las etiquetas de una capa (una vez, cuando terminó de cargarse). */
@@ -1025,11 +1071,16 @@
       if (!poligonos.length) return;
       const mayor = poligonos.reduce((a, b) => (areaAnillo(b[0]) > areaAnillo(a[0]) ? b : a));
       const [lng, lat] = poloInaccesibilidad(mayor, 0.002);
+      const prefijo = (conf.prefijo || '').trim();
+      const renglones = prefijo ? [prefijo, String(nombre)] : renglonesEtiqueta(String(nombre));
       const m = L.marker([lat, lng], {
         pane: 'etiquetas', interactive: false, keyboard: false,
-        icon: L.divIcon({ className: `pn-etiqueta pn-etiqueta--${capa.cfg.id}`, html: `<span>${renglonesEtiqueta(String(nombre)).map(esc).join('<br>')}</span>`, iconSize: null })
+        icon: L.divIcon({ className: `pn-etiqueta pn-etiqueta--${capa.cfg.id}`, html: `<span>${renglones.map(esc).join('<br>')}</span>`, iconSize: null })
       });
       m._pnArea = areaAnillo(mayor[0]);
+      m._pnPoligono = mayor;
+      m._pnNombre = String(nombre);
+      m._pnPrefijo = prefijo;
       capa.etiquetas.addLayer(m);
     });
   }
@@ -1052,6 +1103,10 @@
     for (const m of visibles) {
       const el = m.getElement()?.firstElementChild;
       if (!el) continue;
+      if (m._pnPrefijo) {                     // Municipios: 2 o 3 renglones según entre el nombre
+        const html = renglonesConPrefijo(m).map(esc).join('<br>');
+        if (el.innerHTML !== html) el.innerHTML = html;
+      }
       el.style.visibility = '';
       const r = el.getBoundingClientRect();
       const pisa = ocupados.some(o => r.left < o.right + 4 && r.right > o.left - 4 && r.top < o.bottom + 3 && r.bottom > o.top - 3);
