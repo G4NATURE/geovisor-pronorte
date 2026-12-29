@@ -311,7 +311,8 @@ CAPAS = [
     dict(id='municipios', capa='Municipios de Salta', grupo=G_DEM, nombre='Municipios',
          qml='IDERA/07_demarcaci#U00f3n/municipios_Salta.qml',
          campos={'nombre': 'Municipio', 'departamen': 'Departamento', 'ley': 'Ley'}, titulo='{nombre}',
-         busqueda=['nombre'], fuente='IDESA.', etiqueta='nombre'),
+         busqueda=['nombre'], fuente='IDESA.', etiqueta='nombre',
+         etiqueta_prefijo='Municipio de '),
     dict(id='localidades', capa='Localidades', grupo=G_DEM, nombre='Localidades',
          qml='IDERA/02_infra_social/localidades.qml',
          campos={'fna': 'Localidad', 'Clasificacion': 'Clasificación', 'Poblacion_2022': 'Población (2022)',
@@ -639,7 +640,9 @@ for orden_spec, spec in enumerate(CAPAS):
     }
     if spec.get('zoom_minimo'): capa_cfg['zoom_minimo'] = spec['zoom_minimo']
     # v1.8: nombre de cada polígono sobre el mapa, desde la escala de 100 km hacia adentro
-    if spec.get('etiqueta'): capa_cfg['etiqueta'] = {'campo': spec['etiqueta'], 'escala_maxima_m': spec.get('etiqueta_escala_m', 100000)}
+    if spec.get('etiqueta'):
+        capa_cfg['etiqueta'] = {'campo': spec['etiqueta'], 'escala_maxima_m': spec.get('etiqueta_escala_m', 100000)}
+        if spec.get('etiqueta_prefijo'): capa_cfg['etiqueta']['prefijo'] = spec['etiqueta_prefijo']
     if spec.get('fuente'): capa_cfg['fuente'] = spec['fuente']
     capa_cfg['estilo'] = estilo
     campos = campos_cfg(spec, gdf)
