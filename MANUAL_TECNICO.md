@@ -4,7 +4,9 @@ Guía de mantenimiento del visor: cómo está armado, cómo se agregan, editan y
 
 La página, las capas vectoriales y los rásteres (COG) se publican en **GitHub Pages**, desde la carpeta `datos/`. Un ráster de 25 MB o más tendría que ir a **Cloudflare R2** (secciones 4 y 5).
 
-> **Estado: versión 1.8 (28/12/2026): v1.7 con el botón «Imprimir» (hoja A4 horizontal con escala numérica y leyenda) y los nombres de Departamentos y Municipios sobre el mapa desde 100 km.**
+> **Estado: versión 1.9 (28/12/2026): v1.8 con el foco en un municipio (con Municipios encendida, un clic en un municipio deja las demás capas al 40 % fuera de él y marca su contorno en magenta).**
+>
+> Antes: versión 1.8 (28/12/2026): v1.7 con el botón «Imprimir» (hoja A4 horizontal con escala numérica y leyenda) y los nombres de Departamentos y Municipios sobre el mapa desde 100 km.**
 >
 > Antes: versión 1.7 (23/12/2026): v1.6 con el enlace «Abrir metadatos» en cada capa.**
 >
@@ -348,6 +350,14 @@ Esa URL es la que corresponde al campo «Enlace» reservado en las fichas de met
 ---
 
 ## 10. Decisiones tomadas y pendientes
+
+**Versión 1.9 (28/12/2026):**
+
+- Foco en un municipio (sección 6 quater de `app.js`). Rige solo con la capa Municipios encendida. Un clic dentro de un municipio, aunque caiga sobre un elemento de otra capa (se abre la ficha de ese elemento, como siempre), lo enfoca: contorno en magenta (#DD237B, 3 px) y las demás capas encendidas con su opacidad adentro del municipio y al 40 % afuera (`OPACIDAD_FUERA_MUNICIPIO`). El corte es exacto en el límite y vale para vectores, rásteres y rombos; respeta la opacidad propia de cada capa (afuera queda el 40 % de esa opacidad). La capa Municipios y los nombres no se aclaran. Sale también en la hoja impresa.
+- El foco se quita solo de dos maneras: con un clic dentro de otro municipio (el foco pasa a ese) o apagando la capa Municipios. Cerrar la ficha, un clic fuera de los municipios o Esc no lo quitan (decisiones del usuario, 28/12/2026).
+- Técnica: filtro SVG `filter: url(#pn-foco)` en el pane de cada capa encendida, con `filterUnits="userSpaceOnUse"`: un `feImage` con el municipio opaco y el resto al 40 %, combinado con `feComposite operator="in"`. La región cubre la vista con una pantalla de margen por lado y se rehace en cada `moveend`. No se usa `mask-image` porque los panes de Leaflet miden 0 × 0 y la máscara CSS recorta todo lo que queda fuera de esa caja.
+- Caché: `index.html` llama a `styles.css?v=1.9` y `app.js?v=1.9`.
+- Archivos cambiados: `index.html`, `app.js`, `config-capas.json` (título), `README.md`, este manual y `herramientas/construir_visor.py` (título).
 
 **Versión 1.8 (28/12/2026):**
 
