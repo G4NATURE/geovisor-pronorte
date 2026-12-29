@@ -8,7 +8,7 @@
 
 Un mapa web para consultar la información geográfica de los proyectos de Fundación PRONORTE en la provincia de Salta, sin instalar ningún programa.
 
-Versión 1.9 (diciembre de 2026)
+Versión 1.8 (diciembre de 2026)
 
 ---
 
@@ -57,7 +57,7 @@ El visor tiene **48 capas vectoriales** (puntos, líneas y polígonos) y **19 ca
 | Medir | El botón de la **regla** abre el panel de medición: elegí **Distancia** o **Superficie** y tocá el mapa para marcar puntos; con un **doble clic** (o doble toque) en el último punto la figura queda terminada, y un clic nuevo empieza otra medición. Muestra la distancia, o la superficie (ha y km²) y el perímetro. **Deshacer punto** y **Borrar** corrigen; la **×** o la tecla Esc cierran. |
 | Imprimir | El botón de la **impresora**, debajo de la regla, pide un título y arma una hoja **A4 horizontal**: logos, título y fecha; el mapa a la misma escala en que se está viendo, con su **escala numérica** (p. ej., «Escala 1 : 3.780.000»); la **leyenda** de las capas encendidas; el mapa base (Argenmap, Instituto Geográfico Nacional) y el banner de colaboradores. Después se abre la ventana de impresión del navegador: elegí la impresora o **Guardar como PDF**, con la escala al 100 %. Al cerrarla, el mapa vuelve a la normalidad (también con **Volver al mapa** o Esc). |
 | Nombres de departamentos y municipios | Con las capas **Departamentos** o **Municipios** encendidas, el mapa muestra el nombre de cada uno desde la escala de **100 km** hacia adentro (90 km, 80 km…). Los departamentos van en mayúsculas (los nombres largos, en dos renglones) y los municipios en cursiva, con «Municipio de» arriba y el nombre debajo, partido solo si no entra en el municipio; si dos nombres no entran, se ve el más grande hasta que se acerca el mapa. |
-| Foco en un municipio | Solo con la capa **Municipios** encendida: un clic dentro de un municipio (aunque caiga sobre un elemento de otra capa) marca su contorno en **magenta** y deja las demás capas encendidas con su opacidad adentro del municipio y al **40 %** afuera. El foco sigue aunque se cierre la ficha o se haga clic fuera de los municipios; pasa a otro municipio con un clic dentro de él y se quita al apagar la capa Municipios. |
+| Municipio seleccionado | Con la capa **Municipios** encendida, al tocar un municipio su contorno queda en **magenta** aunque se cierre la ficha. Se quita con un clic fuera de los municipios o al apagar la capa; si se toca otro municipio, el contorno pasa a ese. |
 | Volver al inicio | El botón de la **casa** vuelve a la vista inicial (escala de 100 km). |
 | Cambiar el fondo | En **Mapa base**, al final del panel: Argenmap, Argenmap gris o Argenmap topográfico, del Instituto Geográfico Nacional. |
 | Usarlo en el celular | El panel se abre y se cierra con el botón ☰ de arriba a la izquierda. La leyenda arranca plegada para dejar más lugar al mapa. |

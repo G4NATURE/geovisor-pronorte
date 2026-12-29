@@ -4,9 +4,7 @@ Guía de mantenimiento del visor: cómo está armado, cómo se agregan, editan y
 
 La página, las capas vectoriales y los rásteres (COG) se publican en **GitHub Pages**, desde la carpeta `datos/`. Un ráster de 25 MB o más tendría que ir a **Cloudflare R2** (secciones 4 y 5).
 
-> **Estado: versión 1.9 (28/12/2026): v1.8 con el foco en un municipio (con Municipios encendida, un clic en un municipio deja las demás capas al 40 % fuera de él y marca su contorno en magenta).**
->
-> Antes: versión 1.8 (28/12/2026): v1.7 con el botón «Imprimir» (hoja A4 horizontal con escala numérica y leyenda) y los nombres de Departamentos y Municipios sobre el mapa desde 100 km.**
+> **Estado: versión 1.8 (28/12/2026): v1.7 con el botón «Imprimir» (hoja A4 horizontal con escala numérica y leyenda) y los nombres de Departamentos y Municipios sobre el mapa desde 100 km.**
 >
 > Antes: versión 1.7 (23/12/2026): v1.6 con el enlace «Abrir metadatos» en cada capa.**
 >
@@ -351,14 +349,6 @@ Esa URL es la que corresponde al campo «Enlace» reservado en las fichas de met
 
 ## 10. Decisiones tomadas y pendientes
 
-**Versión 1.9 (28/12/2026):**
-
-- Foco en un municipio (sección 6 quater de `app.js`). Rige solo con la capa Municipios encendida. Un clic dentro de un municipio, aunque caiga sobre un elemento de otra capa (se abre la ficha de ese elemento, como siempre), lo enfoca: contorno en magenta (#DD237B, 3 px) y las demás capas encendidas con su opacidad adentro del municipio y al 40 % afuera (`OPACIDAD_FUERA_MUNICIPIO`). El corte es exacto en el límite y vale para vectores, rásteres y rombos; respeta la opacidad propia de cada capa (afuera queda el 40 % de esa opacidad). La capa Municipios y los nombres no se aclaran. Sale también en la hoja impresa.
-- El foco se quita solo de dos maneras: con un clic dentro de otro municipio (el foco pasa a ese) o apagando la capa Municipios. Cerrar la ficha, un clic fuera de los municipios o Esc no lo quitan (decisiones del usuario, 28/12/2026).
-- Técnica: filtro SVG `filter: url(#pn-foco)` en el pane de cada capa encendida, con `filterUnits="userSpaceOnUse"`: un `feImage` con el municipio opaco y el resto al 40 %, combinado con `feComposite operator="in"`. La región cubre la vista con una pantalla de margen por lado y se rehace en cada `moveend`. No se usa `mask-image` porque los panes de Leaflet miden 0 × 0 y la máscara CSS recorta todo lo que queda fuera de esa caja.
-- Caché: `index.html` llama a `styles.css?v=1.9` y `app.js?v=1.9`.
-- Archivos cambiados: `index.html`, `app.js`, `config-capas.json` (título), `README.md`, este manual y `herramientas/construir_visor.py` (título).
-
 **Versión 1.8 (28/12/2026):**
 
 - Botón «Imprimir» (impresora) debajo de la regla (sección 5 ter de `app.js`). Pide un título (si queda vacío: «Geovisualizador PRONORTE») y arma una hoja A4 horizontal: logos PRONORTE e Impacto Verde, título y fecha; el mapa; debajo, «Escala 1 : X» y «Mapa base: Argenmap, Instituto Geográfico Nacional»; a la derecha, la leyenda de las capas encendidas (la letra baja de 9 a 5,5 pt, y pasa a dos columnas, hasta que entre); abajo, el banner de colaboradores. Sin mapa de ubicación, flecha norte, escala gráfica ni coordenadas (decisión del 28/12/2026).
@@ -366,7 +356,8 @@ Esa URL es la que corresponde al campo «Enlace» reservado en las fichas de met
 - Después llama a la impresión del navegador y, al cerrarla, el mapa vuelve a su lugar (también con «Volver al mapa» o Esc). Espera hasta 20 s a que carguen mosaicos, rásteres y vectores.
 - CSS de impresión: `@page { size: A4 landscape; margin: 0 }` (Chrome no agrega fecha ni dirección en los bordes) y colores exactos. Con Ctrl+P sin el botón, al menos se ocultan los botones del mapa.
 - Nombres sobre el mapa (sección 6 ter de `app.js`, 28/12/2026): con Departamentos o Municipios encendidos se ve el nombre de cada polígono desde la escala de 100 km hacia adentro (100, 90, 80 km…); a 300 km o más, no. Se configura en `config-capas.json` con `"etiqueta": { "campo": "nam" | "nombre", "escala_maxima_m": 100000 }` (lo escribe `construir_visor.py`, parámetro `etiqueta=` de cada capa). Municipios lleva además `"prefijo": "Municipio de "` (parámetro `etiqueta_prefijo=`), a pedido del usuario: «Municipio de San Carlos». El nombre va en el polo de inaccesibilidad (algoritmo polylabel) del polígono más grande de cada elemento, que siempre cae adentro. Departamentos: mayúsculas, negrita, Azul noche, 8 pt; Municipios: cursiva gris, 7,6 pt (un punto menos que la primera prueba, a pedido del usuario). Departamentos: los nombres de más de 10 caracteres van en 2 renglones parejos, cortados entre palabras (3 si en 2 algún renglón pasa de 14 caracteres): «Rosario de / la Frontera». Nunca se corta después de un artículo (El, La, Las, Los): «La Candelaria» queda en un renglón. Municipios: «Municipio de» en el primer renglón y el nombre entero en el segundo si, a la escala actual, entra en el ancho del polígono en ese lugar (se mide el texto y el corte horizontal del polígono, con 3 px de aire por lado); si no entra, el nombre se parte en el segundo y el tercer renglón con las mismas reglas («Municipio de / San / Lorenzo»). Se recalcula en cada cambio de escala. Si dos nombres se pisan, se oculta el del polígono más chico, con prioridad para Departamentos; al acercar aparecen todos. Salen también en la hoja impresa.
-- Caché: `index.html` llama a `styles.css?v=1.8.4` y `app.js?v=1.8.4` (versiones anteriores de la 1.8 ya podían estar publicadas).
+- Contorno fijo del municipio (29/12/2026): con la capa Municipios encendida, al tocar un municipio su contorno queda en magenta (#DD237B, 3 px) aunque se cierre la ficha con la X. Se quita con un clic fuera de la capa Municipios (un punto que no cae en ningún municipio) o al apagar la capa; si se toca otro municipio, el contorno pasa a ese, y un clic sobre un elemento de otra capa dentro de un municipio no lo quita. Es una sola línea SVG en el pane `contorno` (funciones `fijarContornoMunicipio`, `quitarContornoMunicipio` y `municipioEn` de `app.js`). Reemplaza al foco en un municipio de la v1.9 (capas al 40 % fuera del municipio con un filtro SVG), que se retiró el 29/12/2026 porque hacía muy lento el visor.
+- Caché: `index.html` llama a `styles.css?v=1.8.5` y `app.js?v=1.8.5` (también para que los navegadores dejen la v1.9) (versiones anteriores de la 1.8 ya podían estar publicadas).
 - Archivos cambiados: `index.html`, `app.js`, `styles.css`, `config-capas.json` (título y `etiqueta` en Departamentos y Municipios), `README.md`, este manual y `herramientas/construir_visor.py` (título y etiquetas).
 
 **Versión 1.7 (23/12/2026):**

@@ -201,18 +201,13 @@
     // capas encendidas, de la de arriba a la de abajo, y se suman los rásteres.
     mapa.on('click', e => {
       if (estado.midiendo) return;      // la herramienta de medición usa el clic
+      // Contorno fijo del municipio: se quita con un clic fuera de la capa Municipios
+      if (estado.contornoMunicipio && !municipioEn(e.latlng)) quitarContornoMunicipio();
       const toque = elementoEn(e.layerPoint);
       if (toque) tocarElemento(toque.capa, toque.layer, e.latlng);
       else abrirFicha(e.latlng, null);
     });
     mapa.on('popupclose', () => quitarResaltado());
-    // Foco en el municipio tocado (sección 6 quater, v1.9)
-    mapa.on('click', e => {
-      if (estado.midiendo) return;
-      const m = municipioEn(e.latlng);
-      if (m && m !== estado.foco) enfocarMunicipio(m);   // un clic fuera de los municipios no cambia nada
-    });
-    mapa.on('moveend', () => { if (estado.foco) aplicarFoco(); });
 
     // Resalta el elemento bajo el puntero (solo con mouse) y cambia el cursor
     let pendiente = null;
@@ -914,7 +909,6 @@
     }
     actualizarLeyenda();
     actualizarEtiquetas();
-    aplicarFoco();
   }
 
   function apagarCapa(capa) {
@@ -925,9 +919,9 @@
     capa.abortar?.abort();
     if (capa.cfg.carga === 'por_vista') ponerEstado(capa, '');
     quitarDelOrden(capa);
+    if (capa.cfg.id === 'municipios') quitarContornoMunicipio();
     actualizarLeyenda();
     actualizarEtiquetas();
-    aplicarFoco();
   }
 
   function aplicarOpacidad(capa) {
@@ -1120,110 +1114,6 @@
       const r = el.getBoundingClientRect();
       const pisa = ocupados.some(o => r.left < o.right + 4 && r.right > o.left - 4 && r.top < o.bottom + 3 && r.bottom > o.top - 3);
       if (pisa) el.style.visibility = 'hidden'; else ocupados.push(r);
-    }
-  }
-
-  /* ---------------------------------------------------------------------- */
-  /* 6 quater. FOCO EN UN MUNICIPIO (v1.9)                                    */
-  /* ---------------------------------------------------------------------- */
-  // Solo con la capa Municipios encendida: un clic dentro de un municipio (aunque caiga
-  // sobre un elemento de otra capa) deja las demás capas encendidas con su opacidad
-  // adentro del municipio y al 40 % afuera, y marca su contorno en magenta. El foco se
-  // quita solo de dos maneras: con un clic dentro de otro municipio (el foco pasa a ese)
-  // o apagando la capa Municipios. Cerrar la ficha no lo quita (decisiones del 28/12/2026).
-  // Se hace con un filtro SVG en el «pane» de cada capa: una imagen con el contorno
-  // del municipio opaco y el resto al 40 %. Así el corte es exacto (un
-  // polígono o un ráster que cruza el límite queda opaco solo de este lado) y vale
-  // igual para vectores, rásteres y rombos.
-  const OPACIDAD_FUERA_MUNICIPIO = 0.4;
-
-  function puntoEnPoligono(lng, lat, poligono) {
-    let adentro = false;
-    for (const anillo of poligono) {
-      for (let i = 0, n = anillo.length, j = n - 1; i < n; j = i++) {
-        const [x1, y1] = anillo[j], [x2, y2] = anillo[i];
-        if ((y1 > lat) !== (y2 > lat) && lng < (x2 - x1) * (lat - y1) / (y2 - y1) + x1) adentro = !adentro;
-      }
-    }
-    return adentro;
-  }
-
-  /** El municipio (elemento de la capa Municipios) que contiene el punto, o null. */
-  function municipioEn(latlng) {
-    const capa = estado.capas.get('municipios');
-    if (!capa?.visible || !capa.capaLeaflet) return null;
-    let hallado = null;
-    capa.capaLeaflet.eachLayer(l => {
-      if (hallado) return;
-      const g = l._pnFeature?.geometry;
-      const partes = g?.type === 'Polygon' ? [g.coordinates] : g?.type === 'MultiPolygon' ? g.coordinates : [];
-      if (partes.some(p => puntoEnPoligono(latlng.lng, latlng.lat, p))) hallado = l;
-    });
-    return hallado;
-  }
-
-  function enfocarMunicipio(layer) {
-    estado.foco = layer;
-    aplicarFoco();
-  }
-  function quitarFoco() {
-    if (!estado.foco) return;
-    estado.foco = null;
-    aplicarFoco();
-  }
-
-  /** Pone (o saca) el filtro de foco en el pane de cada capa, salvo Municipios.
-      Es un filtro SVG (filter: url(#pn-foco)) con una imagen del municipio: opaca adentro y al
-      40 % afuera. Se usa un filtro y no mask-image porque los panes de Leaflet miden 0 × 0 y
-      la máscara CSS recorta todo lo que queda fuera de esa caja; el filtro admite una región
-      en coordenadas absolutas (filterUnits="userSpaceOnUse"). */
-  function aplicarFoco() {
-    const mapa = estado.mapa;
-    const capaMun = estado.capas.get('municipios');
-    if (estado.foco && !capaMun?.visible) estado.foco = null;
-    let filtro = '';
-    if (estado.foco) {
-      if (!estado.filtroFoco) {
-        const ns = 'http://www.w3.org/2000/svg';
-        const svg = document.createElementNS(ns, 'svg');
-        svg.setAttribute('width', '0'); svg.setAttribute('height', '0'); svg.setAttribute('aria-hidden', 'true');
-        svg.style.position = 'absolute';
-        svg.innerHTML = `<defs><filter id="pn-foco" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-          <feImage preserveAspectRatio="none" result="mascara"/><feComposite in="SourceGraphic" in2="mascara" operator="in"/></filter></defs>`;
-        document.body.appendChild(svg);
-        estado.filtroFoco = { filtro: svg.querySelector('filter'), imagen: svg.querySelector('feImage') };
-      }
-      // La región cubre la vista con un margen de una pantalla para cada lado (se rehace al mover)
-      const pb = mapa.getPixelBounds(), origen = mapa.getPixelOrigin();
-      const t = pb.getSize();
-      const x0 = Math.round(pb.min.x - origen.x - t.x), y0 = Math.round(pb.min.y - origen.y - t.y), w = t.x * 3, h = t.y * 3;
-      const g = estado.foco._pnFeature.geometry;
-      const partes = g.type === 'Polygon' ? [g.coordinates] : g.coordinates;
-      const d = partes.map(p => p.map(anillo => anillo.map(([lng, lat], i) => {
-        const q = mapa.latLngToLayerPoint([lat, lng]);
-        return `${i ? 'L' : 'M'}${(q.x - x0).toFixed(1)} ${(q.y - y0).toFixed(1)}`;
-      }).join('') + 'Z').join('')).join('');
-      const img = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><rect width="${w}" height="${h}" fill="black" fill-opacity="${OPACIDAD_FUERA_MUNICIPIO}"/><path d="${d}" fill="black" fill-rule="evenodd"/></svg>`;
-      const { filtro: f, imagen } = estado.filtroFoco;
-      for (const el of [f, imagen]) { el.setAttribute('x', x0); el.setAttribute('y', y0); el.setAttribute('width', w); el.setAttribute('height', h); }
-      imagen.setAttribute('href', 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(img));
-      filtro = 'url(#pn-foco)';
-    }
-    for (const capa of estado.capas.values()) {
-      if (!capa.pane || capa.cfg.id === 'municipios') continue;
-      const el = mapa.getPane(capa.pane);
-      if (el) el.style.filter = capa.visible ? filtro : '';   // solo las capas encendidas
-    }
-    // Contorno magenta del municipio enfocado (arriba de las capas, debajo de los nombres)
-    const enfocado = estado.foco?._pnFeature || null;
-    if (estado.contornoFoco && estado.contornoFoco._pnDe !== enfocado) { mapa.removeLayer(estado.contornoFoco); estado.contornoFoco = null; }
-    if (enfocado && !estado.contornoFoco) {
-      if (!mapa.getPane('foco')) mapa.createPane('foco').style.zIndex = '625';
-      estado.contornoFoco = L.geoJSON(enfocado, {
-        pane: 'foco', interactive: false, renderer: L.svg({ pane: 'foco' }),
-        style: { color: COLOR_RESALTADO, weight: 3, opacity: 1, fill: false }
-      }).addTo(mapa);
-      estado.contornoFoco._pnDe = enfocado;
     }
   }
 
@@ -1485,6 +1375,7 @@
   /** Abre la ficha de un elemento tocado y lo resalta. */
   function tocarElemento(capa, layer, latlng) {
     resaltar(layer);
+    if (capa.cfg.id === 'municipios') fijarContornoMunicipio(layer);
     // Si hay varios puntos en el mismo lugar (p. ej. varias instituciones en
     // una misma sede), la ficha los muestra a todos
     const features = capa.geometria === 'punto' ? puntosCoincidentes(capa, layer) : [layer._pnFeature];
@@ -1548,6 +1439,54 @@
     estado.seleccion = layer;
     if (layer.setStyle) { layer.setStyle({ stroke: true, color: COLOR_RESALTADO, weight: 3, opacity: 1 }); layer.bringToFront?.(); }
     else if (layer.getElement?.()) layer.getElement().style.filter = `drop-shadow(0 0 3px ${COLOR_RESALTADO})`;
+  }
+
+  /* Contorno fijo del municipio tocado (v1.8, 29/12/2026). Con la capa Municipios encendida,
+     al tocar un municipio su contorno queda en magenta aunque se cierre la ficha con la X.
+     Se quita con un clic fuera de la capa Municipios o al apagarla; si se toca otro
+     municipio, el contorno pasa a ese. Es una sola línea SVG: no afecta la velocidad. */
+  function fijarContornoMunicipio(layer) {
+    const mapa = estado.mapa;
+    const f = layer._pnFeature;
+    if (!f) return;
+    if (estado.contornoMunicipio?._pnDe === f) return;
+    quitarContornoMunicipio();
+    if (!mapa.getPane('contorno')) mapa.createPane('contorno').style.zIndex = '625';   // arriba de las capas, debajo de los nombres
+    estado.contornoMunicipio = L.geoJSON(f, {
+      pane: 'contorno', interactive: false, renderer: L.svg({ pane: 'contorno' }),
+      style: { color: COLOR_RESALTADO, weight: 3, opacity: 1, fill: false }
+    }).addTo(mapa);
+    estado.contornoMunicipio._pnDe = f;
+  }
+
+  function quitarContornoMunicipio() {
+    if (!estado.contornoMunicipio) return;
+    estado.mapa.removeLayer(estado.contornoMunicipio);
+    estado.contornoMunicipio = null;
+  }
+
+  /** ¿El punto cae dentro de algún municipio de la capa Municipios (encendida)? */
+  function municipioEn(latlng) {
+    const capa = estado.capas.get('municipios');
+    if (!capa?.visible || !capa.capaLeaflet) return null;
+    const dentro = (poligono) => {
+      let adentro = false;
+      for (const anillo of poligono) {
+        for (let i = 0, n = anillo.length, j = n - 1; i < n; j = i++) {
+          const [x1, y1] = anillo[j], [x2, y2] = anillo[i];
+          if ((y1 > latlng.lat) !== (y2 > latlng.lat) && latlng.lng < (x2 - x1) * (latlng.lat - y1) / (y2 - y1) + x1) adentro = !adentro;
+        }
+      }
+      return adentro;
+    };
+    let hallado = null;
+    capa.capaLeaflet.eachLayer(l => {
+      if (hallado) return;
+      const g = l._pnFeature?.geometry;
+      const partes = g?.type === 'Polygon' ? [g.coordinates] : g?.type === 'MultiPolygon' ? g.coordinates : [];
+      if (partes.some(dentro)) hallado = l;
+    });
+    return hallado;
   }
 
   function quitarResaltado() {
