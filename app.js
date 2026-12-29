@@ -641,10 +641,10 @@
         <p>Se arma una hoja A4 horizontal con el mapa a la escala en que lo estás viendo, la escala numérica y la leyenda de las capas encendidas.</p>
         <label for="imp-titulo">Título del mapa</label>
         <input id="imp-titulo" type="text" maxlength="90" autocomplete="off" placeholder="${TITULO_IMPRESION}">
-        <p class="pn-dialogo__nota">Si lo dejás vacío, dice «${TITULO_IMPRESION}». En la ventana de impresión elegí tu impresora o «Guardar como PDF», con la escala al 100 % (predeterminada) para que la escala 1 : X sea la real.</p>
+        <p class="pn-dialogo__nota">Si lo dejás vacío, dice «${TITULO_IMPRESION}». En la vista previa revisás la hoja y elegís «Imprimir» o «Volver al mapa». Al imprimir, elegí tu impresora o «Guardar como PDF», con la escala al 100 % (predeterminada) para que la escala 1 : X sea la real.</p>
         <div class="pn-dialogo__acciones">
           <button type="button" class="pn-dialogo__sec" data-acc="cancelar">Cancelar</button>
-          <button type="submit" class="pn-dialogo__pri">Imprimir</button>
+          <button type="submit" class="pn-dialogo__pri">Abrir vista previa</button>
         </div>
       </form>`;
     document.body.appendChild(dlg);
@@ -666,7 +666,8 @@
     cont.id = 'pn-impresion'; cont.className = 'pn-impresion'; cont.hidden = true;
     cont.innerHTML = `
       <div class="pn-impresion__barra"><span class="pn-impresion__estado">Preparando la hoja…</span>
-        <button type="button" class="pn-impresion__volver">Volver al mapa</button></div>
+        <button type="button" class="pn-impresion__volver">Volver al mapa</button>
+        <button type="button" class="pn-impresion__imprimir" disabled>Imprimir</button></div>
       <div class="pn-hoja">
         <header class="pn-hoja__cab">
           <div class="pn-hoja__logos"><img src="assets/logo-pronorte.png" alt="Fundación PRONORTE"><img src="assets/logo-impacto-verde.png" alt="Impacto Verde"></div>
@@ -687,8 +688,10 @@
     const hoja = cont.querySelector('.pn-hoja');
     const ventana = hoja.querySelector('.pn-hoja__ventana');
     const textoEstado = cont.querySelector('.pn-impresion__estado');
+    const botonImprimir = cont.querySelector('.pn-impresion__imprimir');
     cont.querySelector('.pn-impresion__volver').addEventListener('click', restaurar);
-    window.addEventListener('afterprint', () => { if (imp.listo) restaurar(); });
+    // La ventana de impresión se abre solo con «Imprimir»; al cerrarla, se vuelve a la vista previa
+    botonImprimir.addEventListener('click', () => { if (imp.listo) window.print(); });
     window.addEventListener('resize', () => { if (imp.activo) vistaPrevia(); });
     document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && imp.activo) restaurar(); });
 
@@ -713,6 +716,7 @@
       hoja.querySelector('.pn-hoja__titulo').textContent = titulo;
       hoja.querySelector('.pn-hoja__fecha').textContent = new Date().toLocaleDateString(LOCALE, { day: 'numeric', month: 'long', year: 'numeric' });
       textoEstado.textContent = 'Preparando la hoja…';
+      botonImprimir.disabled = true;
       cont.hidden = false;
       document.body.classList.add('pn-modo-impresion');
       vistaPrevia();
@@ -731,9 +735,10 @@
       await esperarCarga();
       if (!imp.activo) return;                 // se canceló mientras cargaba
       dibujarLeyenda();                        // por si la leyenda cambió al terminar de cargar
-      textoEstado.textContent = 'Listo. Si no se abrió la ventana de impresión, usá «Imprimir» del navegador.';
+      textoEstado.textContent = 'Vista previa lista';
       imp.listo = true;
-      window.print();
+      botonImprimir.disabled = false;
+      botonImprimir.focus();
     }
 
     function restaurar() {

@@ -455,6 +455,12 @@ body.panel-cerrado .pn-sidebar { margin-left: calc(-1 * var(--ancho-panel)); }
   font: 600 14px var(--pn-font-botones); padding: 7px 16px; border-radius: var(--pn-radio-boton);
   border: 1px solid #FFFFFF; background: transparent; color: #FFFFFF; cursor: pointer; white-space: nowrap;
 }
+.pn-impresion__imprimir {
+  font: 600 14px var(--pn-font-botones); padding: 8px 22px; border-radius: var(--pn-radio-boton);
+  border: 0; background: var(--pn-naranja); color: var(--pn-azul-noche); cursor: pointer; white-space: nowrap;
+}
+.pn-impresion__imprimir:hover:not(:disabled) { background: var(--pn-naranja-hover); }
+.pn-impresion__imprimir:disabled { opacity: .5; cursor: wait; }
 
 /* La hoja: A4 horizontal (297 × 210 mm) */
 .pn-hoja {
@@ -511,7 +517,7 @@ body.panel-cerrado .pn-sidebar { margin-left: calc(-1 * var(--ancho-panel)); }
   /* Impresión con Ctrl+P sin el botón: al menos sin botones ni menú */
   body:not(.pn-modo-impresion) .leaflet-top, body:not(.pn-modo-impresion) #btn-panel { display: none !important; }
 }
-@media (max-width: 560px) { .pn-impresion__barra { font-size: 12.5px; gap: 10px; } .pn-impresion__volver { font-size: 13px; padding: 6px 12px; } }
+@media (max-width: 560px) { .pn-impresion__barra { font-size: 12.5px; gap: 10px; } .pn-impresion__volver, .pn-impresion__imprimir { font-size: 13px; padding: 6px 12px; } }
 
 /* Nombres de Departamentos y Municipios sobre el mapa (v1.8) */
 .pn-etiqueta { background: none; border: 0; }
